@@ -1,0 +1,26 @@
+# Godot
+.godot/
+/android/
+*.translation
+export_credentials.cfg
+
+# Builds
+/builds/
+*.apk
+*.aab
+android_plugin/build/
+android_plugin/plugin/build/
+android_plugin/.gradle/
+android_plugin/local.properties
+android_plugin/plugin/src/main/assets/*.task
+# The prebuilt plugin AARs in addons/idol_pose/bin/ ARE committed, so the project exports
+# without an Android SDK. Rebuild them with `./gradlew assemble` after changing the Kotlin code.
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Keystores never go in git
+*.keystore
+*.jks

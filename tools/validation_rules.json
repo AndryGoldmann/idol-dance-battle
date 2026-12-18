@@ -1,0 +1,33 @@
+{
+  "_comment": "Project-specific rules read by tools/validate_project.py and tools/validate_scenes.py.",
+  "godot_version": "4.8",
+  "orientation": "portrait",
+  "android": true,
+  "required_android_permissions": ["camera"],
+  "android_min_sdk": 24,
+  "android_min_target_sdk": 36,
+  "pose_data": "data/poses.json",
+  "songs_data": "data/songs.json",
+  "min_poses_per_tier": 6,
+  "allowed_bones": [
+    "torso", "l_upper_arm", "l_forearm", "r_upper_arm", "r_forearm",
+    "l_thigh", "l_shin", "l_foot", "r_thigh", "r_shin", "r_foot"
+  ],
+  "allowed_mediapipe_landmarks": [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
+  "landmark_sync": [
+    {"file": "scripts/core/body.gd", "name": "MEDIAPIPE_INDEX"},
+    {"file": "android_plugin/plugin/src/main/java/com/idoldancebattle/pose/IdolPosePlugin.kt", "name": "BODY_LANDMARKS"},
+    {"file": "tools/pose_bridge.py", "name": "BODY_LANDMARKS"}
+  ],
+  "dependency_sync": {
+    "gradle": "android_plugin/plugin/build.gradle.kts",
+    "gdscript": "addons/idol_pose/plugin.gd"
+  },
+  "ignore_paths": [
+    "android_plugin/build",
+    "android_plugin/plugin/build",
+    "android_plugin/.gradle",
+    "tools/tests/fixtures",
+    "builds"
+  ]
+}

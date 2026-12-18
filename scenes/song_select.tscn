@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/song_select.gd" id="1_song_selec"]
+
+[ext_resource type="PackedScene" path="res://scenes/components/background.tscn" id="2_background"]
+
+[node name="SongSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_song_selec")
+
+[node name="Background" parent="." instance=ExtResource("2_background")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 72
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 56
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Choose a song"
+horizontal_alignment = 1
+
+[node name="ModeLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Solo"
+horizontal_alignment = 1
+modulate = Color(1, 0.8, 0.95, 1)
+
+[node name="SongList" type="ItemList" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+
+[node name="InfoLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DifficultyRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="DifficultyTitle" type="Label" parent="Margin/VBox/DifficultyRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Difficulty"
+horizontal_alignment = 0
+
+[node name="DifficultyOption" type="OptionButton" parent="Margin/VBox/DifficultyRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 80)
+
+[node name="ImportButton" type="Button" parent="Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 84)
+text = "Import music file..."
+
+[node name="StatusLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StartButton" type="Button" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 120)
+text = "DANCE!"
+theme_override_font_sizes/font_size = 48
+
+[node name="BackButton" type="Button" parent="Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 80)
+text = "Back"
+
+[node name="FileDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Import a song"
+size = Vector2i(640, 960)
+ok_button_text = "Open"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.mp3, *.ogg, *.wav ; Music")
+use_native_dialog = false
+
+[connection signal="item_selected" from="Margin/VBox/SongList" to="." method="_on_song_selected"]
+[connection signal="pressed" from="Margin/VBox/ImportButton" to="." method="_on_import_pressed"]
+[connection signal="pressed" from="Margin/VBox/StartButton" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Margin/VBox/BackButton" to="." method="_on_back_pressed"]
+[connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]

@@ -1,0 +1,135 @@
+# What you need to take Idol Dance Battle from prototype to store
+
+The question was: *"Could you create it? If not, what do I need?"* The answer is both. This
+repository is a working prototype: the whole game runs on PC in demo mode or with a webcam, and
+the Android camera plugin is written. Turning it into a game people download, pay for and
+compete in still needs people, devices, music rights and a few months. This page lists what's
+missing, in the order it matters.
+
+## 1. What's done and what isn't
+
+| Area | Done | Still needed |
+| --- | --- | --- |
+| Gameplay loop, 4 modes, scoring, choreography generator | ✅ Tested by unit tests and automated play-throughs | Tuning with real players (the thresholds are educated guesses) |
+| Body tracking on Android | ✅ Plugin compiled; a debug APK of the game exports with it (target SDK 36, arm64) | Test on 3–5 real phones, measure frame rate and latency |
+| Tempo detection for imported songs | ✅ Works on synthetic beats | Test with 50+ real pop/K-pop/J-pop songs and fix the misses |
+| Art and audio | Clean placeholder look, 1 original demo song | Real visual identity (logo, idol characters/avatars, stage effects), UI sound effects, more songs |
+| Music catalogue | Bring-your-own-music import | Licensed or commissioned songs (see section 4) |
+| Online | Offline challenge codes | Accounts, leaderboards, server-side score checks |
+| iOS | – | A second camera plugin (Apple Vision or MediaPipe for iOS). The game code is shared |
+| Store release | Export preset ready (target SDK 36, camera permission, arm64) | Release keystore, store listing, privacy policy, Data safety form, age rating questionnaire |
+
+## 2. The next four weeks (cheapest, most important)
+
+1. **Run it on real phones.** Follow the README's Android section: `./gradlew assemble`, then
+   export from Godot. Try a budget, a mid-range and a high-end Android phone. Turn on
+   **Settings → Show performance info** (or tap the screen with three fingers) and write down the
+   FPS, the tracking rate and the "phone pose model" time. Aim for tracking of 20/s or more. If a
+   phone can't manage that, build with `poseModel=lite`. Also check that the skeleton keeps up
+   with fast moves.
+2. **Play-test with 10–20 people** of different heights and ages, in living rooms with normal
+   lighting. Watch where they fail: is it framing (feet out of shot), the hints, timing, or a
+   pose that is too hard? Tune `PERFECT_ANGLE`, `ZERO_ANGLE` and the grade thresholds.
+3. **Film it.** A 30-second clip of real people battling, with the skeleton overlay, is worth more
+   than any document when you talk to investors and when you post on TikTok (see the other docs).
+4. **Keep the validators green**: `python3 tools/validate_project.py --godot … --tests --smoke`.
+
+## 3. Team
+
+A realistic small team for a soft launch. One person can cover several roles at the start.
+
+| Role | Why | When |
+| --- | --- | --- |
+| Godot gameplay developer | Features, UI, polish, online modes | Now |
+| Android / mobile ML developer | Camera plugin, performance on cheap phones, iOS plugin later | Now (part-time is fine) |
+| 2D/UI artist + motion designer | Identity, idol avatars, stage effects, store art | Now |
+| Choreographer / dancer | Designs poses that look great and feel like K-pop/J-pop routines; records official charts | Before beta |
+| Producer / business developer | Music licensing, label and brand deals, publisher talks | Now |
+| QA on many devices | Android fragmentation is the main technical risk | Beta |
+| Community / content creator | TikTok/Shorts, Discord, creator partnerships | 3 months before launch |
+| Lawyer (on demand) | Music contracts, privacy policy, prize-competition rules | Before beta and before any tournament |
+
+**Rough size (my estimate, to be checked against local salaries):** 3–5 people for about 6–9
+months to reach a soft launch in one or two countries. Multiply the person-months by your local
+rates for the budget. Add test phones, music licences (the biggest unknown) and marketing.
+Fixed costs that are known: the Google Play developer account is a one-time US$25 fee, and the
+Apple Developer Program (for iOS) is US$99 a year.
+
+## 4. Music licensing
+
+This decides your business model more than anything else. Playing a song in a game, and letting
+players share videos with it, needs rights to the **recording** (usually the label) and to the
+**composition** (publishers/collecting societies), per country.
+
+Options, from cheapest to most expensive:
+
+1. **Bring your own music** (already built): players import songs from their own phone. You
+   don't distribute any music. Get legal advice on sharing features, and don't let the game
+   upload or broadcast the imported song.
+2. **Commissioned original idol-pop tracks**: you own them, they're cheap compared to hits, and
+   they're safe for TikTok/Shorts and ads. An original "theme song" with a signature dance can
+   become the game's identity.
+3. **Indie and rising K-pop/J-pop artists**: many want exposure. Offer a "featured song + official
+   dance challenge" slot. Labels already pay for dance-challenge promotion on social media, so
+   pitch the game as a **promotion channel**, not just a licence buyer.
+4. **Major-label hits**: big advances and revenue shares, negotiated per territory. Only
+   realistic after you have traction or a publisher.
+
+Until a song is licensed, it must not appear in the game, the store listing, trailers or ads.
+
+## 5. Privacy, safety and minors
+
+Dance games attract teenagers and kids, and the camera is involved, so get this right early:
+
+- **Camera frames never leave the phone.** Tracking runs on the device, and only 16 body points
+  reach the game. Face and finger points are discarded. Replays store points, not video. Say this
+  plainly in the privacy policy and the store's Data safety form; it's a selling point.
+- **But disclose MediaPipe's usage statistics.** MediaPipe Tasks (0.10.21) reports to Google the
+  app's package name and version, MediaPipe version, task type, and frame counts and latencies
+  (no images, no landmarks), through Google's `datatransport` library. It can't simply be
+  removed: MediaPipe always creates this logger, so deleting the library would crash tracking.
+  Either list it in the privacy policy and Data safety form ("app info and performance" collected
+  by a third-party SDK), or have the Android developer build MediaPipe from source without
+  remote logging and test that on devices.
+- Ask for the camera permission only when the player starts dancing, with a one-line reason.
+- If you target children (under 13 in the US, under 13–16 in the EU depending on the country),
+  the rules get much stricter (Google Play Families policy, COPPA, GDPR). Most dance games rate
+  themselves 12+/13+ and avoid child-directed design and ads.
+- Add a "clear the area around you" screen and a health notice. Make sure fast moves don't need
+  jumping on hard floors (tier 3 poses are balances and kicks, not jumps).
+
+## 6. E-sports requirements
+
+E-sports is a strong long-term angle, but it needs things a casual game doesn't:
+
+| Need | Why | Building block already here |
+| --- | --- | --- |
+| Server-side score verification | Challenge codes have a checksum, but a modified app could fake a score | Replays (pose stream + chart) can be re-judged on a server with the same code |
+| Anti-cheat for the camera | Someone could play a video of a pro dancer in front of the camera, or inject a fake camera feed | Liveness checks (random "wave" prompts), device attestation (Play Integrity API), suspicious-perfection flags |
+| Device fairness | Cameras, frame rates and model speed differ between phones | Use the same pose model in ranked play, a minimum frame rate, and approved devices for tournaments |
+| Fixed official charts | Generated charts are fair but players want learnable routines | `Choreography.to_dict()` lets a choreographer save handmade charts |
+| Tournament tools | Brackets, referees, a spectator view, a broadcast overlay | Skeleton rendering is already separate from the camera image |
+| Rules and legal | Prize competitions are regulated differently in each country, and age limits apply | – |
+
+Recommended path: casual → weekly online challenges with leaderboards → community tournaments
+→ sponsored events. Don't promise e-sports prize money before verification and anti-cheat exist.
+
+## 7. Suggested timeline
+
+| Phase | Length | Goal |
+| --- | --- | --- |
+| Prototype | Done | Game loop, scoring, tools, Android plugin source |
+| Device alpha | 2–4 weeks | Runs at a stable frame rate on 3–5 phones, tuned with 10–20 testers, first video |
+| Closed beta | 2–3 months | Art pass, 10–20 songs (original + indie), online leaderboards, 100–500 testers, retention data |
+| Soft launch | 3–6 months | 1–2 countries, monetisation test, TikTok/Shorts content engine running |
+| Global launch | after | iOS, licensed hits, ranked play, first tournaments |
+
+## 8. Ways to make money (to test in the beta)
+
+- Song packs and artist packs (licensed music)
+- Cosmetics: idol outfits and avatars, stages, skeleton trails and effects
+- Season pass with weekly dance challenges
+- Brand and label partnerships: sponsored songs or challenges (the label promotes a new release
+  through the game)
+- Fitness subscription later (minutes danced, calories, streaks)
+- Avoid ads during dancing: they break the flow and the camera session

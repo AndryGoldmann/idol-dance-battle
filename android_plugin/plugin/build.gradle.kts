@@ -1,0 +1,89 @@
+import java.net.URI
+
+plugins {
+    id("com.android.library")
+    id("org.jetbrains.kotlin.android")
+}
+
+val pluginName = "IdolPose"
+val pluginPackageName = "com.idoldancebattle.pose"
+val godotVersion = "4.8.0.stable"
+val poseModel = (findProperty("poseModel") as String?) ?: "full"
+
+android {
+    namespace = pluginPackageName
+    compileSdk = 35
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    defaultConfig {
+        minSdk = 24
+        manifestPlaceholders["godotPluginName"] = pluginName
+        manifestPlaceholders["godotPluginPackageName"] = pluginPackageName
+        buildConfigField("String", "GODOT_PLUGIN_NAME", "\"$pluginName\"")
+        buildConfigField("String", "POSE_MODEL_ASSET", "\"pose_landmarker_$poseModel.task\"")
+        consumerProguardFiles("consumer-rules.pro")
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    androidResources {
+        // MediaPipe memory-maps the model, so it must not be compressed inside the APK.
+        noCompress += "task"
+    }
+}
+
+dependencies {
+    // Provided by the Godot app at runtime.
+    compileOnly("org.godotengine:godot:$godotVersion")
+
+    // Keep in sync with DEPENDENCIES in addons/idol_pose/plugin.gd.
+    implementation("androidx.core:core:1.13.1")
+    implementation("androidx.camera:camera-core:1.4.2")
+    implementation("androidx.camera:camera-camera2:1.4.2")
+    implementation("androidx.camera:camera-lifecycle:1.4.2")
+    implementation("androidx.lifecycle:lifecycle-runtime:2.8.7")
+    // Note: MediaPipe Tasks sends anonymous usage stats (app id/version, task type, latencies;
+    // no images or landmarks) via com.google.android.datatransport, which also adds INTERNET.
+    // Disclose it in the privacy policy; see docs/WHAT_YOU_NEED.md.
+    implementation("com.google.mediapipe:tasks-vision:0.10.21")
+}
+
+// Download the MediaPipe pose model into the plugin's assets (once).
+val downloadPoseModel by tasks.registering {
+    val modelFile = file("src/main/assets/pose_landmarker_$poseModel.task")
+    val url = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/" +
+        "pose_landmarker_$poseModel/float16/latest/pose_landmarker_$poseModel.task"
+    outputs.file(modelFile)
+    doLast {
+        if (!modelFile.exists()) {
+            modelFile.parentFile.mkdirs()
+            logger.lifecycle("Downloading $url")
+            URI(url).toURL().openStream().use { input -> modelFile.outputStream().use { input.copyTo(it) } }
+        }
+    }
+}
+tasks.named("preBuild") { dependsOn(downloadPoseModel) }
+
+// Copy the built AARs into the Godot project so the export plugin can find them.
+val addonBin = rootProject.file("../addons/idol_pose/bin")
+val copyDebugAar by tasks.registering(Copy::class) {
+    from(layout.buildDirectory.dir("outputs/aar")) { include("plugin-debug.aar") }
+    rename { "$pluginName-debug.aar" }
+    into(addonBin)
+}
+val copyReleaseAar by tasks.registering(Copy::class) {
+    from(layout.buildDirectory.dir("outputs/aar")) { include("plugin-release.aar") }
+    rename { "$pluginName-release.aar" }
+    into(addonBin)
+}
+tasks.named("assemble").configure { finalizedBy(copyDebugAar, copyReleaseAar) }

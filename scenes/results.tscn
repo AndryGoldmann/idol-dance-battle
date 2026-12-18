@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/results.gd" id="1_results"]
+
+[ext_resource type="PackedScene" path="res://scenes/components/background.tscn" id="2_background"]
+
+[node name="Results" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_results")
+
+[node name="Background" parent="." instance=ExtResource("2_background")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 72
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 56
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "RESULTS"
+horizontal_alignment = 1
+
+[node name="GradeLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "S"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 24
+theme_override_colors/font_outline_color = Color(0.3, 0.05, 0.35, 1)
+
+[node name="ScoreLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "0 pts"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 1
+
+[node name="BattleLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+theme_override_colors/font_color = Color(1, 0.86, 0.4, 1)
+
+[node name="Spacer" type="Control" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CodeTitle" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Challenge a friend with this code:"
+horizontal_alignment = 1
+
+[node name="CodeRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CodeEdit" type="LineEdit" parent="Margin/VBox/CodeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 76)
+editable = false
+theme_override_font_sizes/font_size = 18
+
+[node name="CopyButton" type="Button" parent="Margin/VBox/CodeRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 76)
+text = "Copy"
+
+[node name="NextButton" type="Button" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 100)
+text = "Dance again"
+
+[node name="MenuButton" type="Button" parent="Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 84)
+text = "Menu"
+
+[connection signal="pressed" from="Margin/VBox/CodeRow/CopyButton" to="." method="_on_copy_pressed"]
+[connection signal="pressed" from="Margin/VBox/NextButton" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Margin/VBox/MenuButton" to="." method="_on_menu_pressed"]

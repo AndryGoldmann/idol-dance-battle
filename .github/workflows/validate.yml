@@ -1,0 +1,36 @@
+name: Validate Godot project
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT_VERSION: "4.8-stable"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validator self-tests (no Godot)
+        run: python3 -m unittest discover -s tools/tests -v
+
+      - name: Static project + scene validation
+        run: python3 tools/validate_project.py . --no-engine
+
+      - name: Download Godot ${{ env.GODOT_VERSION }}
+        run: |
+          curl -sSfL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip -d "$RUNNER_TEMP/godot"
+          echo "GODOT=$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Engine checks, unit tests and smoke play-through
+        run: python3 tools/validate_project.py . --godot "$GODOT" --tests --smoke --verbose
+
+      - name: Validator engine self-tests
+        run: python3 -m unittest discover -s tools/tests -k EngineChecks -v

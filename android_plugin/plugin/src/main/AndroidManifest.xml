@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- The game is played with the camera, so only list it for devices that have one. -->
+    <uses-feature android:name="android.hardware.camera.any" android:required="true" />
+
+    <application>
+        <!-- Godot Android plugin v2 registration. -->
+        <meta-data
+            android:name="org.godotengine.plugin.v2.${godotPluginName}"
+            android:value="${godotPluginPackageName}.IdolPosePlugin" />
+    </application>
+</manifest>

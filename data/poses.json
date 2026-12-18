@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "angle_convention": "Compass degrees in mirror view (player's left = screen left): 0 = up, 90 = screen right, 180 = down, 270 = screen left. Bones left out of a pose are free (not scored).",
+  "bones": ["torso", "l_upper_arm", "l_forearm", "r_upper_arm", "r_forearm", "l_thigh", "l_shin", "l_foot", "r_thigh", "r_shin", "r_foot"],
+  "poses": [
+    {
+      "id": "ready", "name": "Ready", "hint": "Stand tall, arms relaxed", "tier": 0,
+      "bones": {"torso": 0, "l_upper_arm": 192, "l_forearm": 186, "r_upper_arm": 168, "r_forearm": 174,
+                "l_thigh": 186, "l_shin": 180, "r_thigh": 174, "r_shin": 180}
+    },
+    {
+      "id": "star_t", "name": "Star T", "hint": "Arms straight out to the sides", "tier": 1,
+      "bones": {"torso": 0, "l_upper_arm": 270, "l_forearm": 270, "r_upper_arm": 90, "r_forearm": 90,
+                "l_thigh": 186, "l_shin": 180, "r_thigh": 174, "r_shin": 180}
+    },
+    {
+      "id": "victory_v", "name": "Victory V", "hint": "Both arms up in a V", "tier": 1,
+      "bones": {"torso": 0, "l_upper_arm": 325, "l_forearm": 325, "r_upper_arm": 35, "r_forearm": 35,
+                "l_thigh": 186, "l_shin": 180, "r_thigh": 174, "r_shin": 180}
+    },
+    {
+      "id": "reach_sky", "name": "Reach the Sky", "hint": "Both arms straight up", "tier": 1,
+      "bones": {"torso": 0, "l_upper_arm": 352, "l_forearm": 355, "r_upper_arm": 8, "r_forearm": 5,
+                "l_thigh": 186, "l_shin": 180, "r_thigh": 174, "r_shin": 180}
+    },
+    {
+      "id": "idol_stance", "name": "Idol Stance", "hint": "Hands on your hips", "tier": 1,
+      "bones": {"torso": 0, "l_upper_arm": 222, "l_forearm": 140, "r_upper_arm": 138, "r_forearm": 220,
+                "l_thigh": 190, "l_shin": 182, "r_thigh": 170, "r_shin": 178}
+    },
+    {
+      "id": "goal_post", "name": "Goal Post", "hint": "Elbows out, hands up", "tier": 1,
+      "bones": {"torso": 0, "l_upper_arm": 270, "l_forearm": 0, "r_upper_arm": 90, "r_forearm": 0,
+                "l_thigh": 186, "l_shin": 180, "r_thigh": 174, "r_shin": 180}
+    },
+    {
+      "id": "diagonal_left", "name": "Diagonal Left", "hint": "Left arm up, right arm down: one straight line", "tier": 1,
+      "mirror_id": "diagonal_right", "mirror_name": "Diagonal Right", "mirror_hint": "Right arm up, left arm down: one straight line",
+      "bones": {"torso": 0, "l_upper_arm": 315, "l_forearm": 315, "r_upper_arm": 135, "r_forearm": 135,
+                "l_thigh": 186, "l_shin": 180, "r_thigh": 174, "r_shin": 180}
+    },
+    {
+      "id": "wave_left", "name": "Hello Left", "hint": "Left elbow out, left hand up", "tier": 1,
+      "mirror_id": "wave_right", "mirror_name": "Hello Right", "mirror_hint": "Right elbow out, right hand up",
+      "bones": {"torso": 0, "l_upper_arm": 282, "l_forearm": 345, "r_upper_arm": 168, "r_forearm": 174,
+                "l_thigh": 186, "l_shin": 180, "r_thigh": 174, "r_shin": 180}
+    },
+    {
+      "id": "point_up_left", "name": "Point Up Left", "hint": "Left arm up high, right hand on hip", "tier": 1,
+      "mirror_id": "point_up_right", "mirror_name": "Point Up Right", "mirror_hint": "Right arm up high, left hand on hip",
+      "bones": {"torso": 0, "l_upper_arm": 335, "l_forearm": 335, "r_upper_arm": 138, "r_forearm": 220,
+                "l_thigh": 186, "l_shin": 180, "r_thigh": 174, "r_shin": 180}
+    },
+    {
+      "id": "big_heart", "name": "Big Heart", "hint": "Make a heart over your head with both arms", "tier": 2,
+      "bones": {"torso": 0, "l_upper_arm": 318, "l_forearm": 55, "r_upper_arm": 42, "r_forearm": 305,
+                "l_thigh": 186, "l_shin": 180, "r_thigh": 174, "r_shin": 180}
+    },
+    {
+      "id": "cactus_down", "name": "Cactus Down", "hint": "Elbows out, hands down", "tier": 2,
+      "bones": {"torso": 0, "l_upper_arm": 270, "l_forearm": 180, "r_upper_arm": 90, "r_forearm": 180,
+                "l_thigh": 186, "l_shin": 180, "r_thigh": 174, "r_shin": 180}
+    },
+    {
+      "id": "disco_left", "name": "Disco Left", "hint": "Left arm up, right arm points down across your body", "tier": 2,
+      "mirror_id": "disco_right", "mirror_name": "Disco Right", "mirror_hint": "Right arm up, left arm points down across your body",
+      "bones": {"torso": 0, "l_upper_arm": 325, "l_forearm": 325, "r_upper_arm": 210, "r_forearm": 215,
+                "l_thigh": 190, "l_shin": 182, "r_thigh": 170, "r_shin": 178}
+    },
+    {
+      "id": "lean_left", "name": "Side Bend Left", "hint": "Lean left, right arm over your head", "tier": 2,
+      "mirror_id": "lean_right", "mirror_name": "Side Bend Right", "mirror_hint": "Lean right, left arm over your head",
+      "bones": {"torso": 342, "l_upper_arm": 200, "l_forearm": 195, "r_upper_arm": 340, "r_forearm": 300,
+                "l_thigh": 192, "l_shin": 182, "r_thigh": 168, "r_shin": 178}
+    },
+    {
+      "id": "point_both_left", "name": "Both Point Left", "hint": "Both arms point to the left", "tier": 2,
+      "mirror_id": "point_both_right", "mirror_name": "Both Point Right", "mirror_hint": "Both arms point to the right",
+      "bones": {"torso": 355, "l_upper_arm": 265, "l_forearm": 265, "r_upper_arm": 258, "r_forearm": 262,
+                "l_thigh": 186, "l_shin": 180, "r_thigh": 174, "r_shin": 180}
+    },
+    {
+      "id": "star_jump", "name": "Superstar", "hint": "Arms up in a V, feet wide apart", "tier": 2,
+      "bones": {"torso": 0, "l_upper_arm": 318, "l_forearm": 318, "r_upper_arm": 42, "r_forearm": 42,
+                "l_thigh": 208, "l_shin": 205, "r_thigh": 152, "r_shin": 155}
+    },
+    {
+      "id": "power_squat", "name": "Power Squat", "hint": "Knees bent and wide, arms out", "tier": 2,
+      "bones": {"torso": 0, "l_upper_arm": 268, "l_forearm": 268, "r_upper_arm": 92, "r_forearm": 92,
+                "l_thigh": 222, "l_shin": 168, "r_thigh": 138, "r_shin": 192}
+    },
+    {
+      "id": "side_lunge_left", "name": "Side Lunge Left", "hint": "Step wide to the left, arms out", "tier": 2,
+      "mirror_id": "side_lunge_right", "mirror_name": "Side Lunge Right", "mirror_hint": "Step wide to the right, arms out",
+      "bones": {"torso": 352, "l_upper_arm": 255, "l_forearm": 255, "r_upper_arm": 105, "r_forearm": 105,
+                "l_thigh": 228, "l_shin": 200, "r_thigh": 168, "r_shin": 178}
+    },
+    {
+      "id": "x_block", "name": "X Block", "hint": "Cross your arms over your head", "tier": 3,
+      "bones": {"torso": 0, "l_upper_arm": 335, "l_forearm": 30, "r_upper_arm": 25, "r_forearm": 330,
+                "l_thigh": 186, "l_shin": 180, "r_thigh": 174, "r_shin": 180}
+    },
+    {
+      "id": "knee_lift_left", "name": "Knee Lift Left", "hint": "Lift your left knee out to the side, arms up", "tier": 3,
+      "mirror_id": "knee_lift_right", "mirror_name": "Knee Lift Right", "mirror_hint": "Lift your right knee out to the side, arms up",
+      "bones": {"torso": 5, "l_upper_arm": 320, "l_forearm": 320, "r_upper_arm": 40, "r_forearm": 40,
+                "l_thigh": 285, "l_shin": 195, "r_thigh": 176, "r_shin": 180}
+    },
+    {
+      "id": "side_kick_left", "name": "Side Kick Left", "hint": "Kick your left leg out to the side", "tier": 3,
+      "mirror_id": "side_kick_right", "mirror_name": "Side Kick Right", "mirror_hint": "Kick your right leg out to the side",
+      "bones": {"torso": 14, "l_upper_arm": 290, "l_forearm": 290, "r_upper_arm": 70, "r_forearm": 70,
+                "l_thigh": 242, "l_shin": 242, "l_foot": 250, "r_thigh": 172, "r_shin": 178}
+    },
+    {
+      "id": "flamingo_left", "name": "Flamingo Left", "hint": "Stand on your right leg, left foot up behind your knee, arms in a V", "tier": 3,
+      "mirror_id": "flamingo_right", "mirror_name": "Flamingo Right", "mirror_hint": "Stand on your left leg, right foot up behind your knee, arms in a V",
+      "bones": {"torso": 0, "l_upper_arm": 325, "l_forearm": 325, "r_upper_arm": 35, "r_forearm": 35,
+                "l_thigh": 200, "l_shin": 120, "r_thigh": 178, "r_shin": 180}
+    }
+  ]
+}

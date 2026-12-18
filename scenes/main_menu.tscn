@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/main_menu.gd" id="1_main_menu"]
+
+[ext_resource type="PackedScene" path="res://scenes/components/background.tscn" id="2_background"]
+
+[ext_resource type="Script" path="res://scripts/ui/skeleton_view.gd" id="3_skeleton_v"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main_menu")
+
+[node name="Background" parent="." instance=ExtResource("2_background")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 72
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 56
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 88
+text = "IDOL\nDANCE BATTLE"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.86, 0.95, 1)
+theme_override_constants/outline_size = 18
+theme_override_colors/font_outline_color = Color(0.85, 0.15, 0.55, 1)
+
+[node name="Subtitle" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Your whole body is the controller.\nDance to any song. Beat your rivals."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DancerView" type="Control" parent="Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("3_skeleton_v")
+fit = 1
+line_width = 12.0
+
+[node name="SoloButton" type="Button" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 96)
+text = "Solo Dance"
+
+[node name="CpuButton" type="Button" parent="Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 96)
+text = "VS CPU Idol"
+
+[node name="LocalBattleButton" type="Button" parent="Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 96)
+text = "Local Battle (2-4 players)"
+
+[node name="ChallengeButton" type="Button" parent="Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 96)
+text = "Challenge Code"
+
+[node name="SmallRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="SettingsButton" type="Button" parent="Margin/VBox/SmallRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="Margin/VBox/SmallRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Quit"
+
+[node name="Footer" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+
+[node name="SourceLabel" type="Label" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Pose source"
+horizontal_alignment = 0
+size_flags_horizontal = 3
+modulate = Color(1, 1, 1, 0.75)
+
+[node name="VersionLabel" type="Label" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "v0"
+horizontal_alignment = 2
+modulate = Color(1, 1, 1, 0.75)
+
+[connection signal="pressed" from="Margin/VBox/SoloButton" to="." method="_on_solo_pressed"]
+[connection signal="pressed" from="Margin/VBox/CpuButton" to="." method="_on_cpu_pressed"]
+[connection signal="pressed" from="Margin/VBox/LocalBattleButton" to="." method="_on_local_battle_pressed"]
+[connection signal="pressed" from="Margin/VBox/ChallengeButton" to="." method="_on_challenge_pressed"]
+[connection signal="pressed" from="Margin/VBox/SmallRow/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Margin/VBox/SmallRow/QuitButton" to="." method="_on_quit_pressed"]
