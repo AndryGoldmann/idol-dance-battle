@@ -8,13 +8,11 @@ const SINGLETON := "IdolPose"
 const CAMERA_PERMISSION := "android.permission.CAMERA"
 
 var use_front_camera := true
-var want_preview := true
 
 var _plugin: Object
 var _running := false
 var _last_timestamp := -1.0
 var _preview_id := -1
-var _preview_tex: ImageTexture
 
 
 func provider_name() -> String:
@@ -53,7 +51,7 @@ func _on_permission_result(permission: String, granted: bool) -> void:
 func _begin() -> void:
 	if _running:
 		return
-	_plugin.call("startTracking", use_front_camera, want_preview)
+	_plugin.call("startTracking", use_front_camera, preview_width)
 	_running = true
 	_set_status("Starting camera...")
 
@@ -62,6 +60,14 @@ func stop() -> void:
 	if _plugin != null and _running:
 		_plugin.call("stopTracking")
 	_running = false
+	_preview_id = -1
+	_clear_preview()
+
+
+func set_preview_width(width: int) -> void:
+	super(width)
+	if _running:
+		_plugin.call("setPreviewWidth", preview_width)
 
 
 func poll() -> PoseFrame:
@@ -80,23 +86,26 @@ func processing_ms() -> float:
 	return float(_plugin.call("getProcessingMillis"))
 
 
-func get_preview_texture() -> Texture2D:
-	if not _running or not want_preview:
-		return null
+func _fetch_preview() -> void:
+	if not _running:
+		return
 	var id: int = _plugin.call("getPreviewFrameId")
 	if id == _preview_id:
-		return _preview_tex
+		return
 	_preview_id = id
-	var dims: PackedInt32Array = _plugin.call("getPreviewSize")
+	# Frame first: the size returned afterwards always belongs to that frame.
 	var data: PackedByteArray = _plugin.call("getPreviewFrame")
-	if dims.size() != 2 or dims[0] <= 0 or data.size() != dims[0] * dims[1] * 3:
-		return _preview_tex
-	var img := Image.create_from_data(dims[0], dims[1], false, Image.FORMAT_RGB8, data)
-	if _preview_tex == null or Vector2i(_preview_tex.get_size()) != Vector2i(dims[0], dims[1]):
-		_preview_tex = ImageTexture.create_from_image(img)
-	else:
-		_preview_tex.update(img)
-	return _preview_tex
+	var dims: PackedInt32Array = _plugin.call("getPreviewSize")
+	var img := image_from_rgba(dims, data)
+	if img != null:
+		_set_preview_image(img)
+
+
+## RGBA8 camera frame from the plugin, or null if the size and the data don't match.
+static func image_from_rgba(dims: PackedInt32Array, data: PackedByteArray) -> Image:
+	if dims.size() != 2 or dims[0] <= 0 or dims[1] <= 0 or data.size() != dims[0] * dims[1] * 4:
+		return null
+	return Image.create_from_data(dims[0], dims[1], false, Image.FORMAT_RGBA8, data)
 
 
 func _on_plugin_status(message: String) -> void:

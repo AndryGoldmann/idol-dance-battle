@@ -1,9 +1,16 @@
 extends Control
 ## Player name, pose source, camera and audio sync settings.
 
+const CAMERA_NOTES: Array[String] = [
+	"No camera image: only your skeleton is drawn.",
+	"A small, faint camera image behind your skeleton.",
+	"Full camera picture with a LIVE badge, so viewers can see it's really you dancing. Record with your phone's screen recorder. The game never saves or uploads the camera image.",
+]
+
 @onready var name_edit: LineEdit = %NameEdit
 @onready var source_option: OptionButton = %SourceOption
-@onready var camera_check: CheckButton = %CameraCheck
+@onready var camera_view_option: OptionButton = %CameraViewOption
+@onready var camera_note: Label = %CameraNote
 @onready var front_camera_check: CheckButton = %FrontCameraCheck
 @onready var debug_check: CheckButton = %DebugCheck
 @onready var offset_slider: HSlider = %OffsetSlider
@@ -19,7 +26,11 @@ func _ready() -> void:
 	for i in PoseService.SOURCE_NAMES.size():
 		source_option.add_item(PoseService.SOURCE_NAMES[i], i)
 	source_option.select(int(GameState.settings["pose_source"]))
-	camera_check.button_pressed = bool(GameState.settings["show_camera"])
+	camera_view_option.clear()
+	for i in PoseService.CAMERA_VIEW_NAMES.size():
+		camera_view_option.add_item(PoseService.CAMERA_VIEW_NAMES[i], i)
+	camera_view_option.select(PoseService.camera_view)
+	camera_note.text = CAMERA_NOTES[PoseService.camera_view]
 	front_camera_check.button_pressed = bool(GameState.settings["front_camera"])
 	debug_check.set_pressed_no_signal(bool(GameState.settings.get("show_debug", false)))
 	offset_slider.value = float(GameState.settings["audio_offset_ms"])
@@ -52,9 +63,10 @@ func _on_source_option_item_selected(index: int) -> void:
 	PoseService.set_source(index)
 
 
-func _on_camera_check_toggled(toggled_on: bool) -> void:
-	GameState.settings["show_camera"] = toggled_on
-	PoseService.android.want_preview = toggled_on
+func _on_camera_view_option_item_selected(index: int) -> void:
+	PoseService.set_camera_view(index)
+	GameState.settings["camera_view"] = int(PoseService.camera_view)
+	camera_note.text = CAMERA_NOTES[PoseService.camera_view]
 
 
 func _on_debug_check_toggled(toggled_on: bool) -> void:

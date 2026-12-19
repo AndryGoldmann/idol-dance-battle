@@ -11,7 +11,7 @@ order, and how to run the meeting.
 
 | Proof | Why it works | How to get it |
 | --- | --- | --- |
-| **A 30–60 s video of real people battling** | Shows in seconds that it's fun, physical and social. Every later conversation starts from it | Film 2–4 friends playing on a real phone, with the skeleton and scores visible. End on the result screen ("YOU WIN!") |
+| **A 30–60 s video of real people battling** | Shows in seconds that it's fun, physical and social. Every later conversation starts from it | Film 2–4 friends playing on a real phone, with the skeleton and scores visible (Creator mode + the phone's screen recorder gives you the camera picture, skeleton and LIVE CAMERA badge in one clip). End on the result screen ("YOU WIN!") |
 | **A build they can try in the meeting** | Dancing for 30 seconds is unforgettable. Slides aren't | Install the APK on your phone and bring a small tripod |
 | **Demand signals** | Turns "fun" into "a market" | Waitlist sign-ups, views/shares/saves on test videos, comments asking "where can I download?" |
 | **Retention from a closed beta** | The number investors care about most in games | 100–500 testers, measure day-1/day-7 return rate, sessions per day, songs per session, challenge codes shared **[fill in]** |

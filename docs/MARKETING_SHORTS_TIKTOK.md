@@ -22,7 +22,8 @@ viewers to a waitlist or a Google Play pre-registration page.
 
 | Format | What it looks like | Hook (first 1–2 s) |
 | --- | --- | --- |
-| **Skeleton split-screen** | Player on the left, the neon skeleton and score on the right | "My phone is judging my dancing" |
+| **Creator mode recording** | One screen recording: your camera picture, the skeleton on your body, the LIVE CAMERA badge, score and judgments | "My phone is judging my dancing" |
+| **Skeleton split-screen** | Player filmed on the left, the neon skeleton and score on the right | "Me vs what the game sees" |
 | **Battle reveal** | Two friends dance; cut to the results screen and the winner's reaction | "Loser buys dinner" |
 | **Challenge code** | Post your score with the code in the caption | "Beat 107,528. Code in caption" |
 | **"The game roasts me"** | Funny misses with the game's tips as captions ("Raise left arm", "Step back: we can't see your feet") | "Rated MISS by an app" |
@@ -34,9 +35,18 @@ viewers to a waitlist or a Google Play pre-registration page.
 Shooting tips: vertical 9:16, 15–30 s, phone on a tripod at hip height, good front light,
 on-screen text for viewers watching without sound, and the score visible in the last frame.
 
+**Proving it's real.** Viewers are quick to call a dance-game clip fake. With **Settings → Camera
+view → Creator mode**, the phone's screen recorder captures your camera picture with the skeleton
+tracking your body, a red **LIVE CAMERA** badge and the game's name, all in one clip. The badge
+only shows with a real camera, never in demo mode or with a test picture. End on the results
+screen: it shows a photo of your best move next to the grade and "Danced live on camera!". Record
+with media sound on so the song is in the clip, and remember the music rules above: use the demo
+song or your own theme song in official posts.
+
 ## 3. Build the share loop into the game
 
-The best marketing feature isn't built yet and should come next:
+**Creator mode** (above) already makes every round screen-recordable with proof of live play.
+The next step is to do the editing for the player:
 
 1. **"Save clip"** on the results screen: a 15 s vertical video of the best moment, with the
    skeleton overlay, score, a small logo and the challenge code burned in.
@@ -46,14 +56,16 @@ The best marketing feature isn't built yet and should come next:
    (a stitch/duet chain). Challenge codes already exist in the game; the clip recorder is the
    missing piece.
 
-Until that exists, screen-record the results screen. The code is already shown there with a Copy
-button.
+Until that exists, screen-record a round in Creator mode and end on the results screen. The
+challenge code is shown there with a Copy button, ready for the caption.
 
 ## 4. Creator partnerships
 
 - Start with **micro-creators** (roughly 5k–100k followers) in K-pop/J-pop cover dance, dance
   schools and fitness. Their audiences already dance, and they're far more likely to answer.
 - Give them an early build, a **personal challenge code** and a spot on a "creator leaderboard".
+  Show them Creator mode: their audience sees the LIVE CAMERA badge and the game's name in every
+  clip, without any editing.
 - Run a **creator battle week**: 5 creators, same song and chart, and their followers vote or try
   to beat them.
 - Later, sponsored challenges with a label launching a new single (see

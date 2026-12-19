@@ -23,7 +23,7 @@ const SMOKE_TIMEOUT_SEC := 150.0
 var settings := {
 	"player_name": "Player 1",
 	"pose_source": 0,
-	"show_camera": true,
+	"camera_view": 1,
 	"front_camera": true,
 	"audio_offset_ms": 0,
 	"difficulty": 1,
@@ -40,6 +40,8 @@ var players: Array[Dictionary] = []
 var current_player := 0
 var challenge: Dictionary = {}
 var last_results: Dictionary = {}
+## Camera picture of the best move of the last song (Creator mode). Memory only, never saved.
+var best_moment_image: Image
 
 ## Automated testing (see tools/validate_project.py --smoke).
 var smoke_test := false
@@ -109,6 +111,14 @@ func load_settings() -> void:
 		return
 	for key: String in settings.keys():
 		settings[key] = cfg.get_value("settings", key, settings[key])
+	if not cfg.has_section_key("settings", "camera_view"):
+		migrate_settings(settings, cfg.get_value("settings", "show_camera", null))
+
+
+## Settings saved by older versions: the camera image on/off switch became "camera_view".
+static func migrate_settings(values: Dictionary, old_show_camera: Variant) -> void:
+	if old_show_camera != null and not bool(old_show_camera):
+		values["camera_view"] = 0
 
 
 func save_settings() -> void:
@@ -239,6 +249,7 @@ func start_session(new_mode: Mode) -> void:
 	challenge = {}
 	current_player = 0
 	last_results = {}
+	best_moment_image = null
 	players = [{"name": str(settings["player_name"]), "results": {}}]
 	difficulty = int(settings["difficulty"])
 

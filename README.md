@@ -20,6 +20,7 @@ Think dance-mat games, but your whole body is the controller.
 | Battle modes: Solo, VS CPU idol, Local battle (2–4 players, pass the phone), Challenge codes | Done |
 | Android camera tracking plugin (CameraX + MediaPipe Pose, body landmarks only) | Compiled, and packaged into a debug APK of the game (target SDK 36, arm64). **Not yet run on a real phone** |
 | PC webcam bridge (for development without a phone) | Done (`tools/pose_bridge.py`) |
+| Creator mode: full camera picture, LIVE CAMERA badge and game logo, for screen-recorded TikTok/Shorts videos | Done; checked on PC with the bridge's test picture. **Not yet run on a real phone** |
 | Project validators (`validate_project.py`, `validate_scenes.py`) + CI | Done, self-tested |
 | Original demo song (`assets/music/neon_hearts_128bpm.ogg`, generated, royalty-free) | Done |
 
@@ -47,7 +48,36 @@ python3 tools/pose_bridge.py --show      # webcam → body tracking → game (UD
 
 Leave **Settings → Body tracking** on *Auto*: the game switches from demo to your webcam as soon
 as the bridge sends data. `python3 tools/pose_bridge.py --fake` sends a synthetic dancer if you
-only want to test the connection.
+only want to test the connection. The bridge also sends the webcam picture for the camera view
+(UDP port 4243, this computer only); `--preview-size 0` turns that off.
+
+## Recording videos (Creator mode)
+
+So that viewers can see you're really playing, turn on **Settings → Camera view → Creator mode**.
+While you dance, the stage shows:
+
+- your **full-colour camera picture** with the skeleton and target pose drawn over your body,
+- a red **LIVE CAMERA** badge with a pulsing dot. It only appears while a real camera is sending
+  fresh pictures. The demo dancer shows DEMO DANCER, and the PC bridge's `--fake` test picture
+  shows TEST CAMERA, so a recording can't pass either off as real play,
+- the **IDOL DANCE BATTLE** name, so viewers know which game it is.
+
+On the results screen you get a **photo of your best move** next to your grade, plus "Danced live
+on camera!" if a real camera was live for at least 90% of the song.
+
+To record, use the phone's own screen recorder (on most Android phones: swipe down to Quick
+Settings → **Screen record**, and choose to record media sound so the song is included). Then
+trim the video and post it. The game itself never saves or uploads the camera picture. Mind the
+music rules in [docs/MARKETING_SHORTS_TIKTOK.md](docs/MARKETING_SHORTS_TIKTOK.md): commercial
+songs get videos muted or claimed, while the built-in demo song is free to use in your videos.
+
+![Creator mode: settings, dance stage and results](docs/images/creator_mode.png)
+
+*The pictures above come from the PC webcam bridge's test picture, which is why the badge reads
+TEST CAMERA. With a real camera it turns red and reads LIVE CAMERA.*
+
+The other camera views are **Faint** (the default: a small, see-through picture behind the
+skeleton) and **Off** (skeleton only).
 
 ## Building for Android
 
@@ -125,7 +155,10 @@ tools/               validators, engine check, PC webcam bridge, demo-track gene
 
 ## Privacy note
 
-Camera images and body points stay on the phone. However, **MediaPipe Tasks (the pose library)
+Camera images and body points stay on the phone. The camera view (Faint or Creator mode) only
+draws the picture on screen; the best-move photo on the results screen is kept in memory and
+dropped when you leave. Screen recordings are made by the phone's recorder, not by the game.
+However, **MediaPipe Tasks (the pose library)
 sends anonymous usage statistics to Google**: the app's package name and version, MediaPipe
 version, task type, and frame counts and latencies. No images or landmarks are included. This
 comes with Google's `datatransport` library, which also adds the INTERNET permission. Disclose it

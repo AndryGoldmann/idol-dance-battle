@@ -22,6 +22,7 @@ import com.google.mediapipe.tasks.core.Delegate
 import com.google.mediapipe.tasks.vision.core.RunningMode
 import com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarker
 import com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarkerResult
+import java.nio.ByteBuffer
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicReference
@@ -34,19 +35,28 @@ import java.util.concurrent.atomic.AtomicReference
  * mirrored before detection so MediaPipe's left/right labels stay anatomically correct; the
  * x coordinate is mirrored afterwards so the player's left appears on screen left.
  *
+ * Optionally it also hands the camera image to the game ("camera view"): RGBA8, upright and NOT
+ * mirrored (the game flips it when drawing), scaled down to the width the game asked for.
+ * Wide frames (Creator mode) are sent every camera frame; small ones every other frame.
+ *
  * Has its own LifecycleOwner so the camera can be paused/resumed independently of the activity.
  */
 class PoseTracker(
     private val activity: Activity,
     private val useFrontCamera: Boolean,
-    private val sendPreview: Boolean,
+    previewWidth: Int,
     private val modelAsset: String,
     private val onStatus: (String) -> Unit,
 ) : LifecycleOwner {
 
     companion object {
-        private const val PREVIEW_WIDTH = 180
         private const val MIN_CONFIDENCE = 0.5f
+
+        /** Requested widths at or above this are sent every frame (smooth video for recordings). */
+        private const val FULL_RATE_WIDTH = 360
+
+        /** Frames are written into a small pool instead of a new 1 MB array per frame. */
+        private const val POOL_SIZE = 3
     }
 
     private val lifecycleRegistry = LifecycleRegistry(this)
@@ -60,10 +70,18 @@ class PoseTracker(
     private var lastTimestampMs = 0L
     private var frameCount = 0
 
+    /** Width of the camera image the game wants; 0 = none. Changeable while running. */
+    @Volatile var previewWidth: Int = previewWidth.coerceAtLeast(0)
+
+    // Pool slots. "current" is the newest finished frame; "lent" is the one last returned to
+    // Godot (it may still be copying it). The camera thread only writes a slot that is neither,
+    // and only the camera thread changes "current", so a frame is never overwritten mid-read.
     private val previewLock = Any()
-    private var previewBytes = ByteArray(0)
-    private var previewWidth = 0
-    private var previewHeight = 0
+    private val slotBytes = Array(POOL_SIZE) { ByteArray(0) }
+    private val slotWidth = IntArray(POOL_SIZE)
+    private val slotHeight = IntArray(POOL_SIZE)
+    private var currentSlot = -1
+    private var lentSlot = -1
 
     @Volatile private var previewId = 0
     @Volatile private var running = false
@@ -112,9 +130,16 @@ class PoseTracker(
 
     fun previewFrameId(): Int = previewId
 
-    fun previewSize(): IntArray = synchronized(previewLock) { intArrayOf(previewWidth, previewHeight) }
+    /** Newest camera image (RGBA8, width * height * 4 bytes), or empty before the first one. */
+    fun previewFrame(): ByteArray = synchronized(previewLock) {
+        lentSlot = currentSlot
+        if (currentSlot < 0) ByteArray(0) else slotBytes[currentSlot]
+    }
 
-    fun previewFrame(): ByteArray = synchronized(previewLock) { previewBytes }
+    /** [width, height] of the image last returned by [previewFrame]. */
+    fun previewSize(): IntArray = synchronized(previewLock) {
+        if (lentSlot < 0) IntArray(0) else intArrayOf(slotWidth[lentSlot], slotHeight[lentSlot])
+    }
 
     private fun createLandmarker() {
         // GPU is much faster on most phones; fall back to CPU if the driver refuses.
@@ -197,8 +222,9 @@ class PoseTracker(
         } catch (e: Exception) {
             onStatus("Pose detection error: ${e.message}")
         }
-        if (sendPreview && frameCount++ % 2 == 0) {
-            makePreview(upright)
+        val wanted = previewWidth
+        if (wanted > 0 && (wanted >= FULL_RATE_WIDTH || frameCount++ % 2 == 0)) {
+            makePreview(upright, wanted)
         }
     }
 
@@ -221,27 +247,25 @@ class PoseTracker(
         latest.set(out)
     }
 
-    private fun makePreview(upright: Bitmap) {
-        val w = PREVIEW_WIDTH
-        val h = (PREVIEW_WIDTH * upright.height.toFloat() / upright.width).toInt().coerceAtLeast(1)
-        val matrix = Matrix().apply {
-            postScale(-w.toFloat() / upright.width, h.toFloat() / upright.height)  // Mirror + downscale.
-            postTranslate(w.toFloat(), 0f)
+    private fun makePreview(upright: Bitmap, wanted: Int) {
+        var frame = if (upright.width > wanted) {
+            val h = (wanted * upright.height.toFloat() / upright.width).toInt().coerceAtLeast(1)
+            Bitmap.createScaledBitmap(upright, wanted, h, true)
+        } else {
+            upright
         }
-        val small = Bitmap.createBitmap(upright, 0, 0, upright.width, upright.height, matrix, true)
-        val pixels = IntArray(small.width * small.height)
-        small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
-        val rgb = ByteArray(pixels.size * 3)
-        for (i in pixels.indices) {
-            val p = pixels[i]
-            rgb[i * 3] = (p shr 16 and 0xFF).toByte()
-            rgb[i * 3 + 1] = (p shr 8 and 0xFF).toByte()
-            rgb[i * 3 + 2] = (p and 0xFF).toByte()
+        if (frame.config != Bitmap.Config.ARGB_8888) frame = frame.copy(Bitmap.Config.ARGB_8888, false)
+        val size = frame.width * frame.height * 4
+        val slot = synchronized(previewLock) {
+            (0 until POOL_SIZE).first { it != currentSlot && it != lentSlot }
         }
+        if (slotBytes[slot].size != size) slotBytes[slot] = ByteArray(size)
+        // ARGB_8888 bitmaps are stored as R, G, B, A bytes: exactly Godot's FORMAT_RGBA8.
+        frame.copyPixelsToBuffer(ByteBuffer.wrap(slotBytes[slot]))
         synchronized(previewLock) {
-            previewBytes = rgb
-            previewWidth = small.width
-            previewHeight = small.height
+            slotWidth[slot] = frame.width
+            slotHeight[slot] = frame.height
+            currentSlot = slot
         }
         previewId++
     }

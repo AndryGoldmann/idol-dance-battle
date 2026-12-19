@@ -8,12 +8,19 @@ signal source_changed(source_name: String)
 signal status_changed(text: String)
 
 enum Source { AUTO, CAMERA, UDP, DEMO }
+## What the player sees of themselves: nothing, a faint small image, or the full-colour
+## camera picture with a LIVE badge for recording videos (Creator mode).
+enum CameraView { OFF, FAINT, CREATOR }
 
 const SOURCE_NAMES: Array[String] = ["Auto", "Phone camera", "Webcam bridge (PC)", "Demo dancer (no camera)"]
+const CAMERA_VIEW_NAMES: Array[String] = ["Off", "Faint", "Creator mode"]
+const PREVIEW_WIDTHS: Array[int] = [0, 180, 480]  ## Camera image width asked for in each view.
+const LIVE_MAX_AGE_MSEC := 1000  ## The camera counts as live while images are this fresh.
 const LOST_AFTER_MSEC := 700
 const MAX_ROLL_DEGREES := 15.0
 
 var requested_source := Source.AUTO
+var camera_view := CameraView.FAINT
 var active: PoseProvider
 var android: AndroidPoseProvider
 var udp: UdpPoseProvider
@@ -41,7 +48,7 @@ func _ready() -> void:
 		add_child(p)
 		p.status_changed.connect(_on_provider_status.bind(p))
 	android.use_front_camera = bool(GameState.settings.get("front_camera", true))
-	android.want_preview = bool(GameState.settings.get("show_camera", true))
+	set_camera_view(int(GameState.settings.get("camera_view", CameraView.FAINT)))
 	set_source(int(GameState.settings.get("pose_source", Source.AUTO)))
 	add_child(DebugOverlay.new())
 
@@ -64,6 +71,12 @@ func set_source(source: int) -> void:
 				if OS.has_feature("pc"):
 					udp.start()  # Keep listening; switch over when the bridge starts sending.
 				_activate(demo)
+
+
+func set_camera_view(view: int) -> void:
+	camera_view = clampi(view, 0, CameraView.size() - 1) as CameraView
+	for p: PoseProvider in [android, udp, demo]:
+		p.set_preview_width(PREVIEW_WIDTHS[camera_view])
 
 
 func _activate(provider: PoseProvider) -> void:
@@ -91,7 +104,7 @@ func _process(_delta: float) -> void:
 		pose_rate = _rate_count * 1000.0 / float(now - _rate_start_msec)
 		_rate_count = 0
 		_rate_start_msec = now
-	elif now - _last_frame_msec > LOST_AFTER_MSEC:
+	if now - _last_frame_msec > LOST_AFTER_MSEC:
 		_latest = null
 
 
@@ -117,8 +130,29 @@ func active_name() -> String:
 	return active.provider_name() if active != null else "None"
 
 
+## Camera image for the stage (upright, not mirrored), or null.
 func preview_texture() -> Texture2D:
-	return active.get_preview_texture() if active != null else null
+	if active == null or camera_view == CameraView.OFF:
+		return null
+	return active.get_preview_texture()
+
+
+## Newest camera image for the results snapshot (memory only), or null.
+func preview_image() -> Image:
+	if active == null or camera_view == CameraView.OFF or is_demo():
+		return null
+	return active.get_preview_image()
+
+
+## True while a real camera (not the demo dancer or a test picture) is sending fresh images.
+func has_live_camera() -> bool:
+	if active == null or is_demo() or camera_view == CameraView.OFF:
+		return false
+	return is_live_preview(active.preview_age_msec(), active.preview_is_synthetic())
+
+
+static func is_live_preview(age_msec: int, synthetic: bool) -> bool:
+	return not synthetic and age_msec >= 0 and age_msec <= LIVE_MAX_AGE_MSEC
 
 
 ## Demo mode follows the chart being played so the game can be tried without a camera.

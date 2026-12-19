@@ -43,7 +43,22 @@ theme_override_font_sizes/font_size = 52
 text = "RESULTS"
 horizontal_alignment = 1
 
-[node name="GradeLabel" type="Label" parent="Margin/VBox"]
+[node name="GradeRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 32
+
+[node name="Snapshot" type="TextureRect" parent="Margin/VBox/GradeRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(204, 272)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 6
+flip_h = true
+
+[node name="GradeLabel" type="Label" parent="Margin/VBox/GradeRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 200

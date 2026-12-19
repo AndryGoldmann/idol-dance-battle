@@ -73,6 +73,10 @@ in the frame. A child and an adult doing the same pose score the same.
   can be re-judged. Server-side verification is a later step.
 - Scoring is based on angles, so it doesn't depend on body size or room size.
 - Camera tilt calibration: a slightly crooked phone doesn't cost points.
+- **Creator mode** shows the player's camera picture behind the skeleton with a LIVE CAMERA badge
+  that only appears while a real camera sends fresh pictures (never for the demo dancer or a test
+  picture). It makes recorded videos believable. It isn't anti-cheat: a modified app or a fake
+  camera feed could still fool it (see the e-sports requirements).
 
 What's still needed for real competition is in
 [WHAT_YOU_NEED.md](WHAT_YOU_NEED.md#e-sports-requirements).
@@ -82,6 +86,7 @@ What's still needed for real competition is in
 - Online challenge rooms and weekly leaderboards per song
 - Handmade "official" choreography for licensed songs, recorded with a real dancer
 - Two players at once on one camera (MediaPipe can track several people; scoring needs a split view)
-- Video export with the skeleton overlay for sharing (the best marketing feature: see
+- In-game video export ("Save clip") of the best 15 s, with the skeleton overlay and challenge
+  code. Creator mode already covers recording with the phone's screen recorder (see
   [MARKETING_SHORTS_TIKTOK.md](MARKETING_SHORTS_TIKTOK.md))
 - Calories and streaks (fitness angle), costume/stage unlocks (monetisation)

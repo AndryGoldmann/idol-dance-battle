@@ -15,6 +15,7 @@ missing, in the order it matters.
 | Tempo detection for imported songs | ✅ Works on synthetic beats | Test with 50+ real pop/K-pop/J-pop songs and fix the misses |
 | Art and audio | Clean placeholder look, 1 original demo song | Real visual identity (logo, idol characters/avatars, stage effects), UI sound effects, more songs |
 | Music catalogue | Bring-your-own-music import | Licensed or commissioned songs (see section 4) |
+| Sharing | ✅ Creator mode: camera picture + LIVE CAMERA badge + game name, for screen-recorded videos | Test on phones (frame rate with the full camera picture on), in-game "Save clip" export |
 | Online | Offline challenge codes | Accounts, leaderboards, server-side score checks |
 | iOS | – | A second camera plugin (Apple Vision or MediaPipe for iOS). The game code is shared |
 | Store release | Export preset ready (target SDK 36, camera permission, arm64) | Release keystore, store listing, privacy policy, Data safety form, age rating questionnaire |
@@ -84,6 +85,11 @@ Dance games attract teenagers and kids, and the camera is involved, so get this 
 - **Camera frames never leave the phone.** Tracking runs on the device, and only 16 body points
   reach the game. Face and finger points are discarded. Replays store points, not video. Say this
   plainly in the privacy policy and the store's Data safety form; it's a selling point.
+- **The camera view is display-only.** Faint and Creator mode draw the camera picture on screen;
+  the game doesn't save or upload it. The results screen's best-move photo stays in memory.
+  Players record videos with the phone's own screen recorder, so posting is their choice. In the
+  app and the store listing, remind players to get permission before recording or posting other
+  people, and a parent's consent for children.
 - **But disclose MediaPipe's usage statistics.** MediaPipe Tasks (0.10.21) reports to Google the
   app's package name and version, MediaPipe version, task type, and frame counts and latencies
   (no images, no landmarks), through Google's `datatransport` library. It can't simply be
@@ -105,7 +111,7 @@ E-sports is a strong long-term angle, but it needs things a casual game doesn't:
 | Need | Why | Building block already here |
 | --- | --- | --- |
 | Server-side score verification | Challenge codes have a checksum, but a modified app could fake a score | Replays (pose stream + chart) can be re-judged on a server with the same code |
-| Anti-cheat for the camera | Someone could play a video of a pro dancer in front of the camera, or inject a fake camera feed | Liveness checks (random "wave" prompts), device attestation (Play Integrity API), suspicious-perfection flags |
+| Anti-cheat for the camera | Someone could play a video of a pro dancer in front of the camera, or inject a fake camera feed | Creator mode's LIVE CAMERA badge (shows viewers real play, but it isn't proof), liveness checks (random "wave" prompts), device attestation (Play Integrity API), suspicious-perfection flags |
 | Device fairness | Cameras, frame rates and model speed differ between phones | Use the same pose model in ranked play, a minimum frame rate, and approved devices for tournaments |
 | Fixed official charts | Generated charts are fair but players want learnable routines | `Choreography.to_dict()` lets a choreographer save handmade charts |
 | Tournament tools | Brackets, referees, a spectator view, a broadcast overlay | Skeleton rendering is already separate from the camera image |

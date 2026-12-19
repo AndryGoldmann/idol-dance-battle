@@ -35,7 +35,7 @@ theme_override_constants/margin_bottom = 56
 
 [node name="VBox" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="Header" type="Label" parent="Margin/VBox"]
 layout_mode = 2
@@ -66,11 +66,29 @@ unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 80)
 
-[node name="CameraCheck" type="CheckButton" parent="Margin/VBox"]
+[node name="CameraRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CameraTitle" type="Label" parent="Margin/VBox/CameraRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Camera view"
+
+[node name="CameraViewOption" type="OptionButton" parent="Margin/VBox/CameraRow"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Show camera image behind you"
-custom_minimum_size = Vector2(0, 72)
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 80)
+clip_text = true
+
+[node name="CameraNote" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = ""
+autowrap_mode = 3
+modulate = Color(1, 1, 1, 0.8)
 
 [node name="FrontCameraCheck" type="CheckButton" parent="Margin/VBox"]
 unique_name_in_owner = true
@@ -135,7 +153,7 @@ text = "Save & back"
 
 [connection signal="text_changed" from="Margin/VBox/NameEdit" to="." method="_on_name_edit_text_changed"]
 [connection signal="item_selected" from="Margin/VBox/SourceOption" to="." method="_on_source_option_item_selected"]
-[connection signal="toggled" from="Margin/VBox/CameraCheck" to="." method="_on_camera_check_toggled"]
+[connection signal="item_selected" from="Margin/VBox/CameraRow/CameraViewOption" to="." method="_on_camera_view_option_item_selected"]
 [connection signal="toggled" from="Margin/VBox/FrontCameraCheck" to="." method="_on_front_camera_check_toggled"]
 [connection signal="toggled" from="Margin/VBox/DebugCheck" to="." method="_on_debug_check_toggled"]
 [connection signal="value_changed" from="Margin/VBox/OffsetSlider" to="." method="_on_offset_slider_value_changed"]

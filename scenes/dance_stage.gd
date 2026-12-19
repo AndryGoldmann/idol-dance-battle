@@ -4,6 +4,11 @@ extends Control
 ## The phone sits 2-3 m away, so everything the player must read is big: the target pose
 ## (ghost over your own body + cards sliding into the NOW circle), a one-line correction
 ## ("Raise left arm") with an arrow on the limb, and limb colors (green/yellow/red).
+##
+## Creator mode (Settings > Camera view) shows the full-colour camera picture behind the
+## skeleton plus a LIVE CAMERA badge, so screen recordings prove the dancing is real. The badge
+## only says LIVE while a real camera is sending fresh images: never for the demo dancer or the
+## webcam bridge's test picture.
 
 enum State { CALIBRATING, LISTENING, PLAYING, FINISHED }
 
@@ -12,6 +17,13 @@ const ALLOW_SKIP_AFTER := 5.0
 const GHOST_LEAD := 1.6
 const REPLAY_FPS := 15.0
 const JUDGMENT_COLORS: Array[Color] = [Color(1.0, 0.84, 0.25), Color(0.35, 1.0, 0.55), Color(0.4, 0.8, 1.0), Color(1.0, 0.3, 0.35)]
+const FAINT_CAMERA_ALPHA := 0.45
+const CREATOR_LINE_WIDTH := 10.0
+const CREATOR_SKELETON_ALPHA := 0.85
+const BADGE_LIVE_COLOR := Color(0.9, 0.08, 0.2)
+const BADGE_OFF_COLOR := Color(0.3, 0.3, 0.36)
+## Share of the song a real camera must be live for the results to say "Danced live on camera".
+const LIVE_SHARE_FOR_RESULTS := 0.9
 
 @onready var conductor: Conductor = %Conductor
 @onready var camera_preview: TextureRect = %CameraPreview
@@ -28,6 +40,10 @@ const JUDGMENT_COLORS: Array[Color] = [Color(1.0, 0.84, 0.25), Color(0.35, 1.0, 
 @onready var hint_label: Label = %HintLabel
 @onready var center_message: Label = %CenterMessage
 @onready var pause_panel: PanelContainer = %PausePanel
+@onready var creator_bar: HBoxContainer = %CreatorBar
+@onready var camera_badge: PanelContainer = %CameraBadge
+@onready var badge_dot: Panel = %BadgeDot
+@onready var badge_label: Label = %BadgeLabel
 
 var library: PoseLibrary
 var chart: Choreography
@@ -44,6 +60,11 @@ var _judgment_tween: Tween
 var _replay := PackedFloat32Array()
 var _replay_timer := 0.0
 var _last_t := 0.0
+var _creator := false
+var _live_time := 0.0
+var _play_time := 0.0
+var _moment_images := {}  ## Move index -> camera image at that move's best pose so far.
+var _best_moment_accuracy := -1.0
 
 
 func _ready() -> void:
@@ -60,7 +81,7 @@ func _ready() -> void:
 	rival_label.visible = vs_cpu or GameState.mode == GameState.Mode.CHALLENGE
 	if GameState.mode == GameState.Mode.CHALLENGE:
 		rival_label.text = "Score to beat: %d" % int(GameState.challenge.get("score", 0))
-	camera_preview.visible = bool(GameState.settings["show_camera"])
+	_setup_camera_view()
 
 	var stream := GameState.load_stream(GameState.song)
 	if stream == null:
@@ -82,9 +103,46 @@ func _ready() -> void:
 	_enter(State.CALIBRATING)
 
 
+func _setup_camera_view() -> void:
+	var view := PoseService.camera_view
+	_creator = view == PoseService.CameraView.CREATOR
+	camera_preview.visible = view != PoseService.CameraView.OFF
+	camera_preview.flip_h = true  # Camera images arrive unmirrored; show a mirror view.
+	camera_preview.modulate.a = 1.0 if _creator else FAINT_CAMERA_ALPHA
+	creator_bar.visible = _creator
+	GameState.best_moment_image = null
+	if _creator:
+		player_view.line_width = CREATOR_LINE_WIDTH
+		player_view.modulate.a = CREATOR_SKELETON_ALPHA
+		_update_camera_badge()
+
+
+## Badge text and colour: LIVE only for a real camera with fresh images.
+static func camera_badge_state(demo: bool, live: bool, has_image: bool) -> Dictionary:
+	if demo:
+		return {"text": "DEMO DANCER", "live": false}
+	if live:
+		return {"text": "LIVE CAMERA", "live": true}
+	if has_image:
+		return {"text": "TEST CAMERA", "live": false}
+	return {"text": "NO CAMERA", "live": false}
+
+
+func _update_camera_badge() -> void:
+	var live := PoseService.has_live_camera()
+	var state_info := camera_badge_state(PoseService.is_demo(), live, camera_preview.texture != null)
+	badge_label.text = state_info["text"]
+	camera_badge.self_modulate = BADGE_LIVE_COLOR if live else BADGE_OFF_COLOR
+	badge_dot.visible = live
+	if live:
+		badge_dot.modulate.a = 0.55 + 0.45 * absf(sin(Time.get_ticks_msec() / 1000.0 * PI))
+
+
 func _setup_chart() -> void:
 	judge = Judge.new(chart, library)
 	judge.move_judged.connect(_on_move_judged)
+	if _creator:
+		judge.best_moment.connect(_on_best_moment)
 	move_lane.chart = chart
 	move_lane.library = library
 	move_lane.grades = judge.move_grades
@@ -111,6 +169,8 @@ func _process(delta: float) -> void:
 	player_view.set_frame(frame)
 	if camera_preview.visible:
 		camera_preview.texture = PoseService.preview_texture()
+	if _creator:
+		_update_camera_badge()
 	match state:
 		State.CALIBRATING:
 			_update_calibration(frame, delta)
@@ -189,6 +249,9 @@ func _update_playing(frame: PoseFrame, delta: float) -> void:
 	song_progress.value = t / maxf(conductor.song_length(), 1.0)
 	_update_guidance(t)
 	_record_replay(frame, delta)
+	_play_time += delta
+	if PoseService.has_live_camera():
+		_live_time += delta
 	if judge.is_finished() and t > chart.last_move_end() + 1.5:
 		_finish()
 
@@ -241,7 +304,18 @@ func _record_replay(frame: PoseFrame, delta: float) -> void:
 	_replay.append_array(packet)
 
 
-func _on_move_judged(_index: int, grade: int, _accuracy: float, points: int) -> void:
+func _on_best_moment(index: int, _value: float) -> void:
+	var img := PoseService.preview_image()
+	if img != null:
+		_moment_images[index] = img  # Images are replaced, never edited, so no copy is needed.
+
+
+func _on_move_judged(index: int, grade: int, accuracy: float, points: int) -> void:
+	if _moment_images.has(index):
+		if grade != Judge.Grade.MISS and accuracy > _best_moment_accuracy:
+			_best_moment_accuracy = accuracy
+			GameState.best_moment_image = _moment_images[index]
+		_moment_images.erase(index)
 	var text := Judge.GRADE_NAMES[grade]
 	if grade != Judge.Grade.MISS:
 		text += "\n+%d" % points
@@ -282,6 +356,7 @@ func _finish() -> void:
 		results["rival"] = rival_judge.results()
 	results["song_title"] = str(GameState.song.get("title", ""))
 	results["demo"] = PoseService.is_demo()
+	results["live_camera"] = _play_time > 0.0 and _live_time >= LIVE_SHARE_FOR_RESULTS * _play_time
 	conductor.stop()
 	PoseService.clear_demo_chart()
 	GameState.record_result(results)

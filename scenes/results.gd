@@ -1,10 +1,12 @@
 extends Control
 ## Score, grade, per-limb feedback, battle standings and a shareable challenge code.
+## In Creator mode the camera picture of your best move is shown next to the grade.
 
 const GRADE_COLORS := {"S": Color(1.0, 0.84, 0.25), "A": Color(0.35, 1.0, 0.55), "B": Color(0.4, 0.8, 1.0),
 	"C": Color(0.85, 0.6, 1.0), "D": Color(1.0, 0.45, 0.45)}
 
 @onready var grade_label: Label = %GradeLabel
+@onready var snapshot: TextureRect = %Snapshot
 @onready var score_label: Label = %ScoreLabel
 @onready var stats_label: Label = %StatsLabel
 @onready var battle_label: Label = %BattleLabel
@@ -20,6 +22,9 @@ func _ready() -> void:
 	var letter := str(r["letter"])
 	grade_label.text = letter
 	grade_label.modulate = GRADE_COLORS.get(letter, Color.WHITE)
+	if GameState.best_moment_image != null:
+		snapshot.texture = ImageTexture.create_from_image(GameState.best_moment_image)
+		snapshot.visible = true
 	score_label.text = "%s\n%d pts  (%d%%)" % [GameState.current_player_name(), int(r["score"]), roundi(float(r["ratio"]) * 100.0)]
 	stats_label.text = _stats_text(r)
 	battle_label.text = _battle_text(r)
@@ -55,6 +60,8 @@ func _stats_text(r: Dictionary) -> String:
 			lines.append("Every limb on point!")
 	if r.get("demo", false):
 		lines.append("(Demo dancer - no camera connected)")
+	elif r.get("live_camera", false):
+		lines.append("Danced live on camera!")
 	return "\n".join(lines)
 
 

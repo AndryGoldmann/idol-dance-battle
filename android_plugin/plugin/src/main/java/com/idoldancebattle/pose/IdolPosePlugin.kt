@@ -11,7 +11,7 @@ import org.godotengine.godot.plugin.UsedByGodot
  *
  * GDScript usage (see scripts/providers/android_pose_provider.gd):
  *   var p = Engine.get_singleton("IdolPose")
- *   p.startTracking(true, true)            # front camera, send preview frames
+ *   p.startTracking(true, 480)             # front camera, 480 px wide camera image (0 = none)
  *   var packet: PackedFloat32Array = p.getLatestPose()
  *
  * Pose packet layout (50 floats): [t_seconds, aspect, (x, y, visibility) x 16 joints].
@@ -41,9 +41,12 @@ class IdolPosePlugin(godot: Godot) : GodotPlugin(godot) {
 
     override fun getPluginSignals(): Set<SignalInfo> = setOf(statusSignal)
 
-    /** Opens the camera and starts the pose model. Ask for CAMERA permission first. */
+    /**
+     * Opens the camera and starts the pose model. Ask for CAMERA permission first.
+     * previewWidth: width of the camera image the game wants to draw (0 = no image).
+     */
     @UsedByGodot
-    fun startTracking(useFrontCamera: Boolean, sendPreview: Boolean) {
+    fun startTracking(useFrontCamera: Boolean, previewWidth: Int) {
         val act = activity
         if (act == null) {
             emitStatus("Camera unavailable: no activity")
@@ -51,7 +54,7 @@ class IdolPosePlugin(godot: Godot) : GodotPlugin(godot) {
         }
         act.runOnUiThread {
             tracker?.stop()
-            tracker = PoseTracker(act, useFrontCamera, sendPreview, BuildConfig.POSE_MODEL_ASSET, ::emitStatus)
+            tracker = PoseTracker(act, useFrontCamera, previewWidth, BuildConfig.POSE_MODEL_ASSET, ::emitStatus)
                 .also { it.start() }
         }
     }
@@ -71,17 +74,26 @@ class IdolPosePlugin(godot: Godot) : GodotPlugin(godot) {
     @UsedByGodot
     fun isTracking(): Boolean = tracker?.isRunning() == true
 
+    /** Changes the camera image width without restarting the camera (0 = stop sending images). */
+    @UsedByGodot
+    fun setPreviewWidth(width: Int) {
+        tracker?.previewWidth = width.coerceAtLeast(0)
+    }
+
     /** Increments every time a new preview image is available. */
     @UsedByGodot
     fun getPreviewFrameId(): Int = tracker?.previewFrameId() ?: -1
 
-    /** [width, height] of the preview image. */
-    @UsedByGodot
-    fun getPreviewSize(): IntArray = tracker?.previewSize() ?: IntArray(0)
-
-    /** Small mirrored RGB8 camera image (width * height * 3 bytes) to draw behind the skeleton. */
+    /**
+     * Newest camera image: RGBA8 (width * height * 4 bytes), upright, NOT mirrored.
+     * Shown on screen only; it is never saved or sent anywhere. Call before getPreviewSize().
+     */
     @UsedByGodot
     fun getPreviewFrame(): ByteArray = tracker?.previewFrame() ?: ByteArray(0)
+
+    /** [width, height] of the image last returned by getPreviewFrame(). */
+    @UsedByGodot
+    fun getPreviewSize(): IntArray = tracker?.previewSize() ?: IntArray(0)
 
     /** Average time (ms) from camera frame to pose; shown in the in-game performance overlay. */
     @UsedByGodot

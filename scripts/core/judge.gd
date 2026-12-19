@@ -5,6 +5,8 @@ extends RefCounted
 ## PERFECT / GREAT / GOOD / MISS, with combo bonuses.
 
 signal move_judged(index: int, grade: int, accuracy: float, points: int)
+## The pose for a move just got better than before in its window (e.g. to grab a snapshot).
+signal best_moment(index: int, value: float)
 
 enum Grade { PERFECT, GREAT, GOOD, MISS }
 
@@ -158,6 +160,7 @@ func _offer_best(entry: Dictionary, value: float, ev: Dictionary) -> void:
 	if value > float(entry["best"]):
 		entry["best"] = value
 		entry["best_limbs"] = ev["limb_scores"]
+		best_moment.emit(int(entry["index"]), value)
 
 
 func _scored_limbs_as_zero(index: int) -> PackedFloat32Array:
