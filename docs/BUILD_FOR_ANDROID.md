@@ -205,12 +205,6 @@ When it's done, you have the APK file, about 100 MB.
 Test builds are signed with the automatic debug key. Google Play needs your own **release key**
 and an **AAB** file instead of an APK.
 
-> **Fix this before the first Play upload.** Google Play only accepts apps whose native code
-> supports 16 KB memory pages. The MediaPipe version this project uses (0.10.21) doesn't, so
-> Play would reject the upload. MediaPipe 0.10.26 and newer do. A developer needs to update
-> MediaPipe in `android_plugin/plugin/build.gradle.kts` and `addons/idol_pose/plugin.gd`,
-> rebuild the plugin and test on a phone. Debug APKs you install yourself are not affected.
-
 1. **Create a release key once** (`keytool` is in the JDK's `bin` folder):
 
    ```bash
@@ -251,3 +245,11 @@ APK, `.aab` for AAB.
 Rebuild the camera plugin only if you change its Kotlin code in `android_plugin/`. The README's
 "Building for Android" section shows how. Before committing changes, run the checks in
 [VALIDATION.md](VALIDATION.md).
+
+**16 KB memory pages.** Google Play only accepts apps whose native code (the
+`lib/arm64-v8a/*.so` files in the APK) supports 16 KB memory pages. With Godot 4.8 and
+MediaPipe 0.10.35 it all does. If you update MediaPipe or add a plugin with native code, check
+an exported APK again: open it in Android Studio with **Build → Analyze APK…**, which flags
+libraries that aren't 16 KB aligned, or run `readelf -lW` on each `.so` (every `LOAD` line must
+end in `0x4000` or more). `zipalign -c -P 16 -v 4` from build-tools 35+ only checks where the
+files sit inside the APK, so it can pass even when a library isn't aligned.

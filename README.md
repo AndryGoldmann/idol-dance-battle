@@ -166,9 +166,9 @@ dropped when you leave. Screen recordings are made by the phone's recorder, not 
 However, **MediaPipe Tasks (the pose library)
 sends anonymous usage statistics to Google**: the app's package name and version, MediaPipe
 version, task type, and frame counts and latencies. No images or landmarks are included. This
-comes with Google's `datatransport` library, which also adds the INTERNET permission. Disclose it
-in your privacy policy and Play Data safety form, or plan to build MediaPipe without it (see
-[docs/WHAT_YOU_NEED.md](docs/WHAT_YOU_NEED.md#5-privacy-safety-and-minors)).
+comes with Google's `datatransport` library, which also adds the INTERNET and ACCESS_NETWORK_STATE
+permissions. Disclose it in your privacy policy and Play Data safety form, or plan to build
+MediaPipe without it (see [docs/WHAT_YOU_NEED.md](docs/WHAT_YOU_NEED.md#5-privacy-safety-and-minors)).
 
 ## Licences to keep in mind
 
