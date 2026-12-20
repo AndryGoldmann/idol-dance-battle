@@ -52,10 +52,14 @@ dependencies {
     implementation("androidx.camera:camera-camera2:1.4.2")
     implementation("androidx.camera:camera-lifecycle:1.4.2")
     implementation("androidx.lifecycle:lifecycle-runtime:2.8.7")
-    // Note: MediaPipe Tasks sends anonymous usage stats (app id/version, task type, latencies;
-    // no images or landmarks) via com.google.android.datatransport, which also adds INTERNET.
-    // Disclose it in the privacy policy; see docs/WHAT_YOU_NEED.md.
-    implementation("com.google.mediapipe:tasks-vision:0.10.21")
+    // Google Play needs 16 KB-aligned native code: MediaPipe 0.10.26+ has it, 0.10.21 didn't.
+    // Since 0.10.33 the native library is libmediapipe_tasks_jni.so from tasks-core (a dependency
+    // of tasks-vision). After an update, check the exported APK (docs/BUILD_FOR_ANDROID.md).
+    // Note: MediaPipe Tasks always sends anonymous usage stats (app id/version, task type,
+    // latencies; no images or landmarks) via com.google.android.datatransport, which also adds the
+    // INTERNET and ACCESS_NETWORK_STATE permissions. Still the case in 0.10.35, with no switch to
+    // turn it off. Disclose it in the privacy policy; see docs/WHAT_YOU_NEED.md.
+    implementation("com.google.mediapipe:tasks-vision:0.10.35")
 }
 
 // Download the MediaPipe pose model into the plugin's assets (once).
