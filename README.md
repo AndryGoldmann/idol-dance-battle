@@ -27,6 +27,7 @@ Think dance-mat games, but your whole body is the controller.
 The docs folder answers the business questions:
 
 - [docs/WHAT_YOU_NEED.md](docs/WHAT_YOU_NEED.md): what's still needed to ship (team, costs, music licensing, privacy, e-sports)
+- [docs/BUILD_FOR_ANDROID.md](docs/BUILD_FOR_ANDROID.md): step-by-step guide to building the game on a PC and installing it on an Android phone
 - [docs/INVESTOR_PITCH.md](docs/INVESTOR_PITCH.md): how to get stakeholders' attention and make the investment case
 - [docs/MARKETING_SHORTS_TIKTOK.md](docs/MARKETING_SHORTS_TIKTOK.md): YouTube Shorts and TikTok plan
 - [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md): rules, scoring and modes
@@ -80,6 +81,10 @@ The other camera views are **Faint** (the default: a small, see-through picture 
 skeleton) and **Off** (skeleton only).
 
 ## Building for Android
+
+**New to this? Follow [docs/BUILD_FOR_ANDROID.md](docs/BUILD_FOR_ANDROID.md)**: a step-by-step
+guide from installing the tools to playing on your phone, with fixes for common errors. The
+short version for developers:
 
 You need a computer with Godot 4.8, **JDK 17+** and the **Android SDK** (installing Android
 Studio is the easiest way to get it).
