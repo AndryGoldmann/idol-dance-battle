@@ -51,7 +51,7 @@ More differences in several important ways:
 | Choreography | Fixed, professionally choreographed routines | Generated charts plus custom Dance Maker choreography |
 | Battle modes | Shared-party/phone-session scoring | Solo, CPU battle, local pass-the-phone battle, and challenge codes |
 | Setup | Browser-based; no app download for the main experience | Godot Android app or PC demo |
-| Monetization | Songs, subscriptions, or time-based access depending on availability | No monetisation currently implemented |
+| Monetization | Songs, subscriptions, or time-based access depending on availability | No monetisation currently implemented and no planning for it |
 | Recording | Social/content sharing depends on the platform/device | Built-in Android screen recorder and Creator mode |
 
 Just Dance Now is generally closer to a party rhythm game than to a body-tracking battle. Idol Dance Battle is currently the more customizable alternative, but it is also only a prototype and requires substantially more camera setup and testing.
