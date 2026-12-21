@@ -8,9 +8,10 @@ skills. Follow the steps in order.
 >
 > - Godot calls its Android app "early access", and building Android apps on Android (with
 >   Gradle) has only been possible since Godot 4.6. These steps follow the official Godot 4.8
->   documentation and the source code of the two apps. They haven't been tried on a real
->   device for this project yet. If you get stuck, the computer route in
->   [BUILD_FOR_ANDROID.md](BUILD_FOR_ANDROID.md) is the tested one.
+>   documentation and the source code of the two apps. The phone's camera has been tested with
+>   this project on a real mid-range phone (see "Tested on" below). The full build on the phone
+>   has not yet been confirmed end to end. If you get stuck, the computer route in
+>   [BUILD_FOR_ANDROID.md](BUILD_FOR_ANDROID.md) is the fully tested one.
 > - **The Play button inside the Godot app won't use your camera.** The body tracking is an
 >   Android plugin that only goes into the **exported app**. Inside Godot, the game runs with
 >   the demo dancer. To dance with the camera, export the app (Part 3) and install it.
@@ -19,13 +20,19 @@ skills. Follow the steps in order.
 
 - [ ] An Android phone or tablet with **Android 7.0 or newer** and a 64-bit processor (almost
       every device from 2017 onwards; Chromebooks that run Android apps work too)
-- [ ] **6 GB of RAM or more** (8 GB is safer): the build tool can use more than 4 GB of memory
+- [ ] **6 GB of RAM or more** (8 GB is safer): the build tool can use more than 4 GB of memory.
+      Close other apps before building: the tested phone had about 3 GB of its 7.6 GB free with
+      apps open
 - [ ] **At least 6 GB of free storage**
 - [ ] **Wi-Fi**: the first build downloads about 2 GB in total
 - [ ] A **charger**: building is heavy work, so keep the device plugged in
 - [ ] A camera on the device (the game uses the front, selfie camera by default)
 - [ ] Optional: a Bluetooth keyboard and mouse, or a stylus. Godot's editor is designed for big
       screens, so a tablet, or a phone turned sideways, is much easier to use
+
+**Tested on:** Samsung SM-A165M, MediaTek Helio G99 (8 cores), 7.6 GB RAM, Android 16 (API 36),
+front camera 1080×1920 at 58 frames per second. Its camera worked without problems. A mid-range
+phone like this meets the requirements above.
 
 The camera plugin is already built and included in the project, so you don't have to compile
 anything yourself.

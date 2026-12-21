@@ -18,6 +18,8 @@ a new build takes 1–2 minutes.
 - [ ] An internet connection (the first build downloads a lot)
 - [ ] An Android phone with **Android 7.0 or newer** and a 64-bit processor (almost every phone
       from 2017 onwards)
+      A mid-range phone is enough: a Samsung SM-A165M (MediaTek Helio G99, 7.6 GB RAM, Android 16)
+      has had its camera tested with this game
 - [ ] A USB cable for the phone (optional, but it makes installing easier)
 
 You **don't** need to build the camera plugin: it's already built and included in the project
