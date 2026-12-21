@@ -3,6 +3,9 @@
 This guide takes you from "nothing installed" to "the game running on my phone". You don't need
 to know programming. Follow the steps in order.
 
+No computer? See [BUILD_ON_ANDROID.md](BUILD_ON_ANDROID.md) to build on an Android phone or
+tablet with Godot's Android app.
+
 **What you get at the end:** an **APK** file (an Android app installer, about 100 MB) that you
 install on your phone.
 
@@ -56,6 +59,12 @@ build.
    folder, and open it. The first import takes a minute.
 2. In the top menu, click **Editor → Manage Export Templates…**.
 3. Click **Download and Install**. Wait until it finishes (it's about 1 GB), then close the window.
+
+> **Shortcut, new in Godot 4.8:** click **Project → Setup Android Build…** and follow the
+> dialogs. Godot downloads and installs Java and the Android SDK for you (in its own folder)
+> and adds the Android build template to the project. If that finishes without errors, **skip
+> steps 4–7 and go to step 8**. If it fails (for example behind a company firewall), or you'd
+> rather use Android Studio, do steps 4–7 by hand.
 
 ### Step 4. Install Java (JDK 17)
 
@@ -120,7 +129,7 @@ Tip: if both paths are already filled in, Godot found them by itself (from the `
 This game uses a camera plugin, so Godot must build the app with Gradle, and Gradle needs a
 template inside the project.
 
-1. In Godot, click **Project → Install Android Build Template…**, then **Install**.
+1. In Godot, click **Project → Setup Android Build…** and follow the dialog.
 2. A new `android` folder appears in the project. It's normal, and git ignores it.
 
 Do this again if you download the project into a new folder or update Godot. Godot tells you

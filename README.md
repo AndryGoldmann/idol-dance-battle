@@ -28,6 +28,7 @@ The docs folder answers the business questions:
 
 - [docs/WHAT_YOU_NEED.md](docs/WHAT_YOU_NEED.md): what's still needed to ship (team, costs, music licensing, privacy, e-sports)
 - [docs/BUILD_FOR_ANDROID.md](docs/BUILD_FOR_ANDROID.md): step-by-step guide to building the game on a PC and installing it on an Android phone
+- [docs/BUILD_ON_ANDROID.md](docs/BUILD_ON_ANDROID.md): step-by-step guide to building the game on an Android phone or tablet with Godot's Android app (no computer)
 - [docs/INVESTOR_PITCH.md](docs/INVESTOR_PITCH.md): how to get stakeholders' attention and make the investment case
 - [docs/MARKETING_SHORTS_TIKTOK.md](docs/MARKETING_SHORTS_TIKTOK.md): YouTube Shorts and TikTok plan
 - [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md): rules, scoring and modes
@@ -83,8 +84,9 @@ skeleton) and **Off** (skeleton only).
 ## Building for Android
 
 **New to this? Follow [docs/BUILD_FOR_ANDROID.md](docs/BUILD_FOR_ANDROID.md)**: a step-by-step
-guide from installing the tools to playing on your phone, with fixes for common errors. The
-short version for developers:
+guide from installing the tools to playing on your phone, with fixes for common errors. No
+computer? [docs/BUILD_ON_ANDROID.md](docs/BUILD_ON_ANDROID.md) shows how to build on the phone
+itself with Godot's Android app. The short version for developers:
 
 You need a computer with Godot 4.8, **JDK 17+** and the **Android SDK** (installing Android
 Studio is the easiest way to get it).
@@ -96,8 +98,9 @@ Studio is the easiest way to get it).
    ./gradlew assemble          # Windows: gradlew.bat assemble
    ```
    This copies fresh `IdolPose-debug.aar` / `IdolPose-release.aar` into `addons/idol_pose/bin/`.
-2. In Godot: **Project → Install Android Build Template**, then **Editor → Editor Settings →
-   Export → Android**, and set the Java SDK and Android SDK paths.
+2. In Godot: **Project → Setup Android Build…**. Godot 4.8 can download Java and the Android SDK
+   for you there; or set the Java SDK and Android SDK paths yourself in **Editor → Editor
+   Settings → Export → Android**.
 3. **Project → Export → Android**. The preset is ready: Gradle build on, camera permission on,
    arm64, target SDK 36 (required by Google Play for new apps and updates since 31 Aug 2026).
    Create a release keystore for store builds, and keep the keystore and its passwords out of
