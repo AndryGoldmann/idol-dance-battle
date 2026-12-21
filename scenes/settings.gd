@@ -17,6 +17,11 @@ const CAMERA_NOTES: Array[String] = [
 @onready var offset_label: Label = %OffsetLabel
 @onready var cpu_slider: HSlider = %CpuSlider
 @onready var cpu_label: Label = %CpuLabel
+@onready var card_size_label: Label = %CardSizeLabel
+@onready var card_size_slider: HSlider = %CardSizeSlider
+@onready var card_speed_label: Label = %CardSpeedLabel
+@onready var card_speed_slider: HSlider = %CardSpeedSlider
+@onready var record_check: CheckButton = %RecordCheck
 @onready var status_label: Label = %StatusLabel
 
 
@@ -35,6 +40,11 @@ func _ready() -> void:
 	debug_check.set_pressed_no_signal(bool(GameState.settings.get("show_debug", false)))
 	offset_slider.value = float(GameState.settings["audio_offset_ms"])
 	cpu_slider.value = float(GameState.settings["cpu_skill"]) * 100.0
+	card_size_slider.value = float(GameState.settings["card_scale"]) * 100.0
+	card_speed_slider.value = float(GameState.settings["card_speed"]) * 100.0
+	# The screen recorder needs the Android plugin on Android 10 or newer.
+	record_check.visible = PoseService.recorder.is_supported()
+	record_check.set_pressed_no_signal(bool(GameState.settings["record_video"]))
 	_update_labels()
 	PoseService.status_changed.connect(_on_pose_status)
 	_on_pose_status(PoseService.status_text)
@@ -48,6 +58,8 @@ func _notification(what: int) -> void:
 func _update_labels() -> void:
 	offset_label.text = "Audio sync: %+d ms" % int(offset_slider.value)
 	cpu_label.text = "CPU idol skill: %d%%" % int(cpu_slider.value)
+	card_size_label.text = "Pose card size: %d%%" % int(card_size_slider.value)
+	card_speed_label.text = "Pose card speed: %.1fx" % (card_speed_slider.value / 100.0)
 
 
 func _on_pose_status(text: String) -> void:
@@ -90,6 +102,20 @@ func _on_offset_slider_value_changed(value: float) -> void:
 func _on_cpu_slider_value_changed(value: float) -> void:
 	GameState.settings["cpu_skill"] = value / 100.0
 	_update_labels()
+
+
+func _on_card_size_slider_value_changed(value: float) -> void:
+	GameState.settings["card_scale"] = value / 100.0
+	_update_labels()
+
+
+func _on_card_speed_slider_value_changed(value: float) -> void:
+	GameState.settings["card_speed"] = value / 100.0
+	_update_labels()
+
+
+func _on_record_check_toggled(toggled_on: bool) -> void:
+	GameState.settings["record_video"] = toggled_on
 
 
 func _on_back_pressed() -> void:

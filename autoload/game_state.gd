@@ -10,12 +10,14 @@ const SCENE_BATTLE_SETUP := "res://scenes/battle_setup.tscn"
 const SCENE_SETTINGS := "res://scenes/settings.tscn"
 const SCENE_STAGE := "res://scenes/dance_stage.tscn"
 const SCENE_RESULTS := "res://scenes/results.tscn"
+const SCENE_DANCE_MAKER := "res://scenes/dance_maker.tscn"
 
 const SETTINGS_PATH := "user://settings.cfg"
 const SONGS_PATH := "user://songs.json"
 const BUILTIN_SONGS_PATH := "res://data/songs.json"
 const SONG_DIR := "user://songs"
 const REPLAY_DIR := "user://replays"
+const CHART_DIR := "user://charts"
 const MAX_REPLAYS := 20
 const AUDIO_EXTENSIONS: Array[String] = ["mp3", "ogg", "wav"]
 const SMOKE_TIMEOUT_SEC := 150.0
@@ -29,6 +31,9 @@ var settings := {
 	"difficulty": 1,
 	"cpu_skill": 0.6,
 	"show_debug": false,
+	"card_scale": 1.0,       ## Pose-card size (0.7 - 1.5).
+	"card_speed": 1.0,       ## Pose-card speed (0.5 - 2.0); higher = cards arrive faster, less look-ahead.
+	"record_video": false,   ## Android 10+: record the screen while dancing.
 }
 var songs: Array[Dictionary] = []
 
@@ -39,6 +44,8 @@ var chart_seed := 0
 var players: Array[Dictionary] = []
 var current_player := 0
 var challenge: Dictionary = {}
+## Play the player's own Dance Maker chart for this song instead of the generated one.
+var use_custom_chart := false
 var last_results: Dictionary = {}
 ## Camera picture of the best move of the last song (Creator mode). Memory only, never saved.
 var best_moment_image: Image
@@ -247,6 +254,7 @@ func store_detected_tempo(bpm: float, offset: float, start_beat: int) -> void:
 func start_session(new_mode: Mode) -> void:
 	mode = new_mode
 	challenge = {}
+	use_custom_chart = false
 	current_player = 0
 	last_results = {}
 	best_moment_image = null
@@ -311,6 +319,12 @@ func tempo_known() -> bool:
 
 ## The chart for the current song, or null while the tempo is still unknown.
 func build_chart(library: PoseLibrary, duration: float) -> Choreography:
+	if use_custom_chart and mode != Mode.CHALLENGE:
+		var own := load_custom_chart(str(song.get("id", "")))
+		if own != null:
+			own.duration = ceilf(duration)
+			register_custom_poses(library, own)
+			return own
 	if not tempo_known():
 		return null
 	song["duration"] = duration
@@ -325,8 +339,8 @@ func build_chart(library: PoseLibrary, duration: float) -> Choreography:
 
 
 func make_challenge_code(score: int) -> String:
-	if not tempo_known():
-		return ""
+	if not tempo_known() or use_custom_chart:
+		return ""  # Codes rebuild generated charts from a seed; Dance Maker charts can't be sent that way.
 	return ChallengeCode.encode({
 		"difficulty": difficulty,
 		"fingerprint": int(song.get("fingerprint", 0)),
@@ -378,3 +392,46 @@ func save_replay(chart: Choreography, frames: PackedFloat32Array, results: Dicti
 	while files.size() > MAX_REPLAYS:
 		DirAccess.remove_absolute("%s/%s" % [REPLAY_DIR, files.pop_front()])
 	return path
+
+
+# --- Dance Maker charts ----------------------------------------------------
+
+static func chart_path(song_id: String) -> String:
+	return "%s/%s.json" % [CHART_DIR, song_id.validate_filename()]
+
+
+func has_custom_chart(song_id: String) -> bool:
+	return not song_id.is_empty() and FileAccess.file_exists(chart_path(song_id))
+
+
+func load_custom_chart(song_id: String) -> Choreography:
+	if not has_custom_chart(song_id):
+		return null
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(chart_path(song_id)))
+	if typeof(data) != TYPE_DICTIONARY:
+		return null
+	var c := Choreography.from_dict(data)
+	c.custom = true
+	c.retime()
+	return c
+
+
+func save_custom_chart(chart: Choreography) -> bool:
+	DirAccess.make_dir_recursive_absolute(CHART_DIR)
+	chart.custom = true
+	var f := FileAccess.open(chart_path(chart.song_id), FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(chart.to_dict(), "  "))
+	return true
+
+
+func delete_custom_chart(song_id: String) -> void:
+	if has_custom_chart(song_id):
+		DirAccess.remove_absolute(chart_path(song_id))
+
+
+## Makes the chart's captured poses known to the library (judge, demo dancer and lane all use it).
+static func register_custom_poses(library: PoseLibrary, chart: Choreography) -> void:
+	for p in chart.custom_poses:
+		library.add_custom(p)

@@ -55,6 +55,10 @@ func _on_challenge_pressed() -> void:
 	GameState.go(GameState.SCENE_BATTLE_SETUP)
 
 
+func _on_dance_maker_pressed() -> void:
+	GameState.go(GameState.SCENE_DANCE_MAKER)
+
+
 func _on_settings_pressed() -> void:
 	GameState.go(GameState.SCENE_SETTINGS)
 

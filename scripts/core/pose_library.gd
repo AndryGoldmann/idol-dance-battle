@@ -102,6 +102,16 @@ func _parse_pose(entry: Dictionary) -> Dictionary:
 	}
 
 
+## Adds (or replaces) a pose the player captured in Dance Maker. Tier 0: never used by generated charts.
+func add_custom(pose: Dictionary) -> void:
+	var id := str(pose.get("id", ""))
+	if id.is_empty():
+		return
+	if not poses.has(id):
+		order.append(id)
+	poses[id] = pose
+
+
 func has_pose(id: String) -> bool:
 	return poses.has(id)
 

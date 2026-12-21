@@ -81,6 +81,13 @@ layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 80)
 
+[node name="MyChartCheck" type="CheckButton" parent="Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(0, 72)
+text = "Dance my Dance Maker chart"
+
 [node name="ImportButton" type="Button" parent="Margin/VBox"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 84)
@@ -121,3 +128,4 @@ use_native_dialog = false
 [connection signal="pressed" from="Margin/VBox/StartButton" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Margin/VBox/BackButton" to="." method="_on_back_pressed"]
 [connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]
+[connection signal="toggled" from="Margin/VBox/MyChartCheck" to="." method="_on_my_chart_check_toggled"]

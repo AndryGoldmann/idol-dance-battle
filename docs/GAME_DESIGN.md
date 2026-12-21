@@ -84,9 +84,9 @@ What's still needed for real competition is in
 ## Ideas for the next versions (not built)
 
 - Online challenge rooms and weekly leaderboards per song
-- Handmade "official" choreography for licensed songs, recorded with a real dancer
+- Handmade "official" choreography for licensed songs, recorded with a real dancer (Dance Maker,
+  already built, is the tool for it; next: sharing Dance Maker charts between players)
 - Two players at once on one camera (MediaPipe can track several people; scoring needs a split view)
-- In-game video export ("Save clip") of the best 15 s, with the skeleton overlay and challenge
-  code. Creator mode already covers recording with the phone's screen recorder (see
-  [MARKETING_SHORTS_TIKTOK.md](MARKETING_SHORTS_TIKTOK.md))
+- Trimming the built-in recorder's video to the best 15 s, with the challenge code on screen
+  (the recorder itself is built: Settings → Record a video of my dance, Android 10+)
 - Calories and streaks (fitness angle), costume/stage unlocks (monetisation)

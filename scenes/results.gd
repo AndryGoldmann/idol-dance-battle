@@ -5,6 +5,9 @@ extends Control
 const GRADE_COLORS := {"S": Color(1.0, 0.84, 0.25), "A": Color(0.35, 1.0, 0.55), "B": Color(0.4, 0.8, 1.0),
 	"C": Color(0.85, 0.6, 1.0), "D": Color(1.0, 0.45, 0.45)}
 
+const RECORD_TAIL_SECONDS := 4.0
+
+@onready var video_label: Label = %VideoLabel
 @onready var grade_label: Label = %GradeLabel
 @onready var snapshot: TextureRect = %Snapshot
 @onready var score_label: Label = %ScoreLabel
@@ -29,6 +32,9 @@ func _ready() -> void:
 	stats_label.text = _stats_text(r)
 	battle_label.text = _battle_text(r)
 	code_edit.text = GameState.make_challenge_code(int(r["score"]))
+	# No code for Dance Maker charts (or before the tempo is known).
+	$Margin/VBox/CodeTitle.visible = not code_edit.text.is_empty()
+	$Margin/VBox/CodeRow.visible = not code_edit.text.is_empty()
 	if GameState.has_next_player():
 		next_button.text = "Next: %s" % GameState.players[GameState.current_player + 1]["name"]
 	elif GameState.mode == GameState.Mode.LOCAL_BATTLE:
@@ -36,8 +42,38 @@ func _ready() -> void:
 	else:
 		next_button.text = "Dance again"
 	next_button.grab_focus()
+	_setup_video()
 	if GameState.smoke_test:
 		_smoke.call_deferred()
+
+
+## The recording keeps running for a few seconds so the video ends on the score.
+func _setup_video() -> void:
+	var rec := PoseService.recorder
+	rec.state_changed.connect(_on_recorder_state)
+	if rec.recording:
+		_show_video_text("● Recording... saving in a moment")
+		await get_tree().create_timer(RECORD_TAIL_SECONDS).timeout
+		rec.stop()
+	elif not rec.last_error.is_empty():
+		_show_video_text("No video: %s" % rec.last_error)
+
+
+func _exit_tree() -> void:
+	PoseService.recorder.stop()  # Leaving early still saves the video.
+
+
+func _on_recorder_state(state: String, detail: String) -> void:
+	match state:
+		"saved":
+			_show_video_text("Video saved to %s" % detail.get_base_dir())
+		"error":
+			_show_video_text("No video: %s" % detail)
+
+
+func _show_video_text(text: String) -> void:
+	video_label.text = text
+	video_label.visible = true
 
 
 func _notification(what: int) -> void:

@@ -90,6 +90,13 @@ text = "Challenge Code"
 layout_mode = 2
 theme_override_constants/separation = 18
 
+[node name="DanceMakerButton" type="Button" parent="Margin/VBox/SmallRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Dance Maker"
+
 [node name="SettingsButton" type="Button" parent="Margin/VBox/SmallRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 76)
@@ -130,3 +137,4 @@ modulate = Color(1, 1, 1, 0.75)
 [connection signal="pressed" from="Margin/VBox/ChallengeButton" to="." method="_on_challenge_pressed"]
 [connection signal="pressed" from="Margin/VBox/SmallRow/SettingsButton" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Margin/VBox/SmallRow/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Margin/VBox/SmallRow/DanceMakerButton" to="." method="_on_dance_maker_pressed"]

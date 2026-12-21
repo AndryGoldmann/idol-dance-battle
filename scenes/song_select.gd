@@ -8,6 +8,7 @@ extends Control
 @onready var status_label: Label = %StatusLabel
 @onready var start_button: Button = %StartButton
 @onready var file_dialog: FileDialog = %FileDialog
+@onready var my_chart_check: CheckButton = %MyChartCheck
 
 
 func _ready() -> void:
@@ -55,6 +56,11 @@ func _on_song_selected(index: int) -> void:
 	var length := "%d:%02d" % [int(duration / 60.0), int(duration) % 60] if duration > 0.0 else ""
 	var artist := str(s.get("artist", ""))
 	info_label.text = _join([artist, tempo, length])
+	# Challenge codes rebuild generated charts, so own charts are offered everywhere else.
+	var own := GameState.has_custom_chart(str(s.get("id", ""))) and GameState.mode != GameState.Mode.CHALLENGE
+	my_chart_check.visible = own
+	my_chart_check.button_pressed = own and GameState.use_custom_chart
+	difficulty_option.disabled = my_chart_check.button_pressed
 
 
 func _join(parts: Array) -> String:
@@ -101,6 +107,7 @@ func _on_start_pressed() -> void:
 		return
 	GameState.song = GameState.songs[selected[0]].duplicate()
 	GameState.difficulty = difficulty_option.selected
+	GameState.use_custom_chart = my_chart_check.visible and my_chart_check.button_pressed
 	GameState.settings["difficulty"] = difficulty_option.selected
 	GameState.save_settings()
 	GameState.go(GameState.SCENE_STAGE)
@@ -116,3 +123,7 @@ func _on_back_pressed() -> void:
 func _smoke() -> void:
 	await get_tree().create_timer(0.3).timeout
 	_on_start_pressed()
+
+
+func _on_my_chart_check_toggled(toggled_on: bool) -> void:
+	difficulty_option.disabled = toggled_on

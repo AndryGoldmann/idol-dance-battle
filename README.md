@@ -18,9 +18,12 @@ Think dance-mat games, but your whole body is the controller.
 | Choreography generator (any song → fair, repeatable dance chart, 3 difficulties) | Done, unit-tested |
 | Beat/tempo detection for imported songs | Done, unit-tested on synthetic tracks; needs testing on real music |
 | Battle modes: Solo, VS CPU idol, Local battle (2–4 players, pass the phone), Challenge codes | Done |
-| Android camera tracking plugin (CameraX + MediaPipe Pose, body landmarks only) | Compiled, and packaged into a debug APK of the game (target SDK 36, arm64). **Not yet run on a real phone** |
+| Android camera tracking plugin (CameraX + MediaPipe Pose, body landmarks only) | Done; the game installs and plays on a real phone (Samsung SM-A165M, Android 16) |
 | PC webcam bridge (for development without a phone) | Done (`tools/pose_bridge.py`) |
-| Creator mode: full camera picture, LIVE CAMERA badge and game logo, for screen-recorded TikTok/Shorts videos | Done; checked on PC with the bridge's test picture. **Not yet run on a real phone** |
+| Creator mode: full camera picture, LIVE CAMERA badge and game logo, for screen-recorded TikTok/Shorts videos | Done; checked on PC with the bridge's test picture |
+| Dance Maker: your own choreography for any song (library poses or poses captured with the camera, tap tempo, card speed) | Done, unit-tested, checked on PC |
+| Pose card size and speed settings | Done, unit-tested |
+| Built-in screen recorder (Android 10+, video + game sound, saved to Movies/Idol Dance Battle) | Compiled into the plugin and the APK. **Not yet run on a real phone** |
 | Project validators (`validate_project.py`, `validate_scenes.py`) + CI | Done, self-tested |
 | Original demo song (`assets/music/neon_hearts_128bpm.ogg`, generated, royalty-free) | Done |
 
@@ -71,9 +74,13 @@ While you dance, the stage shows:
 On the results screen you get a **photo of your best move** next to your grade, plus "Danced live
 on camera!" if a real camera was live for at least 90% of the song.
 
-To record, use the phone's own screen recorder (on most Android phones: swipe down to Quick
-Settings → **Screen record**, and choose to record media sound so the song is included). Then
-trim the video and post it. The game itself never saves or uploads the camera picture. Mind the
+To record, turn on **Settings → Record a video of my dance** (Android 10 and newer). When a song
+starts, Android asks "Start recording?" (it asks every time; that's an Android rule). The game
+records the screen and its own sound (never the microphone) until a few seconds into the results
+screen, then saves the video to **Movies/Idol Dance Battle** in your gallery. A notification with
+a **Stop** button shows while it records. You can also use the phone's own screen recorder
+(Quick Settings → **Screen record**, with media sound). The game never uploads anything: posting
+the video is up to you. Mind the
 music rules in [docs/MARKETING_SHORTS_TIKTOK.md](docs/MARKETING_SHORTS_TIKTOK.md): commercial
 songs get videos muted or claimed, while the built-in demo song is free to use in your videos.
 
@@ -84,6 +91,44 @@ TEST CAMERA. With a real camera it turns red and reads LIVE CAMERA.*
 
 The other camera views are **Faint** (the default: a small, see-through picture behind the
 skeleton) and **Off** (skeleton only).
+
+## Dance Maker (make your own choreography)
+
+**Main menu → Dance Maker** lets you build the dance for any song, including songs you imported:
+
+1. Pick the song. Set its **BPM** and **Beat 0 at** (when the first beat lands), or press
+   **Play** and hit **Tap** along with the beat a few times to measure them.
+2. Move along the song with **Prev / Next** (every beat, half beats or every 2 beats) or the
+   slider, and tap a pose in the list to put it on that beat. While the song plays, tapping a
+   pose places it on the nearest beat, so you can "play" your choreography live.
+3. **Capture my pose**: after a 3-second countdown the camera records your own pose and adds it to
+   the list as "My move 1", "My move 2"... It's scored like any other pose.
+4. **Card speed** sets how fast the pose cards travel (and how early you see them).
+5. **Save**, then **Dance it!** (or pick the song in Solo, VS CPU or Local Battle and turn on
+   **Dance my Dance Maker chart**). Charts are saved on the phone, one per song.
+
+Challenge codes only work with generated charts, so Dance Maker charts don't get one.
+
+<img src="docs/images/dance_maker.png" alt="Dance Maker" width="360">
+
+The pose cards' size and speed for every song are in **Settings → Pose card size / Pose card
+speed** (a Dance Maker chart's own card speed wins over the setting).
+
+### Why there's no "play from a YouTube link" or Spotify / YouTube Music option
+
+- **YouTube links:** YouTube's developer policies don't allow apps to separate or extract the
+  audio from a video. The game needs the audio itself (to detect the tempo and keep the cards in
+  sync), so playing a link would mean doing exactly that. The only allowed way, the official
+  embedded YouTube player, shows the video and gives the game no access to the sound.
+- **Spotify:** Spotify's developer policy forbids games and syncing music to visual media. A
+  dance game is both, so a Spotify connection would get the app's access revoked.
+- **YouTube Music** has no public developer API at all.
+- And connecting a streaming account doesn't license the music for a game anyway: that still
+  takes deals with the labels and publishers (see
+  [docs/WHAT_YOU_NEED.md](docs/WHAT_YOU_NEED.md#4-music-licensing)).
+
+Safe options: import music files you own, use the built-in demo song, commission original songs,
+or license songs (or a licensed in-app music service) for the game.
 
 ## Building for Android
 
@@ -169,7 +214,10 @@ tools/               validators, engine check, PC webcam bridge, demo-track gene
 
 Camera images and body points stay on the phone. The camera view (Faint or Creator mode) only
 draws the picture on screen; the best-move photo on the results screen is kept in memory and
-dropped when you leave. Screen recordings are made by the phone's recorder, not by the game.
+dropped when you leave. The built-in recorder only runs when you turn it on, asks Android's
+permission every time, records the screen and the game's own sound (the RECORD_AUDIO permission
+is needed for that, but the microphone is never used), and saves to your gallery without
+uploading anything.
 However, **MediaPipe Tasks (the pose library)
 sends anonymous usage statistics to Google**: the app's package name and version, MediaPipe
 version, task type, and frame counts and latencies. No images or landmarks are included. This

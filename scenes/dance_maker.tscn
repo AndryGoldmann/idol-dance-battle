@@ -1,0 +1,241 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dance_maker.gd" id="1_dance_maker"]
+
+[ext_resource type="PackedScene" path="res://scenes/components/background.tscn" id="2_background"]
+
+[ext_resource type="Script" path="res://scripts/ui/skeleton_view.gd" id="3_skeleton_view"]
+
+[ext_resource type="Script" path="res://scripts/ui/move_lane.gd" id="4_move_lane"]
+
+[node name="DanceMaker" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dance_maker")
+
+[node name="Background" parent="." instance=ExtResource("2_background")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 40
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Dance Maker"
+horizontal_alignment = 1
+
+[node name="SongOption" type="OptionButton" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 72)
+clip_text = true
+
+[node name="TempoRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BpmTitle" type="Label" parent="Margin/VBox/TempoRow"]
+layout_mode = 2
+text = "BPM"
+
+[node name="BpmSpin" type="SpinBox" parent="Margin/VBox/TempoRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+size_flags_horizontal = 3
+min_value = 40.0
+max_value = 240.0
+step = 0.5
+value = 120.0
+
+[node name="OffsetTitle" type="Label" parent="Margin/VBox/TempoRow"]
+layout_mode = 2
+text = "Beat 0 at"
+
+[node name="OffsetSpin" type="SpinBox" parent="Margin/VBox/TempoRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+size_flags_horizontal = 3
+min_value = -5.0
+max_value = 60.0
+step = 0.01
+suffix = "s"
+
+[node name="TapButton" type="Button" parent="Margin/VBox/TempoRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 64)
+text = "Tap"
+
+[node name="SpeedLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Card speed"
+
+[node name="SpeedSlider" type="HSlider" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+min_value = 50.0
+max_value = 200.0
+step = 10.0
+value = 100.0
+
+[node name="Middle" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="PoseView" type="Control" parent="Margin/VBox/Middle"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+mouse_filter = 2
+script = ExtResource("3_skeleton_view")
+fit = 1
+line_width = 10.0
+
+[node name="PoseList" type="ItemList" parent="Margin/VBox/Middle"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+
+[node name="Lane" type="Control" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 210)
+mouse_filter = 2
+script = ExtResource("4_move_lane")
+
+[node name="TimeRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PrevButton" type="Button" parent="Margin/VBox/TimeRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 68)
+text = "Prev"
+
+[node name="PlayButton" type="Button" parent="Margin/VBox/TimeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(130, 68)
+text = "Play"
+
+[node name="NextButton" type="Button" parent="Margin/VBox/TimeRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 68)
+text = "Next"
+
+[node name="SnapOption" type="OptionButton" parent="Margin/VBox/TimeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 68)
+size_flags_horizontal = 3
+clip_text = true
+
+[node name="TimeLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="SeekSlider" type="HSlider" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+step = 0.01
+
+[node name="EditRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CaptureButton" type="Button" parent="Margin/VBox/EditRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 68)
+size_flags_horizontal = 3
+text = "Capture my pose"
+
+[node name="DeleteButton" type="Button" parent="Margin/VBox/EditRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 68)
+text = "Delete"
+
+[node name="ClearButton" type="Button" parent="Margin/VBox/EditRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 68)
+text = "Clear"
+
+[node name="StatusLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="BottomRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackButton" type="Button" parent="Margin/VBox/BottomRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 80)
+size_flags_horizontal = 3
+text = "Back"
+
+[node name="SaveButton" type="Button" parent="Margin/VBox/BottomRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 80)
+size_flags_horizontal = 3
+text = "Save"
+
+[node name="DanceButton" type="Button" parent="Margin/VBox/BottomRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 80)
+size_flags_horizontal = 3
+text = "Dance it!"
+
+[connection signal="item_selected" from="Margin/VBox/SongOption" to="." method="_on_song_option_item_selected"]
+[connection signal="value_changed" from="Margin/VBox/TempoRow/BpmSpin" to="." method="_on_bpm_spin_value_changed"]
+[connection signal="value_changed" from="Margin/VBox/TempoRow/OffsetSpin" to="." method="_on_offset_spin_value_changed"]
+[connection signal="pressed" from="Margin/VBox/TempoRow/TapButton" to="." method="_on_tap_button_pressed"]
+[connection signal="value_changed" from="Margin/VBox/SpeedSlider" to="." method="_on_speed_slider_value_changed"]
+[connection signal="item_clicked" from="Margin/VBox/Middle/PoseList" to="." method="_on_pose_list_item_clicked"]
+[connection signal="pressed" from="Margin/VBox/TimeRow/PrevButton" to="." method="_on_prev_button_pressed"]
+[connection signal="pressed" from="Margin/VBox/TimeRow/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Margin/VBox/TimeRow/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="item_selected" from="Margin/VBox/TimeRow/SnapOption" to="." method="_on_snap_option_item_selected"]
+[connection signal="value_changed" from="Margin/VBox/SeekSlider" to="." method="_on_seek_slider_value_changed"]
+[connection signal="pressed" from="Margin/VBox/EditRow/CaptureButton" to="." method="_on_capture_button_pressed"]
+[connection signal="pressed" from="Margin/VBox/EditRow/DeleteButton" to="." method="_on_delete_button_pressed"]
+[connection signal="pressed" from="Margin/VBox/EditRow/ClearButton" to="." method="_on_clear_button_pressed"]
+[connection signal="pressed" from="Margin/VBox/BottomRow/BackButton" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Margin/VBox/BottomRow/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="Margin/VBox/BottomRow/DanceButton" to="." method="_on_dance_button_pressed"]

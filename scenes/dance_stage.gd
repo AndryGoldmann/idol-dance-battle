@@ -101,6 +101,9 @@ func _ready() -> void:
 	if chart != null:
 		_setup_chart()
 	_enter(State.CALIBRATING)
+	# Built-in screen recorder: Android shows its "start recording?" dialog during calibration.
+	if bool(GameState.settings["record_video"]) and not GameState.smoke_test:
+		PoseService.recorder.start(str(GameState.song.get("title", "")))
 
 
 func _setup_camera_view() -> void:
@@ -145,6 +148,8 @@ func _setup_chart() -> void:
 		judge.best_moment.connect(_on_best_moment)
 	move_lane.chart = chart
 	move_lane.library = library
+	var speed := chart.card_speed if chart.card_speed > 0.0 else float(GameState.settings["card_speed"])
+	move_lane.offset_top = -move_lane.apply_style(float(GameState.settings["card_scale"]), speed)
 	move_lane.grades = judge.move_grades
 	if GameState.mode == GameState.Mode.VS_CPU:
 		rival = SimulatedDancer.new(library, chart, float(GameState.settings["cpu_skill"]), 77)
@@ -406,6 +411,7 @@ func _on_restart_pressed() -> void:
 
 
 func _on_quit_pressed() -> void:
+	PoseService.recorder.stop()
 	conductor.stop()
 	PoseService.clear_demo_chart()
 	GameState.go(GameState.SCENE_MENU)

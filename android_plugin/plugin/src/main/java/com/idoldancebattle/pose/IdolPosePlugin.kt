@@ -1,6 +1,14 @@
 package com.idoldancebattle.pose
 
+import android.Manifest
+import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.media.projection.MediaProjectionManager
+import android.os.Build
 import android.util.Log
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import org.godotengine.godot.Godot
 import org.godotengine.godot.plugin.GodotPlugin
 import org.godotengine.godot.plugin.SignalInfo
@@ -32,14 +40,104 @@ class IdolPosePlugin(godot: Godot) : GodotPlugin(godot) {
         val BODY_LANDMARKS = intArrayOf(11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32)
         const val PACKET_HEADER = 2
         val PACKET_SIZE = PACKET_HEADER + BODY_LANDMARKS.size * 3
+
+        private const val REQUEST_CAPTURE = 7301
+        private const val REQUEST_AUDIO = 7303
+        /** Recordings are scaled so the short side is at most this (keeps files small, encoders happy). */
+        private const val RECORD_SHORT_SIDE = 720
     }
 
     private val statusSignal = SignalInfo("tracking_status", String::class.java)
+    private val recorderSignal = SignalInfo("recorder_status", String::class.java, String::class.java)
     private var tracker: PoseTracker? = null
+    private var pendingName = ""
+    private var pendingAudio = true
 
     override fun getPluginName(): String = BuildConfig.GODOT_PLUGIN_NAME
 
-    override fun getPluginSignals(): Set<SignalInfo> = setOf(statusSignal)
+    override fun getPluginSignals(): Set<SignalInfo> = setOf(statusSignal, recorderSignal)
+
+    // --- Screen recorder (Android 10+) -------------------------------------------------
+
+    @UsedByGodot
+    fun isRecorderSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+
+    @UsedByGodot
+    fun isRecording(): Boolean = RecorderService.running
+
+    /**
+     * Asks Android for permission to record the screen (every time: Android requires it), then
+     * records into Movies/Idol Dance Battle/<name>.mp4. withAudio records the game's own sound.
+     * Results arrive as the "recorder_status" signal: recording / saved / cancelled / error.
+     */
+    @UsedByGodot
+    fun startRecording(name: String, withAudio: Boolean) {
+        val act = activity ?: return
+        if (!isRecorderSupported() || RecorderService.running) return
+        pendingName = name
+        pendingAudio = withAudio
+        RecorderService.listener = { state, detail -> emitRecorder(state, detail) }
+        act.runOnUiThread {
+            val granted = ContextCompat.checkSelfPermission(act, Manifest.permission.RECORD_AUDIO) ==
+                PackageManager.PERMISSION_GRANTED
+            if (withAudio && !granted) {
+                // Needed to capture the game's own sound (not the microphone).
+                ActivityCompat.requestPermissions(act, arrayOf(Manifest.permission.RECORD_AUDIO), REQUEST_AUDIO)
+            } else {
+                askToCapture(act)
+            }
+        }
+    }
+
+    @UsedByGodot
+    fun stopRecording() {
+        val act = activity ?: return
+        if (RecorderService.running) {
+            act.startService(Intent(act, RecorderService::class.java).setAction(RecorderService.ACTION_STOP))
+        }
+    }
+
+    private fun askToCapture(act: Activity) {
+        val mpm = act.getSystemService(Activity.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+        act.startActivityForResult(mpm.createScreenCaptureIntent(), REQUEST_CAPTURE)
+    }
+
+    override fun onMainRequestPermissionsResult(requestCode: Int, permissions: Array<String>?, grantResults: IntArray?) {
+        if (requestCode != REQUEST_AUDIO) return
+        val act = activity ?: return
+        pendingAudio = grantResults?.firstOrNull() == PackageManager.PERMISSION_GRANTED
+        askToCapture(act)
+    }
+
+    override fun onMainActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode != REQUEST_CAPTURE) return
+        val act = activity ?: return
+        if (resultCode != Activity.RESULT_OK || data == null) {
+            emitRecorder("cancelled", "")
+            return
+        }
+        val metrics = act.resources.displayMetrics
+        val shortSide = minOf(metrics.widthPixels, metrics.heightPixels)
+        val scale = minOf(1f, RECORD_SHORT_SIDE.toFloat() / shortSide)
+        // Encoders want sizes in multiples of 16.
+        val w = maxOf(16, (metrics.widthPixels * scale).toInt() / 16 * 16)
+        val h = maxOf(16, (metrics.heightPixels * scale).toInt() / 16 * 16)
+        val intent = Intent(act, RecorderService::class.java)
+            .setAction(RecorderService.ACTION_START)
+            .putExtra(RecorderService.EXTRA_RESULT_CODE, resultCode)
+            .putExtra(RecorderService.EXTRA_RESULT_DATA, data)
+            .putExtra(RecorderService.EXTRA_WIDTH, w)
+            .putExtra(RecorderService.EXTRA_HEIGHT, h)
+            .putExtra(RecorderService.EXTRA_DPI, metrics.densityDpi)
+            .putExtra(RecorderService.EXTRA_NAME, pendingName)
+            .putExtra(RecorderService.EXTRA_AUDIO, pendingAudio)
+        ContextCompat.startForegroundService(act, intent)
+    }
+
+    private fun emitRecorder(state: String, detail: String) {
+        Log.i(TAG, "recorder: $state $detail")
+        runOnRenderThread { emitSignal(recorderSignal.name, state, detail) }
+    }
 
     /**
      * Opens the camera and starts the pose model. Ask for CAMERA permission first.
@@ -110,6 +208,8 @@ class IdolPosePlugin(godot: Godot) : GodotPlugin(godot) {
     override fun onMainDestroy() {
         tracker?.stop()
         tracker = null
+        activity?.let { stopRecording() }
+        RecorderService.listener = null
     }
 
     private fun emitStatus(message: String) {

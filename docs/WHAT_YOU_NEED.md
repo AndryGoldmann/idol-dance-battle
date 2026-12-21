@@ -15,7 +15,8 @@ missing, in the order it matters.
 | Tempo detection for imported songs | ✅ Works on synthetic beats | Test with 50+ real pop/K-pop/J-pop songs and fix the misses |
 | Art and audio | Clean placeholder look, 1 original demo song | Real visual identity (logo, idol characters/avatars, stage effects), UI sound effects, more songs |
 | Music catalogue | Bring-your-own-music import | Licensed or commissioned songs (see section 4) |
-| Sharing | ✅ Creator mode: camera picture + LIVE CAMERA badge + game name, for screen-recorded videos | Test on phones (frame rate with the full camera picture on), in-game "Save clip" export |
+| Sharing | ✅ Creator mode: camera picture + LIVE CAMERA badge + game name; ✅ built-in screen recorder (Android 10+) | Test the recorder on 3–5 phones (sound capture, frame rate with the camera on) |
+| Player-made dances | ✅ Dance Maker: own choreography per song, camera-captured poses, tap tempo, card speed | Sharing Dance Maker charts between players (codes or online) |
 | Online | Offline challenge codes | Accounts, leaderboards, server-side score checks |
 | iOS | – | A second camera plugin (Apple Vision or MediaPipe for iOS). The game code is shared |
 | Store release | Export preset ready (target SDK 36, camera permission, arm64) | Release keystore, store listing, privacy policy, Data safety form, age rating questionnaire |
@@ -78,6 +79,11 @@ Options, from cheapest to most expensive:
 
 Until a song is licensed, it must not appear in the game, the store listing, trailers or ads.
 
+**Streaming services don't solve this.** YouTube's developer policies forbid separating the audio
+from a video (which the game would need to sync the dance), Spotify's developer policy forbids
+games and syncing music to visual media, and YouTube Music has no public API. A licensed in-app
+music service built for apps, or direct deals as above, are the legal routes.
+
 ## 5. Privacy, safety and minors
 
 Dance games attract teenagers and kids, and the camera is involved, so get this right early:
@@ -87,7 +93,9 @@ Dance games attract teenagers and kids, and the camera is involved, so get this 
   plainly in the privacy policy and the store's Data safety form; it's a selling point.
 - **The camera view is display-only.** Faint and Creator mode draw the camera picture on screen;
   the game doesn't save or upload it. The results screen's best-move photo stays in memory.
-  Players record videos with the phone's own screen recorder, so posting is their choice. In the
+  The built-in recorder (or the phone's own) saves videos to the gallery only, so posting is the
+  player's choice. It needs RECORD_AUDIO to capture the game's sound: say in the privacy policy
+  and Data safety form that the microphone isn't used and nothing is uploaded. In the
   app and the store listing, remind players to get permission before recording or posting other
   people, and a parent's consent for children.
 - **But disclose MediaPipe's usage statistics.** MediaPipe Tasks (0.10.21) reports to Google the

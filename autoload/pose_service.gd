@@ -25,6 +25,7 @@ var active: PoseProvider
 var android: AndroidPoseProvider
 var udp: UdpPoseProvider
 var demo: SimulatedPoseProvider
+var recorder := ScreenRecorder.new()  ## Built-in screen recorder (Android 10+).
 var smoother := PoseSmoother.new()
 var roll_offset := 0.0           ## Camera tilt measured during calibration (degrees).
 var status_text := ""
@@ -51,6 +52,7 @@ func _ready() -> void:
 	set_camera_view(int(GameState.settings.get("camera_view", CameraView.FAINT)))
 	set_source(int(GameState.settings.get("pose_source", Source.AUTO)))
 	add_child(DebugOverlay.new())
+	add_child(recorder)
 
 
 func set_source(source: int) -> void:

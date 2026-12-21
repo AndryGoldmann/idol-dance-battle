@@ -33,56 +33,66 @@ theme_override_constants/margin_top = 72
 theme_override_constants/margin_right = 48
 theme_override_constants/margin_bottom = 56
 
-[node name="VBox" type="VBoxContainer" parent="Margin"]
+[node name="Outer" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Header" type="Label" parent="Margin/VBox"]
+[node name="Scroll" type="ScrollContainer" parent="Margin/Outer"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Outer/Scroll"]
+size_flags_horizontal = 3
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="Margin/Outer/Scroll/VBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
 text = "Settings"
 horizontal_alignment = 1
 
-[node name="NameTitle" type="Label" parent="Margin/VBox"]
+[node name="NameTitle" type="Label" parent="Margin/Outer/Scroll/VBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Your name"
 horizontal_alignment = 0
 
-[node name="NameEdit" type="LineEdit" parent="Margin/VBox"]
+[node name="NameEdit" type="LineEdit" parent="Margin/Outer/Scroll/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 76)
 max_length = 16
 
-[node name="SourceTitle" type="Label" parent="Margin/VBox"]
+[node name="SourceTitle" type="Label" parent="Margin/Outer/Scroll/VBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Body tracking"
 horizontal_alignment = 0
 
-[node name="SourceOption" type="OptionButton" parent="Margin/VBox"]
+[node name="SourceOption" type="OptionButton" parent="Margin/Outer/Scroll/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 80)
 
-[node name="CameraRow" type="HBoxContainer" parent="Margin/VBox"]
+[node name="CameraRow" type="HBoxContainer" parent="Margin/Outer/Scroll/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="CameraTitle" type="Label" parent="Margin/VBox/CameraRow"]
+[node name="CameraTitle" type="Label" parent="Margin/Outer/Scroll/VBox/CameraRow"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Camera view"
 
-[node name="CameraViewOption" type="OptionButton" parent="Margin/VBox/CameraRow"]
+[node name="CameraViewOption" type="OptionButton" parent="Margin/Outer/Scroll/VBox/CameraRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 80)
 clip_text = true
 
-[node name="CameraNote" type="Label" parent="Margin/VBox"]
+[node name="CameraNote" type="Label" parent="Margin/Outer/Scroll/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
@@ -90,26 +100,26 @@ text = ""
 autowrap_mode = 3
 modulate = Color(1, 1, 1, 0.8)
 
-[node name="FrontCameraCheck" type="CheckButton" parent="Margin/VBox"]
+[node name="FrontCameraCheck" type="CheckButton" parent="Margin/Outer/Scroll/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Use front (selfie) camera"
 custom_minimum_size = Vector2(0, 72)
 
-[node name="DebugCheck" type="CheckButton" parent="Margin/VBox"]
+[node name="DebugCheck" type="CheckButton" parent="Margin/Outer/Scroll/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Show performance info (or 3-finger tap)"
 custom_minimum_size = Vector2(0, 72)
 
-[node name="OffsetLabel" type="Label" parent="Margin/VBox"]
+[node name="OffsetLabel" type="Label" parent="Margin/Outer/Scroll/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Audio sync"
 horizontal_alignment = 0
 
-[node name="OffsetSlider" type="HSlider" parent="Margin/VBox"]
+[node name="OffsetSlider" type="HSlider" parent="Margin/Outer/Scroll/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 56)
@@ -117,14 +127,14 @@ min_value = -300.0
 max_value = 300.0
 step = 5.0
 
-[node name="CpuLabel" type="Label" parent="Margin/VBox"]
+[node name="CpuLabel" type="Label" parent="Margin/Outer/Scroll/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "CPU idol skill"
 horizontal_alignment = 0
 
-[node name="CpuSlider" type="HSlider" parent="Margin/VBox"]
+[node name="CpuSlider" type="HSlider" parent="Margin/Outer/Scroll/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 56)
@@ -133,7 +143,45 @@ max_value = 100.0
 step = 5.0
 value = 70.0
 
-[node name="StatusLabel" type="Label" parent="Margin/VBox"]
+[node name="CardSizeLabel" type="Label" parent="Margin/Outer/Scroll/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Pose card size"
+horizontal_alignment = 0
+
+[node name="CardSizeSlider" type="HSlider" parent="Margin/Outer/Scroll/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+min_value = 70.0
+max_value = 150.0
+step = 5.0
+value = 100.0
+
+[node name="CardSpeedLabel" type="Label" parent="Margin/Outer/Scroll/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Pose card speed"
+horizontal_alignment = 0
+
+[node name="CardSpeedSlider" type="HSlider" parent="Margin/Outer/Scroll/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+min_value = 50.0
+max_value = 200.0
+step = 10.0
+value = 100.0
+
+[node name="RecordCheck" type="CheckButton" parent="Margin/Outer/Scroll/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Record a video of my dance"
+custom_minimum_size = Vector2(0, 72)
+
+[node name="StatusLabel" type="Label" parent="Margin/Outer/Scroll/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
@@ -142,20 +190,23 @@ horizontal_alignment = 0
 autowrap_mode = 3
 modulate = Color(1, 1, 1, 0.8)
 
-[node name="Spacer" type="Control" parent="Margin/VBox"]
+[node name="Spacer" type="Control" parent="Margin/Outer/Scroll/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="BackButton" type="Button" parent="Margin/VBox"]
+[node name="BackButton" type="Button" parent="Margin/Outer"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 90)
 text = "Save & back"
 
-[connection signal="text_changed" from="Margin/VBox/NameEdit" to="." method="_on_name_edit_text_changed"]
-[connection signal="item_selected" from="Margin/VBox/SourceOption" to="." method="_on_source_option_item_selected"]
-[connection signal="item_selected" from="Margin/VBox/CameraRow/CameraViewOption" to="." method="_on_camera_view_option_item_selected"]
-[connection signal="toggled" from="Margin/VBox/FrontCameraCheck" to="." method="_on_front_camera_check_toggled"]
-[connection signal="toggled" from="Margin/VBox/DebugCheck" to="." method="_on_debug_check_toggled"]
-[connection signal="value_changed" from="Margin/VBox/OffsetSlider" to="." method="_on_offset_slider_value_changed"]
-[connection signal="value_changed" from="Margin/VBox/CpuSlider" to="." method="_on_cpu_slider_value_changed"]
-[connection signal="pressed" from="Margin/VBox/BackButton" to="." method="_on_back_pressed"]
+[connection signal="text_changed" from="Margin/Outer/Scroll/VBox/NameEdit" to="." method="_on_name_edit_text_changed"]
+[connection signal="item_selected" from="Margin/Outer/Scroll/VBox/SourceOption" to="." method="_on_source_option_item_selected"]
+[connection signal="item_selected" from="Margin/Outer/Scroll/VBox/CameraRow/CameraViewOption" to="." method="_on_camera_view_option_item_selected"]
+[connection signal="toggled" from="Margin/Outer/Scroll/VBox/FrontCameraCheck" to="." method="_on_front_camera_check_toggled"]
+[connection signal="toggled" from="Margin/Outer/Scroll/VBox/DebugCheck" to="." method="_on_debug_check_toggled"]
+[connection signal="value_changed" from="Margin/Outer/Scroll/VBox/OffsetSlider" to="." method="_on_offset_slider_value_changed"]
+[connection signal="value_changed" from="Margin/Outer/Scroll/VBox/CpuSlider" to="." method="_on_cpu_slider_value_changed"]
+[connection signal="pressed" from="Margin/Outer/BackButton" to="." method="_on_back_pressed"]
+[connection signal="value_changed" from="Margin/Outer/Scroll/VBox/CardSizeSlider" to="." method="_on_card_size_slider_value_changed"]
+[connection signal="value_changed" from="Margin/Outer/Scroll/VBox/CardSpeedSlider" to="." method="_on_card_speed_slider_value_changed"]
+[connection signal="toggled" from="Margin/Outer/Scroll/VBox/RecordCheck" to="." method="_on_record_check_toggled"]

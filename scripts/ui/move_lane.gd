@@ -5,13 +5,39 @@ extends Control
 
 const GRADE_COLORS: Array[Color] = [Color(1.0, 0.84, 0.25), Color(0.35, 1.0, 0.55), Color(0.4, 0.8, 1.0), Color(1.0, 0.3, 0.35)]
 
-@export var look_ahead := 3.2
-@export var card_size := Vector2(150, 190)
+const BASE_CARD_SIZE := Vector2(150, 190)
+const BASE_LOOK_AHEAD := 3.2   ## Seconds a card is visible before NOW at speed 1.0.
+const BASE_HEIGHT := 250.0
+const MIN_SCALE := 0.7
+const MAX_SCALE := 1.5
+const MIN_SPEED := 0.5
+const MAX_SPEED := 2.0
+
+@export var look_ahead := BASE_LOOK_AHEAD
+@export var card_size := BASE_CARD_SIZE
 
 var chart: Choreography
 var library: PoseLibrary
 var song_time := 0.0
 var grades: Array[int] = []
+
+
+## Faster cards = less time on screen before they reach NOW.
+static func look_ahead_for(speed: float) -> float:
+	return BASE_LOOK_AHEAD / clampf(speed, MIN_SPEED, MAX_SPEED)
+
+
+## Lane height that fits cards of this size (the lane only grows, never shrinks below its base).
+static func height_for(scale: float) -> float:
+	return maxf(BASE_HEIGHT, BASE_CARD_SIZE.y * clampf(scale, MIN_SCALE, MAX_SCALE) + 60.0)
+
+
+## Applies the card size and speed settings; returns the lane height to use.
+func apply_style(scale: float, speed: float) -> float:
+	card_size = BASE_CARD_SIZE * clampf(scale, MIN_SCALE, MAX_SCALE)
+	look_ahead = look_ahead_for(speed)
+	queue_redraw()
+	return height_for(scale)
 
 
 func _draw() -> void:
