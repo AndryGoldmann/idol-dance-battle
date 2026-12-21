@@ -40,6 +40,21 @@ The docs folder answers the business questions:
 ## Differences with similars
 
 Unlike **Just Dance Go**, **Idol Dance Battle** offers a more flexible alternative. Connecting to a SmartTV won't be mandatory and you can use any music you want to add. 
+More differences in several important ways:
+
+| Area | Just Dance Now | Idol Dance Battle |
+|---|---|---|
+| Controller | One phone held in the hand; uses motion and touch | Android/PC camera tracks the whole body: arms, legs, and feet |
+| What it measures | Hand motion accuracy | Bone angles, timing, holds, limb accuracy, and combinations |
+| Display | One shared screen/TV plus individual controller phones | Phone or PC acts as the game screen and camera device |
+| Music | Official Ubisoft-licensed song catalogue | Any imported audio file, licensed songs, or original/demo tracks |
+| Choreography | Fixed, professionally choreographed routines | Generated charts plus custom Dance Maker choreography |
+| Battle modes | Shared-party/phone-session scoring | Solo, CPU battle, local pass-the-phone battle, and challenge codes |
+| Setup | Browser-based; no app download for the main experience | Godot Android app or PC demo |
+| Monetization | Songs, subscriptions, or time-based access depending on availability | No monetisation currently implemented |
+| Recording | Social/content sharing depends on the platform/device | Built-in Android screen recorder and Creator mode |
+
+Just Dance Now is generally closer to a party rhythm game than to a body-tracking battle. Idol Dance Battle is currently the more customizable alternative, but it is also only a prototype and requires substantially more camera setup and testing.
 
 ## Quick start (PC, no phone needed)
 
