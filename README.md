@@ -39,7 +39,7 @@ The docs folder answers the business questions:
 
 ## Differences with similars
 
-Unlike **Just Dance Go**, **Idol Dance Battle** offers a more flexible alternative. Connecting to a SmartTV won't be mandatory and you can use any music you want to add. 
+Unlike **Just Dance Now**, **Idol Dance Battle** offers a more flexible alternative. Connecting to a SmartTV won't be mandatory and you can use any music you want to add. 
 More differences in several important ways:
 
 | Area | Just Dance Now | Idol Dance Battle |
