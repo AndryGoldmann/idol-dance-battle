@@ -34,6 +34,10 @@ The docs folder answers the business questions:
 - [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md): rules, scoring and modes
 - [docs/VALIDATION.md](docs/VALIDATION.md): every check the validators run
 
+## Differences with similars
+
+Unlike **Just Dance Go**, **Idol Dance Battle** offers a more flexible alternative. Connecting to a SmartTV won't be mandatory and you can use any music you want to add. 
+
 ## Quick start (PC, no phone needed)
 
 1. Install [Godot 4.8](https://godotengine.org/download) (standard build, not .NET).
