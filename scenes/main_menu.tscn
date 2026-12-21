@@ -41,7 +41,7 @@ theme_override_constants/separation = 18
 
 [node name="Title" type="Label" parent="Margin/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 88
+theme_override_font_sizes/font_size = 84
 text = "IDOL\nDANCE BATTLE"
 horizontal_alignment = 1
 theme_override_colors/font_color = Color(1, 0.86, 0.95, 1)
@@ -57,7 +57,7 @@ autowrap_mode = 3
 
 [node name="DancerView" type="Control" parent="Margin/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 220)
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
@@ -93,6 +93,7 @@ theme_override_constants/separation = 18
 [node name="DanceMakerButton" type="Button" parent="Margin/VBox/SmallRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 76)
+theme_type_variation = &"CompactButton"
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Dance Maker"
@@ -100,6 +101,7 @@ text = "Dance Maker"
 [node name="SettingsButton" type="Button" parent="Margin/VBox/SmallRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 76)
+theme_type_variation = &"CompactButton"
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Settings"
@@ -107,6 +109,7 @@ text = "Settings"
 [node name="QuitButton" type="Button" parent="Margin/VBox/SmallRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 76)
+theme_type_variation = &"CompactButton"
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Quit"

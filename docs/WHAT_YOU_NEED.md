@@ -16,7 +16,7 @@ missing, in the order it matters.
 | Art and audio | Clean placeholder look, 1 original demo song | Real visual identity (logo, idol characters/avatars, stage effects), UI sound effects, more songs |
 | Music catalogue | Bring-your-own-music import | Licensed or commissioned songs (see section 4) |
 | Sharing | ✅ Creator mode: camera picture + LIVE CAMERA badge + game name; ✅ built-in screen recorder (Android 10+) | Test the recorder on 3–5 phones (sound capture, frame rate with the camera on) |
-| Player-made dances | ✅ Dance Maker: own choreography per song, camera-captured poses, tap tempo, card speed | Sharing Dance Maker charts between players (codes or online) |
+| Player-made dances | ✅ Dance Maker: own choreography per song, camera-captured poses and dances, dances from videos, dance files to share, tap tempo, card speed | Trying "From video" on real phones; sharing dances online |
 | Online | Offline challenge codes | Accounts, leaderboards, server-side score checks |
 | iOS | – | A second camera plugin (Apple Vision or MediaPipe for iOS). The game code is shared |
 | Store release | Export preset ready (target SDK 36, camera permission, arm64) | Release keystore, store listing, privacy policy, Data safety form, age rating questionnaire |
@@ -89,7 +89,8 @@ music service built for apps, or direct deals as above, are the legal routes.
 Dance games attract teenagers and kids, and the camera is involved, so get this right early:
 
 - **Camera frames never leave the phone.** Tracking runs on the device, and only 16 body points
-  reach the game. Face and finger points are discarded. Replays store points, not video. Say this
+  reach the game. Face and finger points are discarded. Replays store points, not video. Videos picked in
+  Dance Maker are read on the phone and never uploaded; exported dance files hold body points only. Say this
   plainly in the privacy policy and the store's Data safety form; it's a selling point.
 - **The camera view is display-only.** Faint and Creator mode draw the camera picture on screen;
   the game doesn't save or upload it. The results screen's best-move photo stays in memory.

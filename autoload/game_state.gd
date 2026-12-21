@@ -178,13 +178,17 @@ func find_song(song_id: String) -> Dictionary:
 
 ## Copies a music file the player picked into the game's storage. Returns the song entry,
 ## or {"error": "..."}.
-func import_song(source_path: String) -> Dictionary:
-	var ext := source_path.get_extension().to_lower()
-	if not AUDIO_EXTENSIONS.has(ext):
-		return {"error": "Unsupported file type '.%s'. Use MP3, OGG or WAV." % ext}
+func import_song(source_path: String, title := "") -> Dictionary:
 	var bytes := FileAccess.get_file_as_bytes(source_path)
 	if bytes.is_empty():
 		return {"error": "Couldn't read that file (error %d)." % FileAccess.get_open_error()}
+	# Look at the content, not the name: Android's file picker often returns an address without
+	# ".mp3" (content://media/.../audio%3A1234).
+	var ext := audio_type(bytes)
+	if ext.is_empty():
+		return {"error": "That isn't an MP3, OGG or WAV file."}
+	if title.is_empty():
+		title = song_title(source_path, PoseService.video.display_name(source_path))
 	var fp := Fingerprint.of_bytes(bytes)
 	DirAccess.make_dir_recursive_absolute(SONG_DIR)
 	var dest := "%s/%08x.%s" % [SONG_DIR, fp, ext]
@@ -195,7 +199,7 @@ func import_song(source_path: String) -> Dictionary:
 	f.close()
 	var entry := {
 		"id": "file_%08x" % fp,
-		"title": source_path.get_file().get_basename().replace("_", " "),
+		"title": title,
 		"artist": "",
 		"path": dest,
 		"bpm": 0.0,
@@ -216,6 +220,75 @@ func import_song(source_path: String) -> Dictionary:
 	songs.append(entry)
 	save_songs()
 	return entry
+
+
+## "mp3", "ogg", "wav" or "" from the first bytes of a music file.
+static func audio_type(bytes: PackedByteArray) -> String:
+	if bytes.size() < 16:
+		return ""
+	if bytes.slice(0, 4) == "OggS".to_ascii_buffer():
+		return "ogg"
+	if bytes.slice(0, 4) == "RIFF".to_ascii_buffer() and bytes.slice(8, 12) == "WAVE".to_ascii_buffer():
+		return "wav"
+	if bytes.slice(0, 3) == "ID3".to_ascii_buffer():
+		return "mp3"
+	# An MPEG audio frame: 11 sync bits, then layer III (AAC streams use layer 0).
+	if bytes[0] == 0xFF and bytes[1] & 0xE0 == 0xE0 and bytes[1] & 0x06 == 0x02:
+		return "mp3"
+	return ""
+
+
+## Readable title from the file name Android reports, or from the path itself.
+static func song_title(path: String, display_name := "") -> String:
+	var file := display_name
+	if file.is_empty():
+		file = path.uri_decode() if path.begins_with("content://") else path
+		file = file.get_file().get_slice(":", file.get_file().get_slice_count(":") - 1)
+	var title := file.get_basename().replace("_", " ").strip_edges()
+	return title if not title.is_empty() and not title.is_valid_int() else "My song"
+
+
+## Tempo of a 16-bit WAV file without playing it: {"bpm", "offset", "confidence"}, or {}.
+static func detect_wav_tempo(path: String, max_seconds := 24.0) -> Dictionary:
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null or f.get_length() < 48:
+		return {}
+	var head := f.get_buffer(12)
+	if head.slice(0, 4) != "RIFF".to_ascii_buffer():
+		return {}
+	var rate := 0
+	var channels := 0
+	while f.get_position() + 8 <= f.get_length():
+		var chunk := f.get_buffer(4).get_string_from_ascii()
+		var size := f.get_32()
+		var body := f.get_position()
+		if chunk == "fmt ":
+			var format := f.get_16()
+			channels = f.get_16()
+			rate = f.get_32()
+			f.seek(body + 14)
+			if format != 1 or f.get_16() != 16 or channels < 1 or channels > 2 or rate < 8000:
+				return {}
+		elif chunk == "data" and rate > 0:
+			# Skip a quiet intro, but stay inside short songs.
+			var frame_bytes := channels * 2
+			var total := size / frame_bytes / float(rate)
+			var start := clampf(total - max_seconds, 0.0, 12.0)
+			f.seek(body + int(start * rate) * frame_bytes)
+			var pcm := f.get_buffer(int(minf(max_seconds, total) * rate) * frame_bytes)
+			var samples := PackedFloat32Array()
+			samples.resize(pcm.size() / frame_bytes)
+			for i in samples.size():
+				samples[i] = pcm.decode_s16(i * frame_bytes) / 32768.0
+			var detector := BeatDetector.new(rate)
+			detector.push_mono(samples)
+			var est := detector.estimate()
+			if float(est["bpm"]) <= 0.0:
+				return {}
+			est["offset"] = fposmod(start + float(est["offset"]), 60.0 / float(est["bpm"]))
+			return est
+		f.seek(body + size + (size & 1))
+	return {}
 
 
 func load_stream(entry: Dictionary) -> AudioStream:
@@ -413,7 +486,42 @@ func load_custom_chart(song_id: String) -> Choreography:
 	var c := Choreography.from_dict(data)
 	c.custom = true
 	c.retime()
+	c.track = _load_track(track_path(song_id))
 	return c
+
+
+static func track_path(song_id: String) -> String:
+	return "%s/%s.bones" % [CHART_DIR, song_id.validate_filename()]
+
+
+static func _load_track(path: String) -> BoneTrack:
+	if not FileAccess.file_exists(path):
+		return null
+	var f := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+	if f == null:
+		return null
+	var head: Variant = f.get_var()
+	var packets: Variant = f.get_var()
+	if typeof(head) != TYPE_DICTIONARY or typeof(packets) != TYPE_PACKED_FLOAT32_ARRAY \
+			or packets.size() % Body.PACKET_SIZE != 0:
+		return null
+	var t := BoneTrack.new()
+	t.title = str(head.get("title", ""))
+	t.song_id = str(head.get("song_id", ""))
+	t.bpm = float(head.get("bpm", 0.0))
+	t.offset = float(head.get("offset", 0.0))
+	t.source = str(head.get("source", ""))
+	t.data = packets
+	return t
+
+
+static func _save_track(path: String, t: BoneTrack) -> bool:
+	var f := FileAccess.open_compressed(path, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+	if f == null:
+		return false
+	f.store_var({"title": t.title, "song_id": t.song_id, "bpm": t.bpm, "offset": t.offset, "source": t.source})
+	f.store_var(t.data)
+	return true
 
 
 func save_custom_chart(chart: Choreography) -> bool:
@@ -423,12 +531,18 @@ func save_custom_chart(chart: Choreography) -> bool:
 	if f == null:
 		return false
 	f.store_string(JSON.stringify(chart.to_dict(), "  "))
+	if chart.track != null:
+		return _save_track(track_path(chart.song_id), chart.track)
+	if FileAccess.file_exists(track_path(chart.song_id)):
+		DirAccess.remove_absolute(track_path(chart.song_id))
 	return true
 
 
 func delete_custom_chart(song_id: String) -> void:
 	if has_custom_chart(song_id):
 		DirAccess.remove_absolute(chart_path(song_id))
+		if FileAccess.file_exists(track_path(song_id)):
+			DirAccess.remove_absolute(track_path(song_id))
 
 
 ## Makes the chart's captured poses known to the library (judge, demo dancer and lane all use it).

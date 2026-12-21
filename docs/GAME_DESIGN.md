@@ -85,7 +85,7 @@ What's still needed for real competition is in
 
 - Online challenge rooms and weekly leaderboards per song
 - Handmade "official" choreography for licensed songs, recorded with a real dancer (Dance Maker,
-  already built, is the tool for it; next: sharing Dance Maker charts between players)
+  already built, is the tool for it; dances can be shared as `.dance.json` files)
 - Two players at once on one camera (MediaPipe can track several people; scoring needs a split view)
 - Trimming the built-in recorder's video to the best 15 s, with the challenge code on screen
   (the recorder itself is built: Settings → Record a video of my dance, Android 10+)

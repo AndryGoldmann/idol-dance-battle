@@ -26,6 +26,7 @@ var android: AndroidPoseProvider
 var udp: UdpPoseProvider
 var demo: SimulatedPoseProvider
 var recorder := ScreenRecorder.new()  ## Built-in screen recorder (Android 10+).
+var video := VideoImporter.new()      ## Bones and music from dance videos (Android).
 var smoother := PoseSmoother.new()
 var roll_offset := 0.0           ## Camera tilt measured during calibration (degrees).
 var status_text := ""
@@ -53,6 +54,7 @@ func _ready() -> void:
 	set_source(int(GameState.settings.get("pose_source", Source.AUTO)))
 	add_child(DebugOverlay.new())
 	add_child(recorder)
+	add_child(video)
 
 
 func set_source(source: int) -> void:

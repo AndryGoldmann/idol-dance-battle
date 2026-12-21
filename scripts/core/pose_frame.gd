@@ -3,6 +3,9 @@ extends RefCounted
 ## One detected body pose (16 joints, body only). See Body for coordinate conventions.
 
 const MIN_VISIBILITY := 0.5
+const MAX_COORD := 4.0     ## Joints further outside the picture than this are bad readings.
+const MIN_ASPECT := 0.2
+const MAX_ASPECT := 5.0
 
 ## Joints that must be visible for "full body in frame".
 const REQUIRED_JOINTS: Array[int] = [
@@ -22,16 +25,25 @@ func _init() -> void:
 
 
 ## Builds a frame from a pose packet ([t, aspect, x, y, v, ...]). Returns null if malformed.
+## Broken numbers (NaN, infinity, far outside the picture) only hide the joint they belong to.
 static func from_packet(packet: PackedFloat32Array) -> PoseFrame:
-	if packet.size() != Body.PACKET_SIZE:
+	if packet.size() != Body.PACKET_SIZE or not is_finite(packet[0]):
+		return null
+	var image_aspect := packet[1]
+	if not is_finite(image_aspect) or image_aspect < MIN_ASPECT or image_aspect > MAX_ASPECT:
 		return null
 	var f := PoseFrame.new()
 	f.timestamp = packet[0]
-	f.aspect = packet[1] if packet[1] > 0.01 else 1.0
+	f.aspect = image_aspect
 	for j in Body.JOINT_COUNT:
 		var base := Body.PACKET_HEADER + j * 3
-		f.points[j] = Vector2(packet[base] * f.aspect, packet[base + 1])
-		f.visibility[j] = clampf(packet[base + 2], 0.0, 1.0)
+		var x := packet[base]
+		var y := packet[base + 1]
+		var v := packet[base + 2]
+		if not (is_finite(x) and is_finite(y) and is_finite(v)) or absf(x) > MAX_COORD or absf(y) > MAX_COORD:
+			continue  # Stays at (0, 0) with visibility 0: not drawn, not scored.
+		f.points[j] = Vector2(x * image_aspect, y)
+		f.visibility[j] = clampf(v, 0.0, 1.0)
 	return f
 
 

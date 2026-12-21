@@ -1,6 +1,7 @@
 package com.idoldancebattle.pose
 
 import android.app.Activity
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.os.SystemClock
@@ -57,6 +58,52 @@ class PoseTracker(
 
         /** Frames are written into a small pool instead of a new 1 MB array per frame. */
         private const val POOL_SIZE = 3
+
+        /** The pose model for one person. GPU is much faster on most phones; falls back to CPU. */
+        fun createLandmarker(context: Context, modelAsset: String, onStatus: (String) -> Unit): PoseLandmarker? {
+            for (delegate in listOf(Delegate.GPU, Delegate.CPU)) {
+                try {
+                    val base = BaseOptions.builder()
+                        .setModelAssetPath(modelAsset)
+                        .setDelegate(delegate)
+                        .build()
+                    val options = PoseLandmarker.PoseLandmarkerOptions.builder()
+                        .setBaseOptions(base)
+                        .setRunningMode(RunningMode.VIDEO)
+                        .setNumPoses(1)
+                        .setMinPoseDetectionConfidence(MIN_CONFIDENCE)
+                        .setMinPosePresenceConfidence(MIN_CONFIDENCE)
+                        .setMinTrackingConfidence(MIN_CONFIDENCE)
+                        .build()
+                    val landmarker = PoseLandmarker.createFromOptions(context, options)
+                    onStatus("Pose model ready ($delegate)")
+                    return landmarker
+                } catch (e: Exception) {
+                    onStatus("Pose model failed on $delegate: ${e.message}")
+                }
+            }
+            return null
+        }
+
+        /** Pose packet for the game. The ONLY place where x is mirrored (camera and video alike). */
+        fun toPacket(result: PoseLandmarkerResult, width: Int, height: Int, seconds: Float): FloatArray {
+            val out = FloatArray(IdolPosePlugin.PACKET_SIZE)
+            out[0] = seconds
+            out[1] = width.toFloat() / height.toFloat()
+            val people = result.landmarks()
+            if (people.isNotEmpty()) {
+                val landmarks = people[0]
+                IdolPosePlugin.BODY_LANDMARKS.forEachIndexed { joint, index ->
+                    val lm = landmarks[index]
+                    val base = IdolPosePlugin.PACKET_HEADER + joint * 3
+                    out[base] = 1f - lm.x()  // Mirror view.
+                    out[base + 1] = lm.y()
+                    out[base + 2] = lm.visibility().orElse(0f)
+                }
+            }
+            // With nobody in view every visibility stays 0, so the game shows "step into view".
+            return out
+        }
     }
 
     private val lifecycleRegistry = LifecycleRegistry(this)
@@ -90,7 +137,7 @@ class PoseTracker(
     fun start() {
         lifecycleRegistry.currentState = Lifecycle.State.CREATED
         running = true
-        executor.execute { createLandmarker() }
+        executor.execute { landmarker = createLandmarker(activity, modelAsset, onStatus) }
         val future = ProcessCameraProvider.getInstance(activity)
         future.addListener({
             try {
@@ -139,31 +186,6 @@ class PoseTracker(
     /** [width, height] of the image last returned by [previewFrame]. */
     fun previewSize(): IntArray = synchronized(previewLock) {
         if (lentSlot < 0) IntArray(0) else intArrayOf(slotWidth[lentSlot], slotHeight[lentSlot])
-    }
-
-    private fun createLandmarker() {
-        // GPU is much faster on most phones; fall back to CPU if the driver refuses.
-        for (delegate in listOf(Delegate.GPU, Delegate.CPU)) {
-            try {
-                val base = BaseOptions.builder()
-                    .setModelAssetPath(modelAsset)
-                    .setDelegate(delegate)
-                    .build()
-                val options = PoseLandmarker.PoseLandmarkerOptions.builder()
-                    .setBaseOptions(base)
-                    .setRunningMode(RunningMode.VIDEO)
-                    .setNumPoses(1)
-                    .setMinPoseDetectionConfidence(MIN_CONFIDENCE)
-                    .setMinPosePresenceConfidence(MIN_CONFIDENCE)
-                    .setMinTrackingConfidence(MIN_CONFIDENCE)
-                    .build()
-                landmarker = PoseLandmarker.createFromOptions(activity, options)
-                onStatus("Pose model ready ($delegate)")
-                return
-            } catch (e: Exception) {
-                onStatus("Pose model failed on $delegate: ${e.message}")
-            }
-        }
     }
 
     private fun bindCamera() {
@@ -216,7 +238,8 @@ class PoseTracker(
         lastTimestampMs = ts
         try {
             val result = model.detectForVideo(BitmapImageBuilder(upright).build(), ts)
-            publish(result, upright.width, upright.height)
+            latest.set(toPacket(result, upright.width, upright.height,
+                (SystemClock.elapsedRealtimeNanos() - startNanos) / 1_000_000_000f))
             val took = (SystemClock.elapsedRealtimeNanos() - started) / 1_000_000f
             processingMillis = if (processingMillis == 0f) took else processingMillis * 0.9f + took * 0.1f
         } catch (e: Exception) {
@@ -226,25 +249,6 @@ class PoseTracker(
         if (wanted > 0 && (wanted >= FULL_RATE_WIDTH || frameCount++ % 2 == 0)) {
             makePreview(upright, wanted)
         }
-    }
-
-    private fun publish(result: PoseLandmarkerResult, width: Int, height: Int) {
-        val out = FloatArray(IdolPosePlugin.PACKET_SIZE)
-        out[0] = (SystemClock.elapsedRealtimeNanos() - startNanos) / 1_000_000_000f
-        out[1] = width.toFloat() / height.toFloat()
-        val people = result.landmarks()
-        if (people.isNotEmpty()) {
-            val landmarks = people[0]
-            IdolPosePlugin.BODY_LANDMARKS.forEachIndexed { joint, index ->
-                val lm = landmarks[index]
-                val base = IdolPosePlugin.PACKET_HEADER + joint * 3
-                out[base] = 1f - lm.x()  // Mirror view.
-                out[base + 1] = lm.y()
-                out[base + 2] = lm.visibility().orElse(0f)
-            }
-        }
-        // With nobody in view every visibility stays 0, so the game shows "step into view".
-        latest.set(out)
     }
 
     private fun makePreview(upright: Bitmap, wanted: Int) {

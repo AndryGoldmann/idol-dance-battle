@@ -22,9 +22,11 @@ Think dance-mat games, but your whole body is the controller.
 | PC webcam bridge (for development without a phone) | Done (`tools/pose_bridge.py`) |
 | Creator mode: full camera picture, LIVE CAMERA badge and game logo, for screen-recorded TikTok/Shorts videos | Done; checked on PC with the bridge's test picture |
 | Dance Maker: your own choreography for any song (library poses or poses captured with the camera, tap tempo, card speed) | Done, unit-tested, checked on PC |
+| Dance files: import/export a dance's bones and cards (`.dance.json`), and put it on any song | Done, unit-tested |
+| Dance from a video: bones + music out of an `.mp4` | PC tool (`tools/video_to_dance.py`) tested. Android version compiled into the plugin and the APK, **not yet run on a real phone** |
 | Pose card size and speed settings | Done, unit-tested |
 | Built-in screen recorder (Android 10+, video + game sound, saved to Movies/Idol Dance Battle) | Compiled into the plugin and the APK. **Not yet run on a real phone** |
-| Project validators (`validate_project.py`, `validate_scenes.py`) + CI | Done, self-tested |
+| Validators for the project, scenes, scripts, camera plugin, bones, screen layout and the finished APK + CI | Done, self-tested |
 | Original demo song (`assets/music/neon_hearts_128bpm.ogg`, generated, royalty-free) | Done |
 
 The docs folder answers the business questions:
@@ -111,16 +113,47 @@ skeleton) and **Off** (skeleton only).
 
 **Main menu → Dance Maker** lets you build the dance for any song, including songs you imported:
 
-1. Pick the song. Set its **BPM** and **Beat 0 at** (when the first beat lands), or press
-   **Play** and hit **Tap** along with the beat a few times to measure them.
-2. Move along the song with **Prev / Next** (every beat, half beats or every 2 beats) or the
-   slider, and tap a pose in the list to put it on that beat. While the song plays, tapping a
-   pose places it on the nearest beat, so you can "play" your choreography live.
-3. **Capture my pose**: after a 3-second countdown the camera records your own pose and adds it to
+1. Pick the song. Set its **Tempo (BPM)** and **First beat at** with the big − / + buttons (hold
+   to go faster, or tap the number to type it). Or press **Play** and hit **Tap beat** along with
+   the music a few times to measure them.
+2. Move along the song with **Prev / Next** (every beat, half beats, every 2 or 4 beats) or the
+   slider, and tap a pose picture to put it on that beat. While the song plays, tapping a pose
+   places it on the nearest beat, so you can "play" your choreography live.
+3. **Capture one pose**: after a 3-second countdown the camera records your own pose and adds it to
    the list as "My move 1", "My move 2"... It's scored like any other pose.
-4. **Card speed** sets how fast the pose cards travel (and how early you see them).
-5. **Save**, then **Dance it!** (or pick the song in Solo, VS CPU or Local Battle and turn on
+4. **Record my dance**: the song plays from the top while the camera records your whole dance; the
+   game turns it into pose cards on the beats.
+5. **Card speed** sets how fast the pose cards travel (and how early you see them).
+6. **Save**, then **Dance it!** (or pick the song in Solo, VS CPU or Local Battle and turn on
    **Dance my Dance Maker chart**). Charts are saved on the phone, one per song.
+
+### Import and export dances (bone tracking files)
+
+- **Export dance** saves the pose cards *and* the recorded bones as one `name.dance.json` file.
+  Send it to a friend or copy it to another device.
+- **Import dance** puts such a file on the song that's open, your own imported music included. On
+  the same song it plays 1:1; on another song the moves follow that song's beat.
+- The music is never inside the file: everyone adds their own copy of a song.
+- **Auto cards** makes the cards again from the recorded bones, using the beat step you chose.
+  **Flip L/R** swaps left and right.
+
+### Get a dance from an .mp4 video
+
+- **On Android: From video.** Pick a video of **one dancer, seen from head to toe**. The game
+  reads the bones and the music, detects the tempo, adds the music as a new song and makes the
+  pose cards. It can take a few minutes; keep the game open. Videos can be up to 10 minutes long.
+- **On a PC:**
+  ```bash
+  pip install mediapipe opencv-python        # and install ffmpeg for the music
+  python3 tools/video_to_dance.py my_dance.mp4
+  ```
+  It writes `my_dance.dance.json` and `my_dance.ogg`. Import the music in **Solo Dance → Import**,
+  pick it in Dance Maker, then use **Import dance**.
+- If the moves come out mirrored (many practice videos are flipped already), tap **Flip L/R**.
+- Everything is processed on your device; the video isn't uploaded. Use videos you made or have
+  permission to use: the choreography and the music in someone else's video belong to them.
+- Fast spins, dark videos, cuts between cameras and several dancers confuse body tracking. Check
+  the result with **Play** and fix single cards by hand.
 
 Challenge codes only work with generated charts, so Dance Maker charts don't get one.
 
@@ -180,8 +213,16 @@ Studio is the easiest way to get it).
 ```bash
 python3 tools/validate_project.py                     # static checks, ~1 s, no Godot needed
 python3 tools/validate_project.py --godot /path/to/godot --tests --smoke   # + engine, unit tests, play-through
+python3 tools/validate_scripts.py                     # code that would break inside the APK
+python3 tools/validate_camera.py                      # game <-> camera plugin contract
+python3 tools/validate_bones.py --godot /path/to/godot     # bone glitch tests
+python3 tools/validate_screens.py --godot /path/to/godot   # every screen at 1080x2340 and other sizes
 python3 -m unittest discover -s tools/tests           # the validators' own tests
 ```
+
+After exporting, check the finished APK too: add `--apk IdolDanceBattle.apk` to `validate_scripts.py`,
+`validate_camera.py` and `validate_bones.py` (the last one runs the glitch tests on the scripts
+inside the APK).
 
 The same checks run on GitHub for every push (`.github/workflows/validate.yml`). See
 [docs/VALIDATION.md](docs/VALIDATION.md) for the full list of checks and how to add your own rules.

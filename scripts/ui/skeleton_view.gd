@@ -5,6 +5,8 @@ extends Control
 
 enum Fit { CAMERA, CENTER }
 
+const MIN_TORSO := 0.06   ## Of the picture height.
+
 @export var fit := Fit.CAMERA
 @export var line_width := 14.0
 @export var show_head := true
@@ -68,8 +70,10 @@ func _map_points(f: PoseFrame) -> PackedVector2Array:
 			out[j] = off + f.points[j] * s
 		return out
 	# CENTER: scale so the torso is 18% of the height and raised arms and feet both fit.
-	var torso := maxf(f.torso_length(), 0.001)
-	var s2 := size.y * 0.18 / torso
+	# The lower limit stops a badly seen torso (almost no length) from blowing the skeleton up.
+	var torso := maxf(f.torso_length(), MIN_TORSO)
+	# Arms stretched sideways need 3.2 torso lengths, so narrow views scale by their width.
+	var s2 := minf(size.y * 0.18, size.x * 0.29) / torso
 	var anchor := f.mid_hip()
 	var target := size * Vector2(0.5, 0.58)
 	for j in Body.JOINT_COUNT:

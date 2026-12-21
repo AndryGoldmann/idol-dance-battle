@@ -1,6 +1,6 @@
 # Project validation
 
-Two Python tools check the Godot project so broken scenes, typos and Android export mistakes are
+Six Python tools check the Godot project so broken scenes, typos and Android export mistakes are
 caught before they reach a phone. They need only Python 3.9+ (no packages). Engine checks also
 need a Godot 4.8 binary.
 
@@ -77,6 +77,48 @@ script line to skip it.
 | E003 | Unit test failures (`--tests`) |
 | E004 | The automated play-through fails (`--smoke`): menu → song select → VS CPU → results → 2-player battle → challenge code round-trip |
 
+## APK, camera, bones and screens
+
+These four look for problems that only show up on a phone. The first three accept `--apk game.apk`
+to check the exported file as well.
+
+```bash
+python3 tools/validate_scripts.py --apk game.apk
+python3 tools/validate_camera.py  --apk game.apk
+python3 tools/validate_bones.py   --godot $GODOT --apk game.apk
+python3 tools/validate_bones.py   --dance my.dance.json      # check a dance file
+python3 tools/validate_screens.py --godot $GODOT
+```
+
+| Code | Catches |
+| --- | --- |
+| **`validate_scripts.py`** | **GDScript that works in the editor but not in the APK** |
+| A001 | Writing to `res://` (read-only on a phone) |
+| A002 | Using a file the export leaves out |
+| A003 | Opening a `.png`, `.ogg`… source file directly: the APK only has the converted version |
+| A004 | Desktop-only calls (`OS.execute`…) without an OS check |
+| A005, A006, A009 | PC-only paths, listing `res://` folders, file access every frame (warnings) |
+| A007, A008 | Plugin singleton used without checking it exists; editor-only classes |
+| A010 | `--apk`: a script, scene or data file missing from the APK |
+| **`validate_camera.py`** | **Game ↔ Kotlin plugin ↔ AAR ↔ APK** |
+| C001, C002 | Plugin methods and signals: missing, not exposed, wrong number of arguments |
+| C003 | Bone packet size, joint order and landmarks differ between game, plugin and PC tools |
+| C004 | Left and right mirrored twice, or not at all |
+| C005 | Permission, service or plugin registration missing from the manifest |
+| C006, C007 | AAR older than the Kotlin code; pose model missing |
+| C008 | Camera image handled without row padding or size checks (warning) |
+| C010, C011 | `--apk`: plugin, model, library or permission missing; 4 KB memory pages (warning) |
+| **`validate_bones.py`** | **Bone glitches** |
+| B001–B003 | Body tables, impossible poses, poses the scoring can't tell apart (warning) |
+| B004–B006 | Dance files: format, broken numbers, time running backwards, jumping or swapped bones (warning) |
+| B010 | `--godot`: 11 glitch tests on the real tracking code (broken packets, jitter, limbs leaving the picture, camera switch, uneven frame rate…) |
+| B011 | `--apk`: the same tests on the scripts inside the APK |
+| **`validate_screens.py`** | **Every screen at 1080x2340, 720x1280, 1080x2400 and 1440x3200** |
+| L001–L004 | Off screen, too small for a finger (warning), text wider than its button, overlapping |
+
+What they can't do: hold a real phone. They don't test camera quality, lighting, speed, or a
+phone maker's own camera and video quirks.
+
 ## Project rules
 
 `tools/validation_rules.json` holds the rules specific to this game: Godot version, orientation,
@@ -91,6 +133,7 @@ python3 tools/update_godot_classes.py --godot /path/to/new/godot
 
 ## Testing the validators
 
+`tools/tests/test_apk_validators.py` does the same for the four phone-focused tools.
 `tools/tests/test_validators.py` builds a small valid project in a temporary folder, breaks one
 thing per test, and checks that the right code is reported. It also checks that this game has
 no errors. Run it with `python3 -m unittest discover -s tools/tests -v` (set `GODOT` to include

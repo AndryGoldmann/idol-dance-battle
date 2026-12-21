@@ -17,6 +17,7 @@ var card_speed := 0.0    ## Pose-card speed multiplier chosen in Dance Maker (0 
 var custom := false      ## Made in Dance Maker (not generated from a seed).
 ## Poses the player captured in Dance Maker: { "id", "name", "angles": PackedFloat32Array, "mask": PackedByteArray }
 var custom_poses: Array[Dictionary] = []
+var track: BoneTrack     ## The recorded dance the moves came from, if any (saved in its own file).
 ## Each move: { "beat": float, "time": float, "pose": String, "hold": float (beats, 0 = hit) }
 var moves: Array[Dictionary] = []
 
@@ -136,12 +137,24 @@ static func from_dict(d: Dictionary) -> Choreography:
 static func parse_custom_pose(p: Variant) -> Dictionary:
 	if typeof(p) != TYPE_DICTIONARY:
 		return {}
-	var angles := PackedFloat32Array(p.get("angles", []))
-	var mask := PackedByteArray(p.get("mask", []))
+	var raw_angles: Variant = p.get("angles")
+	var raw_mask: Variant = p.get("mask")
 	var id := str(p.get("id", ""))
-	if id.is_empty() or angles.size() != Body.BONE_COUNT or mask.size() != Body.BONE_COUNT or mask.count(1) == 0:
+	if id.is_empty() or typeof(raw_angles) != TYPE_ARRAY or typeof(raw_mask) != TYPE_ARRAY \
+			or raw_angles.size() != Body.BONE_COUNT or raw_mask.size() != Body.BONE_COUNT:
 		return {}
-	return {"id": id, "name": str(p.get("name", "My move")), "hint": "Your own move", "tier": 0,
+	var angles := Body.standing_angles()
+	var mask := PackedByteArray()
+	mask.resize(Body.BONE_COUNT)
+	for b in Body.BONE_COUNT:
+		var a := DanceFile.number(raw_angles[b], INF, -3600.0, 3600.0)
+		if is_finite(a) and DanceFile.number(raw_mask[b], 0.0, 0.0, 1.0) >= 0.5:
+			mask[b] = 1
+		if is_finite(a):
+			angles[b] = fposmod(a, 360.0)
+	if mask.count(1) == 0:
+		return {}
+	return {"id": id, "name": str(p.get("name", "My move")).left(40), "hint": "Your own move", "tier": 0,
 		"angles": angles, "mask": mask, "mirror_of": ""}
 
 

@@ -11,6 +11,7 @@ const SCREENS: Array[String] = [
 	"res://scenes/song_select.tscn",
 	"res://scenes/battle_setup.tscn",
 	"res://scenes/settings.tscn",
+	"res://scenes/dance_maker.tscn",
 ]
 const SETTLE_FRAMES := 45
 

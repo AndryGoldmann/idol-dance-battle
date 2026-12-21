@@ -5,14 +5,18 @@ import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.projection.MediaProjectionManager
+import android.net.Uri
 import android.os.Build
+import android.provider.OpenableColumns
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import java.io.File
 import org.godotengine.godot.Godot
 import org.godotengine.godot.plugin.GodotPlugin
 import org.godotengine.godot.plugin.SignalInfo
 import org.godotengine.godot.plugin.UsedByGodot
+import org.json.JSONObject
 
 /**
  * Godot singleton "IdolPose": full-body tracking from the phone camera.
@@ -55,7 +59,77 @@ class IdolPosePlugin(godot: Godot) : GodotPlugin(godot) {
 
     override fun getPluginName(): String = BuildConfig.GODOT_PLUGIN_NAME
 
-    override fun getPluginSignals(): Set<SignalInfo> = setOf(statusSignal, recorderSignal)
+    override fun getPluginSignals(): Set<SignalInfo> = setOf(statusSignal, recorderSignal, videoSignal)
+
+    // --- Dance videos ------------------------------------------------------------------
+
+    private val videoSignal = SignalInfo("video_import", String::class.java, String::class.java)
+    private var importer: VideoImporter? = null
+
+    /**
+     * Reads the bones and the music from a video (content:// address or file path) into outDir.
+     * Results arrive as the "video_import" signal: "progress" (0..1), "done" (JSON with "bones",
+     * "music" ("" if silent) and "frames"), "cancelled" or "error" (why).
+     */
+    @UsedByGodot
+    fun importVideo(source: String, outDir: String) {
+        val act = activity
+        if (act == null || importer != null) {
+            emitVideo("error", "The video importer is busy. Try again in a moment.")
+            return
+        }
+        val uri = if (source.startsWith("content://")) Uri.parse(source) else Uri.fromFile(File(source))
+        val job = VideoImporter(act.applicationContext, uri, File(outDir).also { it.mkdirs() }, BuildConfig.POSE_MODEL_ASSET) {
+            emitVideo("progress", it.toString())
+        }
+        importer = job
+        act.runOnUiThread { tracker?.pause() }  // The live camera would only slow the import down.
+        Thread({
+            var state = "done"
+            val detail = try {
+                job.run()
+                JSONObject()
+                    .put("bones", job.trackFile.absolutePath)
+                    .put("music", if (job.hasMusic) job.wavFile.absolutePath else "")
+                    .put("frames", job.framesWithBody)
+                    .toString()
+            } catch (e: VideoImporter.Cancelled) {
+                job.deleteFiles()
+                state = "cancelled"
+                ""
+            } catch (e: Throwable) {  // Includes OutOfMemoryError: tell the player instead of crashing.
+                Log.e(TAG, "Video import failed", e)
+                job.deleteFiles()
+                state = "error"
+                e.message ?: "This phone can't read that video"
+            }
+            importer = null  // Before the signal, so the game can start the next one right away.
+            act.runOnUiThread { if (inForeground) tracker?.resume() }
+            emitVideo(state, detail)
+        }, "IdolVideoImport").start()
+    }
+
+    @UsedByGodot
+    fun cancelVideoImport() {
+        importer?.cancelled = true
+    }
+
+    /** File name the player sees for a content:// address ("" if unknown). */
+    @UsedByGodot
+    fun getDisplayName(source: String): String {
+        val act = activity ?: return ""
+        return try {
+            act.contentResolver.query(Uri.parse(source), arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+                if (it.moveToFirst()) it.getString(0) else null
+            } ?: ""
+        } catch (e: Exception) {
+            ""
+        }
+    }
+
+    private fun emitVideo(state: String, detail: String) {
+        runOnRenderThread { emitSignal(videoSignal.name, state, detail) }
+    }
 
     // --- Screen recorder (Android 10+) -------------------------------------------------
 
@@ -197,17 +271,22 @@ class IdolPosePlugin(godot: Godot) : GodotPlugin(godot) {
     @UsedByGodot
     fun getProcessingMillis(): Float = tracker?.processingMillis ?: 0f
 
+    @Volatile private var inForeground = true
+
     override fun onMainPause() {
+        inForeground = false
         tracker?.pause()
     }
 
     override fun onMainResume() {
-        tracker?.resume()
+        inForeground = true
+        if (importer == null) tracker?.resume()
     }
 
     override fun onMainDestroy() {
         tracker?.stop()
         tracker = null
+        cancelVideoImport()
         activity?.let { stopRecording() }
         RecorderService.listener = null
     }

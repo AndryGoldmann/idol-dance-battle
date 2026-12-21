@@ -21,7 +21,10 @@ jobs:
         run: python3 -m unittest discover -s tools/tests -v
 
       - name: Static project + scene validation
-        run: python3 tools/validate_project.py . --no-engine
+        run: |
+          python3 tools/validate_project.py . --no-engine
+          python3 tools/validate_scripts.py .
+          python3 tools/validate_camera.py .
 
       - name: Download Godot ${{ env.GODOT_VERSION }}
         run: |
@@ -31,6 +34,11 @@ jobs:
 
       - name: Engine checks, unit tests and smoke play-through
         run: python3 tools/validate_project.py . --godot "$GODOT" --tests --smoke --verbose
+
+      - name: Bone glitch tests and screen layout (1080x2340 and other phones)
+        run: |
+          python3 tools/validate_bones.py . --godot "$GODOT" --verbose
+          python3 tools/validate_screens.py . --godot "$GODOT" --verbose
 
       - name: Validator engine self-tests
         run: python3 -m unittest discover -s tools/tests -k EngineChecks -v

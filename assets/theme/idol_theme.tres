@@ -117,6 +117,78 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_compact"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.93, 0.24, 0.6, 1)
+border_width_bottom = 5
+border_color = Color(0.55, 0.08, 0.35, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_compact_pressed"]
+content_margin_left = 10.0
+content_margin_top = 11.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.7, 0.14, 0.46, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_compact_disabled"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.4, 0.3, 0.45, 0.8)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_compact_field"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.08, 0.02, 0.15, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.75, 0.45, 1, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 1, 1, 0.2)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Gradient" id="Gradient_grabber"]
+offsets = PackedFloat32Array(0, 0.9, 0.98)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.8, 0.92, 1, 1, 0.8, 0.92, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_grabber"]
+gradient = SubResource("Gradient_grabber")
+width = 40
+height = 40
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
 
 [resource]
@@ -135,6 +207,26 @@ CheckButton/font_sizes/font_size = 28
 CheckButton/styles/hover = SubResource("StyleBoxEmpty_none")
 CheckButton/styles/normal = SubResource("StyleBoxEmpty_none")
 CheckButton/styles/pressed = SubResource("StyleBoxEmpty_none")
+CompactButton/base_type = &"Button"
+CompactButton/font_sizes/font_size = 26
+CompactButton/styles/disabled = SubResource("StyleBoxFlat_compact_disabled")
+CompactButton/styles/hover = SubResource("StyleBoxFlat_compact")
+CompactButton/styles/normal = SubResource("StyleBoxFlat_compact")
+CompactButton/styles/pressed = SubResource("StyleBoxFlat_compact_pressed")
+CompactEdit/base_type = &"LineEdit"
+CompactEdit/font_sizes/font_size = 26
+CompactEdit/styles/normal = SubResource("StyleBoxFlat_compact_field")
+CompactOption/base_type = &"OptionButton"
+CompactOption/font_sizes/font_size = 26
+CompactOption/styles/hover = SubResource("StyleBoxFlat_compact")
+CompactOption/styles/normal = SubResource("StyleBoxFlat_compact")
+CompactOption/styles/pressed = SubResource("StyleBoxFlat_compact_pressed")
+HSlider/icons/grabber = SubResource("GradientTexture2D_grabber")
+HSlider/icons/grabber_disabled = SubResource("GradientTexture2D_grabber")
+HSlider/icons/grabber_highlight = SubResource("GradientTexture2D_grabber")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_progress_fill")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_progress_fill")
+HSlider/styles/slider = SubResource("StyleBoxFlat_slider")
 ItemList/constants/v_separation = 20
 ItemList/font_sizes/font_size = 32
 ItemList/styles/focus = SubResource("StyleBoxEmpty_none")
