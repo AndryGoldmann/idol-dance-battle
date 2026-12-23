@@ -110,6 +110,13 @@ If you prefer, you can unzip the file with the **Files** app first (tap the ZIP,
 1. In the top menu, tap **Editor → Manage Export Templates…**.
 2. Tap **Download and Install** and wait (about 1 GB, so use Wi-Fi). Then close the window.
 
+### Download the Otomusu songs (once per project folder)
+
+In Godot, open the **Project** menu → **Tools** → **Download the Otomusu songs**. Wait for the
+message that lists three songs as "downloaded". You need internet for this.
+
+If you skip it, the game still works, but those three songs aren't in its list.
+
 ### Optional: try the game inside Godot
 
 Tap the **Play** button (the triangle at the top right). The game starts with the **demo

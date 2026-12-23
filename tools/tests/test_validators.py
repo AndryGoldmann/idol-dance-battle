@@ -393,6 +393,18 @@ class ProjectChecks(FixtureCase):
         self.change("item.tscn", 'type="Sprite2D"', 'type="Sprite2d"')
         self.assertCode(self.project(), "S007")
 
+    def test_songs(self):
+        self.files["tools/validation_rules.json"] = '{"songs_data": "songs.json"}'
+        song = '[{"id": "a", "title": "A", "path": "res://music/a.mp3", "bpm": 120%s}]'
+        self.files["songs.json"] = song % ""
+        self.assertCode(self.project(), "P008", text="not found")
+        self.files["songs.json"] = song % (', "download": "https://a.b/a.mp3", "sha256": "' + "0" * 64 + '"')
+        report = self.project()
+        self.assertEqual([i.message for i in report.issues if i.severity == "error"], [])
+        self.assertCode(report, "P008", severity="info", text="not downloaded")
+        self.files["songs.json"] = song % ', "download": "http://a.b/a.mp3"'
+        self.assertCode(self.project(), "P008", text="https")
+
 
 class AndroidChecks(FixtureCase):
     def setUp(self) -> None:

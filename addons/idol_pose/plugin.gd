@@ -1,18 +1,45 @@
 @tool
 extends EditorPlugin
-## Registers the Android export plugin that packages the IdolPose AAR and its dependencies.
+## Registers the Android export plugin that packages the IdolPose AAR and its dependencies, and adds
+## Project > Tools > Download the Otomusu songs.
+
+const SongDownloader := preload("song_downloader.gd")
+const MENU_ITEM := "Download the Otomusu songs"
 
 var _export_plugin: IdolPoseExportPlugin
+var _downloader: SongDownloader
 
 
 func _enter_tree() -> void:
 	_export_plugin = IdolPoseExportPlugin.new()
 	add_export_plugin(_export_plugin)
+	add_tool_menu_item(MENU_ITEM, _download_songs)
 
 
 func _exit_tree() -> void:
+	remove_tool_menu_item(MENU_ITEM)
 	remove_export_plugin(_export_plugin)
 	_export_plugin = null
+
+
+func _download_songs() -> void:
+	if _downloader != null:
+		return  # Already downloading.
+	print("Downloading the Otomusu songs...")
+	_downloader = SongDownloader.new()
+	add_child(_downloader)
+	var result: String = await _downloader.run()
+	_downloader.queue_free()
+	_downloader = null
+	EditorInterface.get_resource_filesystem().scan()
+	print(result)
+	var dialog := AcceptDialog.new()
+	dialog.title = MENU_ITEM
+	dialog.dialog_text = result
+	dialog.visibility_changed.connect(func() -> void:
+		if not dialog.visible:
+			dialog.queue_free())
+	EditorInterface.popup_dialog_centered(dialog)
 
 
 class IdolPoseExportPlugin extends EditorExportPlugin:
@@ -29,6 +56,10 @@ class IdolPoseExportPlugin extends EditorExportPlugin:
 
 	func _get_name() -> String:
 		return PLUGIN_NAME
+
+	func _export_begin(_features: PackedStringArray, _is_debug: bool, _path: String, _flags: int) -> void:
+		for song in SongDownloader.missing_songs():
+			push_warning("%s is not in the project, so it won't be in the game. Use Project > Tools > %s." % [song["title"], MENU_ITEM])
 
 	func _supports_platform(platform: EditorExportPlatform) -> bool:
 		return platform is EditorExportPlatformAndroid

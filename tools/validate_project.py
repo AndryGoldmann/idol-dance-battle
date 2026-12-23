@@ -180,6 +180,10 @@ class ProjectValidator:
                         if ctx != "string" or os.path.splitext(path)[1]]
             else:
                 refs = [(text.count("\n", 0, m.start()) + 1, m.group(1)) for m in re.finditer(r'"(res://[^"]*)"', text)]
+            if rel == self.rules.get("songs_data"):  # P008 checks downloadable songs.
+                songs = self._load_json(rel)
+                downloads = {s.get("path") for s in songs if isinstance(s, dict) and s.get("download")} if isinstance(songs, list) else set()
+                refs = [r for r in refs if r[1] not in downloads]
             for line, path in refs:
                 self._check_one_path(rel, line, path)
 
@@ -302,7 +306,13 @@ class ProjectValidator:
                 path = song.get("path", "")
                 if not song.get("id"):
                     self.r.error("P008", songs_file, 0, f"song #{n} has no id")
-                if not path or not self.p.exists(self.p.res_to_rel(path)):
+                download = song.get("download", "")
+                if download and not (download.startswith("https://") and re.fullmatch(r"[0-9a-f]{64}", song.get("sha256", ""))):
+                    self.r.error("P008", songs_file, 0, f"song #{n}: a download needs an https address and a sha256")
+                if download and path and not self.p.exists(self.p.res_to_rel(path)):
+                    self.r.info("P008", songs_file, 0, f"{song.get('title')} is not downloaded: the game hides it "
+                                "(Godot: Project > Tools > Download the Otomusu songs)")
+                elif not path or not self.p.exists(self.p.res_to_rel(path)):
                     self.r.error("P008", songs_file, 0, f"song #{n}: audio {path or '(none)'} not found")
                 bpm = song.get("bpm", 0)
                 if not isinstance(bpm, (int, float)) or bpm < 0 or bpm > 300:

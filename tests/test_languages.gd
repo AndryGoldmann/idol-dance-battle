@@ -68,7 +68,9 @@ func test_delete_song_removes_everything_it_made() -> void:
 
 
 func test_built_in_songs_cannot_be_deleted() -> void:
+	GameState.load_songs()
 	var before := GameState.songs.size()
+	assert_true(before > 0, "the demo song is listed")
 	for s in GameState.songs.duplicate():
 		if s.get("builtin", false):
 			assert_true(not GameState.delete_song(str(s["id"])))

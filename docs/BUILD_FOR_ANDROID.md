@@ -137,6 +137,13 @@ template inside the project.
 Do this again if you download the project into a new folder or update Godot. Godot tells you
 when it's needed.
 
+### Download the Otomusu songs (once per project folder)
+
+In Godot, open the **Project** menu → **Tools** → **Download the Otomusu songs**. Wait for the
+message that lists three songs as "downloaded". You need internet for this.
+
+If you skip it, the game still works, but those three songs aren't in its list.
+
 ### Step 8. Export the APK
 
 1. Click **Project → Export…**.

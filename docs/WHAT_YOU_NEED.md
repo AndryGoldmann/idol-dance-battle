@@ -84,6 +84,13 @@ from a video (which the game would need to sync the dance), Spotify's developer 
 games and syncing music to visual media, and YouTube Music has no public API. A licensed in-app
 music service built for apps, or direct deals as above, are the legal routes.
 
+### The Otomusu songs
+
+[Otomusu's terms](https://otomusu.com/en/license/) (read on 23 December 2026) allow its music in games and
+apps you sell, with no credit needed. They forbid sharing the files themselves, uploading the
+songs to Spotify and similar, and registering them with Content ID. The songs are made with generative
+AI tools, and the terms can change, so keep a dated copy of that page with your release.
+
 ### Ads and tips
 
 The Watch Ads button is ready but no ad network is connected (`scripts/platform/ad_service.gd`). Before

@@ -31,6 +31,7 @@ Think dance-mat games, but your whole body is the controller.
 | Built-in screen recorder (Android 10+, video + game sound, saved to Movies/Idol Dance Battle) | Compiled into the plugin and the APK. **Not yet run on a real phone** |
 | Validators for the project, scenes, scripts, camera plugin, bones, screen layout and the finished APK + CI | Done, self-tested |
 | Original demo song (`assets/music/neon_hearts_128bpm.ogg`, generated, royalty-free) | Done |
+| Three K-pop songs by Otomusu | Done; [download them into the project](#songs-by-otomusu) before building |
 
 The docs folder answers the business questions:
 
@@ -87,6 +88,20 @@ The game starts in the phone's language if it has it, otherwise in English. Chan
 English text, then its translations. After editing it, run `python3 tools/validate_languages.py`; if it
 reports missing characters, run `python3 tools/build_fonts.py` (the small Chinese, Japanese and
 Korean fonts in `assets/fonts/` are cut from Google's Noto Sans, SIL Open Font License).
+
+## Songs by Otomusu
+
+| Song | Length | Tempo |
+|---|---|---|
+| The Neon Practice Room | 2:56 | 125 BPM |
+| High-Fives Before the Stage | 2:38 | 124 BPM |
+| Neon Lip Sync | 2:38 | 125 BPM |
+
+Music: [Otomusu](https://otomusu.com/). Its [terms](https://otomusu.com/en/license/) allow the songs inside
+games, also commercial ones, but not sharing the files themselves. So they are **not in this
+repository**. To put them in your build, open the project in Godot (PC or phone) and choose
+**Project → Tools → Download the Otomusu songs**, once per project folder. Without them the game
+works and just doesn't list them. Don't upload the files to GitHub (`.gitignore` already skips them).
 
 ## Deleting songs
 

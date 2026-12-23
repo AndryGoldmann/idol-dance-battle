@@ -148,6 +148,8 @@ func load_songs() -> void:
 		for s: Variant in builtin:
 			if typeof(s) == TYPE_DICTIONARY:
 				var entry: Dictionary = s
+				if not ResourceLoader.exists(str(entry.get("path", ""))):
+					continue  # A song that was not downloaded into the project (see SongDownloader).
 				entry["builtin"] = true
 				entry["fingerprint"] = Fingerprint.of_string(str(entry.get("id", "")))
 				songs.append(entry)
