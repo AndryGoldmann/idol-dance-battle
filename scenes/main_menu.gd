@@ -18,7 +18,7 @@ func _ready() -> void:
 	version_label.text = "v%s" % str(ProjectSettings.get_setting("application/config/version", "0"))
 	PoseService.source_changed.connect(_on_source_changed)
 	_on_source_changed(PoseService.active_name())
-	support_note.text = tr("Idol Dance Battle is not sponsored. You can support Idol Dance Battle by watching ads touching the 'Watch ads' button. You can also support the project by tipping on 'https://ko-fi.com/andrygoldmann'") \
+	support_note.text = tr("Idol Dance Battle is an independent game with no sponsors. Ads only play if you choose to watch one. Tips for the project are welcome at 'https://ko-fi.com/andrygoldmann'") \
 		.replace(TIP_URL, "[url]%s[/url]" % TIP_URL)
 	%SoloButton.grab_focus()
 	# Phones leave apps with the back gesture; a Quit button is only for desktop builds.
@@ -68,7 +68,7 @@ func _on_dance_maker_pressed() -> void:
 ## The only place in the game that may show an ad (tools/validate_scripts.py checks this).
 func _on_watch_ads_pressed() -> void:
 	if not AdService.show_ad():
-		message_box.tell("Ads aren't available yet. They will appear here, and only here, once the game is approved.\n\nThank you for wanting to support us!")
+		message_box.tell("Ads aren't available yet. Once the game is approved, they will only play from this button.")
 
 
 func _on_support_link_clicked(_meta: Variant) -> void:

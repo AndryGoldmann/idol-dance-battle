@@ -129,19 +129,19 @@
    "ja": "広告を見る",
    "ko": "광고 보기"
   },
-  "Idol Dance Battle is not sponsored. You can support Idol Dance Battle by watching ads touching the 'Watch ads' button. You can also support the project by tipping on 'https://ko-fi.com/andrygoldmann'": {
-   "es": "Idol Dance Battle no tiene patrocinadores. Puedes apoyar a Idol Dance Battle viendo anuncios al tocar el botón «Ver anuncios». También puedes apoyar el proyecto con una propina en 'https://ko-fi.com/andrygoldmann'",
-   "pt": "Idol Dance Battle não tem patrocinadores. Você pode apoiar o Idol Dance Battle vendo anúncios ao tocar no botão \"Ver anúncios\". Você também pode apoiar o projeto com uma gorjeta em 'https://ko-fi.com/andrygoldmann'",
-   "zh_TW": "Idol Dance Battle 沒有任何贊助。你可以點按「觀看廣告」按鈕看廣告來支持 Idol Dance Battle，也可以到 'https://ko-fi.com/andrygoldmann' 贊助本專案。",
-   "ja": "Idol Dance Battleにはスポンサーがいません。「広告を見る」ボタンから広告を見て、Idol Dance Battleを応援できます。'https://ko-fi.com/andrygoldmann' でチップを送って応援することもできます。",
-   "ko": "Idol Dance Battle은 후원사가 없습니다. '광고 보기' 버튼을 눌러 광고를 시청하면 Idol Dance Battle을 응원할 수 있습니다. 'https://ko-fi.com/andrygoldmann'에서 팁을 보내 프로젝트를 응원할 수도 있습니다."
+  "Idol Dance Battle is an independent game with no sponsors. Ads only play if you choose to watch one. Tips for the project are welcome at 'https://ko-fi.com/andrygoldmann'": {
+   "es": "Idol Dance Battle es un juego independiente sin patrocinadores. Los anuncios solo se muestran si eliges ver uno. Se aceptan propinas para el proyecto en 'https://ko-fi.com/andrygoldmann'",
+   "pt": "Idol Dance Battle é um jogo independente, sem patrocinadores. Os anúncios só aparecem se você escolher ver um. Gorjetas para o projeto são bem-vindas em 'https://ko-fi.com/andrygoldmann'",
+   "zh_TW": "Idol Dance Battle 是沒有贊助商的獨立遊戲。只有在你選擇觀看時才會播放廣告。歡迎到 'https://ko-fi.com/andrygoldmann' 給本專案小費。",
+   "ja": "Idol Dance Battleは、スポンサーのいない独立系ゲームです。広告は、見ることを選んだときだけ再生されます。プロジェクトへのチップは 'https://ko-fi.com/andrygoldmann' で受け付けています。",
+   "ko": "Idol Dance Battle은 후원사가 없는 독립 게임입니다. 광고는 보기를 선택했을 때만 재생됩니다. 프로젝트에 대한 팁은 'https://ko-fi.com/andrygoldmann'에서 받습니다."
   },
-  "Ads aren't available yet. They will appear here, and only here, once the game is approved.\n\nThank you for wanting to support us!": {
-   "es": "Los anuncios aún no están disponibles. Aparecerán aquí, y solo aquí, cuando el juego sea aprobado.\n\n¡Gracias por querer apoyarnos!",
-   "pt": "Os anúncios ainda não estão disponíveis. Eles aparecerão aqui, e só aqui, quando o jogo for aprovado.\n\nObrigado por querer nos apoiar!",
-   "zh_TW": "廣告尚未開放。遊戲通過審核後，廣告只會在這裡出現。\n\n感謝你願意支持我們！",
-   "ja": "広告はまだ利用できません。ゲームが承認されたら、ここだけに表示されます。\n\n応援のお気持ち、ありがとうございます！",
-   "ko": "아직 광고를 이용할 수 없습니다. 게임이 승인되면 오직 이곳에서만 광고가 나옵니다.\n\n응원해 주셔서 감사합니다!"
+  "Ads aren't available yet. Once the game is approved, they will only play from this button.": {
+   "es": "Los anuncios aún no están disponibles. Cuando el juego sea aprobado, solo se mostrarán desde este botón.",
+   "pt": "Os anúncios ainda não estão disponíveis. Quando o jogo for aprovado, eles só aparecerão por este botão.",
+   "zh_TW": "廣告尚未開放。遊戲通過審核後，只會從這個按鈕播放廣告。",
+   "ja": "広告はまだ利用できません。ゲームが承認された後も、このボタンからのみ再生されます。",
+   "ko": "아직 광고를 이용할 수 없습니다. 게임이 승인되면 이 버튼에서만 광고가 재생됩니다."
   },
   "OK": {
    "es": "Aceptar",

@@ -96,10 +96,15 @@ AI tools, and the terms can change, so keep a dated copy of that page with your 
 The Watch Ads button is ready but no ad network is connected (`scripts/platform/ad_service.gd`). Before
 switching it on:
 
-- **Use rewarded ads and change the note's wording.** Google's ad policies don't let apps ask people
-  to view or click ads, and name "support us" as an example of forbidden wording. Rewarded ads (the
-  player chooses to watch and gets something in the game, such as a card colour) are the exception.
-  Read [AdMob's policy](https://support.google.com/admob/answer/48182) first: breaking it can
+- **Keep the note's wording neutral.** Google's ad policies don't let apps ask people to view or click
+  ads, and name "support us" as an example of forbidden wording, even next to rewarded ads. The
+  note in the main menu only says that ads play if the player chooses to. Keep "support", "help"
+  and "please" away from anything about ads, in every language.
+- **Use rewarded ads.** They are the format for ads a player chooses to watch. The player must be told
+  what they get before the ad, must get it (something inside the game, such as a card colour,
+  never money) and must be able to skip the ad. So the button needs a reward before ads go live.
+- Read [AdMob's policy](https://support.google.com/admob/answer/48182) and
+  [the rules for rewarded ads](https://support.google.com/admob/answer/7313578) first: breaking them can
   close the account.
 - **Ask Google about the Ko-fi link.** Google Play's
   [Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738) restricts
