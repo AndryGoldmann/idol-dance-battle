@@ -23,10 +23,10 @@ The prototype in this repository already gives you the first two once it runs on
 ## 2. The story, in one breath
 
 > *"Dance challenges are one of the biggest formats on social video, and K-pop and J-pop fandoms
-> dance along to every new release. But dance games still need a console, a camera accessory or
-> a mat. Idol Dance Battle turns any Android phone into a full-body dance game: prop it up,
-> dance, and battle your friends on the same choreography, with challenge codes you can post on
-> TikTok. Tracking runs on the phone, and no video ever leaves it."*
+> dance along to every new release. Idol Dance Battle turns an Android phone into a full-body
+> dance game, with no console, TV or accessory needed: prop it up, dance, and battle your friends
+> on the same choreography, with challenge codes you can post on TikTok. Tracking runs on the
+> phone, and no video ever leaves it."*
 
 ## 3. Deck outline (10–12 slides)
 
@@ -34,17 +34,20 @@ The prototype in this repository already gives you the first two once it runs on
 2. **Problem / opportunity**: people already dance to these songs every day, on camera, for free.
    Games haven't caught up on phones
 3. **Product**: the 4 modes, one screenshot each (`docs/images/`)
-4. **How it works**: camera → 16 body points → per-limb scoring → any song becomes a chart.
+4. **How it works**: camera → 16 body points → per-limb scoring → each song becomes a chart.
    Privacy by design: no face, no fingers, no video uploaded
-5. **Why now**: accurate body tracking now runs in real time on ordinary phones, and short video
-   made dance challenges mainstream
+5. **Why now**: body tracking now runs on a phone **[fill in: phones tested and
+   tracking speed]**, and short video made dance challenges mainstream
 6. **Traction**: waitlist, video stats, beta retention **[fill in, or say honestly "starts in
    month 1"]**
 7. **Market**: rhythm games, motion/fitness games, K-pop/J-pop fans, from current reports (e.g.
    Newzoo, Sensor Tower, IFPI) **[fill in with cited figures]**
-8. **Business model**: song/artist packs, cosmetics, season pass, sponsored label challenges
-9. **Competition**: console dance games, fitness apps, short-video apps. Your edge: no hardware,
-   any song, battles and challenge codes, e-sports path
+8. **Business model** (to test in the beta): song/artist packs with revenue share, cosmetics, season
+   pass, sponsored label challenges
+9. **Competition**: console dance games, fitness apps, short-video apps. Your edge: no console,
+   TV or accessory needed, licensed indie and original songs, dances made by creators, battles and
+   challenge codes, e-sports path. Be ready for the question about Just Dance 2026 Edition: it also
+   scores the whole body with a phone camera, but the game runs on a console
 10. **Roadmap**: device alpha → closed beta → soft launch → global + iOS + ranked
 11. **Team**: who does what, and which roles the money will hire
 12. **The ask**: amount, what it buys (milestones, not just months), and what the investor gets
@@ -82,7 +85,8 @@ salaries.
   personal, memorable and it demonstrates the viral loop.
 - Bring a one-page summary (below) and a short deck. Keep the technical details for questions.
 - Be candid about risks. It builds trust:
-  - *Music licensing* → bring-your-own-music today, original/indie tracks next, hits after traction
+  - *Music licensing* → licensed indie and original tracks first, then a creator catalog with
+    revenue share; big platforms and labels later, subject to rights
   - *Tracking on budget phones* → lite model, device tests, minimum spec
   - *Physical fatigue / retention* → short rounds, difficulty levels, social modes
   - *Cheating in competitions* → server-side replay re-judging before any prize play
@@ -91,11 +95,11 @@ salaries.
 
 ```
 IDOL DANCE BATTLE: your whole body is the controller
-What: Android dance-battle game. Phone camera tracks arms, legs and feet; any song becomes a choreography.
-Why it wins: no hardware, battles + shareable challenge codes, privacy by design, e-sports path.
+What: Android dance-battle game. Phone camera tracks arms, legs and feet; licensed indie and original songs become choreographies.
+Why it wins: no console, TV or accessory needed, battles + shareable challenge codes, privacy by design, e-sports path.
 Status: working prototype (PC + Android plugin), tested by automated play-throughs. [device/beta status]
 Traction: [waitlist] · [video views/shares] · [beta D1/D7 retention]
-Business model: song/artist packs, cosmetics, season pass, sponsored label/brand challenges.
+Business model (to test in the beta): song/artist packs with revenue share, cosmetics, season pass, sponsored label/brand challenges.
 Team: [names, roles, relevant experience]
 Ask: [amount] for [milestones] over [months].  Contact: [email]
 ```

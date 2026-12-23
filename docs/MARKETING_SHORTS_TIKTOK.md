@@ -78,7 +78,7 @@ challenge code is shown there with a Copy button, ready for the caption.
 - Test phase: **1 post per day** per platform for 4–6 weeks. Recycle the best clips across
   platforms (without other apps' watermarks).
 - Test **3 different hooks per week** and double down on the format that wins.
-- Reply to comments with video replies ("@user asked if it works with BTS songs…"). It's cheap
+- Reply to comments with video replies ("@user asked how to hit PERFECT on this move…"). It's cheap
   content and builds community.
 - Hashtags: one owned tag (`#IdolDanceBattle`) + 2–3 topical ones (`#kpopdance`, `#dancechallenge`,
   `#jpop`). Keep them consistent.

@@ -45,12 +45,12 @@
   "Language / 語言 / 言語 / 언어"
  ],
  "strings": {
-  "Your whole body is the controller.\nDance to any song. Beat your rivals.": {
-   "es": "Todo tu cuerpo es el control.\nBaila cualquier canción. Vence a tus rivales.",
-   "pt": "Seu corpo inteiro é o controle.\nDance qualquer música. Vença seus rivais.",
-   "zh_TW": "你的全身就是控制器。\n任何歌曲都能跳，擊敗你的對手。",
-   "ja": "全身がコントローラー。\n好きな曲で踊って、ライバルに勝とう。",
-   "ko": "온몸이 컨트롤러!\n어떤 노래든 춤추고 라이벌을 이겨 보세요."
+  "Your whole body is the controller.\nDance on the beat. Beat your rivals.": {
+   "es": "Todo tu cuerpo es el control.\nBaila al ritmo. Vence a tus rivales.",
+   "pt": "Seu corpo inteiro é o controle.\nDance no ritmo. Vença seus rivais.",
+   "zh_TW": "你的全身就是控制器。\n跟著節拍跳舞，擊敗你的對手。",
+   "ja": "全身がコントローラー。\nビートに合わせて踊って、ライバルに勝とう。",
+   "ko": "온몸이 컨트롤러!\n박자에 맞춰 춤추고 라이벌을 이겨 보세요."
   },
   "Solo Dance": {
    "es": "Baile en solitario",
