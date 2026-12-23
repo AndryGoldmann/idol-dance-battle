@@ -3,12 +3,16 @@ extends Node
 ## Reads a dance video (.mp4 and other phone formats) through the Android plugin: the dancer's
 ## bones become a BoneTrack and the sound becomes a WAV file. Everything stays on the phone.
 ## On a PC, tools/video_to_dance.py does the same job. Lives under PoseService.
+##
+## Switched off: it copies the music out of any video, which doesn't fit a game with licensed
+## music. Set ENABLED to true to bring back Dance Maker's "From video" button.
 
 signal progress(fraction: float)
 ## result: {"track": BoneTrack, "music": path of the WAV file, or "" for a silent video}.
 signal finished(result: Dictionary)
 signal failed(reason: String)      ## Empty when the player cancelled.
 
+const ENABLED := false
 const SINGLETON := "IdolPose"
 const WORK_DIR := "user://video_import"
 const MIN_BODY_FRAMES := 15        ## One second of dancing at BoneTrack.FPS.
@@ -28,7 +32,7 @@ func is_supported() -> bool:
 
 
 func start(source: String) -> bool:
-	if _plugin == null or running:
+	if not ENABLED or _plugin == null or running:
 		return false
 	running = true
 	DirAccess.make_dir_recursive_absolute(WORK_DIR)

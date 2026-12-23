@@ -314,6 +314,10 @@ class ProjectValidator:
                                 "(Godot: Project > Tools > Download the Otomusu songs)")
                 elif not path or not self.p.exists(self.p.res_to_rel(path)):
                     self.r.error("P008", songs_file, 0, f"song #{n}: audio {path or '(none)'} not found")
+                if not isinstance(song.get("record_sound", False), bool):
+                    self.r.error("P008", songs_file, 0, f"song #{n}: record_sound must be true or false")
+                elif song.get("record_sound") and not str(song.get("license") or "").strip():
+                    self.r.error("P008", songs_file, 0, f"song #{n}: record_sound needs a license that allows music in videos")
                 bpm = song.get("bpm", 0)
                 if not isinstance(bpm, (int, float)) or bpm < 0 or bpm > 300:
                     self.r.error("P008", songs_file, 0, f"song #{n}: bpm must be 0 (auto-detect) or up to 300")

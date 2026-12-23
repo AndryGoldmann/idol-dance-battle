@@ -102,8 +102,9 @@ func _ready() -> void:
 		_setup_chart()
 	_enter(State.CALIBRATING)
 	# Built-in screen recorder: Android shows its "start recording?" dialog during calibration.
+	# Songs without cleared rights are recorded without sound.
 	if bool(GameState.settings["record_video"]) and not GameState.smoke_test:
-		PoseService.recorder.start(str(GameState.song.get("title", "")))
+		PoseService.recorder.start(str(GameState.song.get("title", "")), GameState.can_record_sound(GameState.song))
 
 
 func _setup_camera_view() -> void:
@@ -346,6 +347,7 @@ func _on_song_finished() -> void:
 	elif state == State.LISTENING:
 		center_message.text = "The song ended before we found the beat.\nTry another song."
 		state = State.FINISHED
+		PoseService.recorder.stop()
 		await get_tree().create_timer(2.5).timeout
 		GameState.go(GameState.SCENE_SONG_SELECT)
 

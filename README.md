@@ -23,12 +23,12 @@ Think dance-mat games, but your whole body is the controller.
 | Creator mode: full camera picture, LIVE CAMERA badge and game logo, for screen-recorded TikTok/Shorts videos | Done; checked on PC with the bridge's test picture |
 | Dance Maker: your own choreography for any song (library poses or poses captured with the camera, tap tempo, card speed) | Done, unit-tested, checked on PC |
 | Dance files: import/export a dance's bones and cards (`.dance.json`), and put it on any song | Done, unit-tested |
-| Dance from a video: bones + music out of an `.mp4` | PC tool (`tools/video_to_dance.py`) tested. Android version compiled into the plugin and the APK, **not yet run on a real phone** |
+| Dance from a video: bones + music out of an `.mp4` | PC tool (`tools/video_to_dance.py`) tested. The Android button (**From video**) is **switched off** for now and has not yet run on a real phone |
 | Six languages: English, Spanish, Portuguese, Traditional Chinese (Taiwan), Japanese, Korean | Done; every screen checked in every language. Translations still need a read by native speakers |
 | Delete imported songs (Song select → Delete song) | Done, unit-tested |
 | **Watch Ads** button and tip link in the main menu | Button done. **Ads are switched off** until the game is approved: no ad library is included |
 | Pose card size and speed settings | Done, unit-tested |
-| Built-in screen recorder (Android 10+, video + game sound, saved to Movies/Idol Dance Battle) | Compiled into the plugin and the APK. **Not yet run on a real phone** |
+| Built-in screen recorder (Android 10+, saved to Movies/Idol Dance Battle; game sound only for songs with cleared rights) | Compiled into the plugin and the APK. **Not yet run on a real phone** |
 | Validators for the project, scenes, scripts, camera plugin, bones, screen layout and the finished APK + CI | Done, self-tested |
 | Original demo song (`assets/music/neon_hearts_128bpm.ogg`, generated, royalty-free) | Done |
 | Three K-pop songs by Otomusu | Done; [download them into the project](#songs-by-otomusu) before building |
@@ -141,6 +141,18 @@ the video is up to you. Mind the
 music rules in [docs/MARKETING_SHORTS_TIKTOK.md](docs/MARKETING_SHORTS_TIKTOK.md): commercial
 songs get videos muted or claimed, while the built-in demo song is free to use in your videos.
 
+### Which songs are recorded with sound
+
+| Song | Video from the built-in recorder |
+|---|---|
+| Built-in songs (★) with `"record_sound": true` in [data/songs.json](data/songs.json): Neon Hearts and the Otomusu songs | Picture and sound |
+| Songs you import | Picture only, no sound |
+
+With recording on, the song list says so before you dance an imported song, and the results screen
+says it again. To clear a new built-in song, add its `"license"` and `"record_sound": true`; a song without
+that line is recorded silently. Only do it when you have written permission for videos and clips.
+This rule covers the built-in recorder only: the phone's own screen recorder can still record any song.
+
 ![Creator mode: settings, dance stage and results](docs/images/creator_mode.png)
 
 *The pictures above come from the PC webcam bridge's test picture, which is why the badge reads
@@ -179,9 +191,12 @@ skeleton) and **Off** (skeleton only).
 
 ### Get a dance from an .mp4 video
 
-- **On Android: From video.** Pick a video of **one dancer, seen from head to toe**. The game
-  reads the bones and the music, detects the tempo, adds the music as a new song and makes the
-  pose cards. It can take a few minutes; keep the game open. Videos can be up to 10 minutes long.
+- **On Android: From video (switched off for now).** The button is hidden because it copies the music
+  out of any video, which doesn't fit a game with licensed music. To bring it back, set `ENABLED` to
+  `true` in `scripts/platform/video_importer.gd`. How it works: pick a video of **one dancer, seen
+  from head to toe**. The game reads the bones and the music, detects the tempo, adds the music as a
+  new song and makes the pose cards. It can take a few minutes; keep the game open. Videos can be up
+  to 10 minutes long.
 - **On a PC:**
   ```bash
   pip install mediapipe opencv-python        # and install ffmpeg for the music

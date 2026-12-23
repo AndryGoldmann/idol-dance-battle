@@ -5,6 +5,10 @@ extends SceneTree
 
 
 func _initialize() -> void:
+	_run.call_deferred()  # Once the autoloads are in the tree, so tests can open scenes.
+
+
+func _run() -> void:
 	var files: Array[String] = []
 	for f in DirAccess.get_files_at("res://tests"):
 		if f.begins_with("test_") and f.ends_with(".gd") and f != "test_case.gd":

@@ -738,6 +738,13 @@
    "ja": "動画なし：%s",
    "ko": "동영상 없음: %s"
   },
+  "No music in the video: only the game's own ★ songs are recorded with sound.": {
+   "es": "Video sin música: solo las canciones ★ del juego se graban con sonido.",
+   "pt": "Vídeo sem música: só as músicas ★ do jogo são gravadas com som.",
+   "zh_TW": "影片沒有音樂：只有遊戲內建的 ★ 歌曲會錄下聲音。",
+   "ja": "動画に音楽は入りません。音も録画されるのは、最初から入っている★の曲だけです。",
+   "ko": "동영상에 음악이 없습니다. 기본 ★ 노래만 소리도 녹화됩니다."
+  },
   "Video saved to %s": {
    "es": "Video guardado en %s",
    "pt": "Vídeo salvo em %s",

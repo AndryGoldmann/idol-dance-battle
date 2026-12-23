@@ -16,7 +16,7 @@ missing, in the order it matters.
 | Art and audio | Clean placeholder look, 1 original demo song | Real visual identity (logo, idol characters/avatars, stage effects), UI sound effects, more songs |
 | Music catalogue | Bring-your-own-music import | Licensed or commissioned songs (see section 4) |
 | Sharing | ✅ Creator mode: camera picture + LIVE CAMERA badge + game name; ✅ built-in screen recorder (Android 10+) | Test the recorder on 3–5 phones (sound capture, frame rate with the camera on) |
-| Player-made dances | ✅ Dance Maker: own choreography per song, camera-captured poses and dances, dances from videos, dance files to share, tap tempo, card speed | Trying "From video" on real phones; sharing dances online |
+| Player-made dances | ✅ Dance Maker: own choreography per song, camera-captured poses and dances, dances from videos, dance files to share, tap tempo, card speed | "From video" (switched off for now): decide on music rights, then try it on real phones; sharing dances online |
 | Online | Offline challenge codes | Accounts, leaderboards, server-side score checks |
 | iOS | – | A second camera plugin (Apple Vision or MediaPipe for iOS). The game code is shared |
 | Store release | Export preset ready (target SDK 36, camera permission, arm64) | Release keystore, store listing, privacy policy, Data safety form, age rating questionnaire |
@@ -67,7 +67,8 @@ Options, from cheapest to most expensive:
 
 1. **Bring your own music** (already built): players import songs from their own phone. You
    don't distribute any music. Get legal advice on sharing features, and don't let the game
-   upload or broadcast the imported song.
+   upload or broadcast the imported song. The built-in recorder already leaves the sound of
+   imported songs out of its videos.
 2. **Commissioned original idol-pop tracks**: you own them, they're cheap compared to hits, and
    they're safe for TikTok/Shorts and ads. An original "theme song" with a signature dance can
    become the game's identity.
@@ -87,7 +88,8 @@ music service built for apps, or direct deals as above, are the legal routes.
 ### The Otomusu songs
 
 [Otomusu's terms](https://otomusu.com/en/license/) (read on 23 December 2026) allow its music in games and
-apps you sell, with no credit needed. They forbid sharing the files themselves, uploading the
+apps you sell, with no credit needed. They also allow videos on YouTube, TikTok and similar, monetized
+ones included, so the built-in recorder keeps their sound; clips made by players aren't mentioned. They forbid sharing the files themselves, uploading the
 songs to Spotify and similar, and registering them with Content ID. The songs are made with generative
 AI tools, and the terms can change, so keep a dated copy of that page with your release.
 
