@@ -26,7 +26,7 @@ Think dance-mat games, but your whole body is the controller.
 | Dance from a video: bones + music out of an `.mp4` | PC tool (`tools/video_to_dance.py`) tested. The Android button (**From video**) is **switched off** for now and has not yet run on a real phone |
 | Six languages: English, Spanish, Portuguese, Traditional Chinese (Taiwan), Japanese, Korean | Done; every screen checked in every language. Translations still need a read by native speakers |
 | Delete imported songs (Song select → Delete song) | Done, unit-tested |
-| **Watch Ads** button and tip link in the main menu | Plays a rewarded **test** ad from Google AdMob for gold pose cards. Compiled into the plugin and the APK. **Not yet run on a real phone**, and no real ads or income yet |
+| **Watch Ads** button and tip link in the main menu | Plays a rewarded **test** ad from Google AdMob for gold pose cards. The test ad plays on a real phone. No real ads or income yet |
 | Pose card size and speed settings | Done, unit-tested |
 | Built-in screen recorder (Android 10+, saved to Movies/Idol Dance Battle; game sound only for songs with cleared rights) | Compiled into the plugin and the APK. **Not yet run on a real phone** |
 | Validators for the project, scenes, scripts, camera plugin, bones, screen layout and the finished APK + CI | Done, self-tested |

@@ -119,6 +119,8 @@ Rules to keep in mind:
   ads, and name "support us" as an example of forbidden wording, even next to rewarded ads. The
   note in the main menu only says that ads play if the player chooses to. Keep "support", "help"
   and "please" away from anything about ads, in every language.
+- **Keep the reward.** Except for rewarded ads, [AdMob](https://support.google.com/admob/answer/48182) doesn't
+  let apps ask people to view ads, so this button can't offer an ad without one.
 - **Keep the offer honest.** The player must be told what they get before the ad, must get it (something
   inside the game, never money) and must be able to skip the ad. If you change the reward, change
   the offer's text in all six languages too.
