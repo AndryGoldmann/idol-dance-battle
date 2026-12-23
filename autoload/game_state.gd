@@ -312,6 +312,13 @@ func delete_song(song_id: String) -> bool:
 	return true
 
 
+## May recordings contain this song's music? Only built-in songs whose entry in data/songs.json says
+## "record_sound": true (their "license" allows it). Imported songs never: the game can't know who
+## owns them.
+static func can_record_sound(entry: Dictionary) -> bool:
+	return bool(entry.get("builtin", false)) and bool(entry.get("record_sound", false))
+
+
 func load_stream(entry: Dictionary) -> AudioStream:
 	var path: String = entry.get("path", "")
 	if path.is_empty():

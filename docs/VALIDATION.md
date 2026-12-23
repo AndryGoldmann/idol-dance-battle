@@ -65,7 +65,7 @@ script line to skip it.
 | P005 | GDScript: Godot 3 syntax, mixed tabs/spaces, duplicate `class_name`, `class_name` hiding an engine class, unknown `extends` |
 | P006 | `Input.is_action_…("name")` for an action that isn't in the Input Map |
 | P007 | JSON files that don't parse |
-| P008 | Game data: poses that use non-body bones (face/fingers), duplicate ids, bad tiers or angles; songs pointing to missing audio. Songs that are downloaded into the project (Otomusu) are only listed as a note when missing |
+| P008 | Game data: poses that use non-body bones (face/fingers), duplicate ids, bad tiers or angles; songs pointing to missing audio; songs recorded with sound (`record_sound`) that have no `license`. Songs that are downloaded into the project (Otomusu) are only listed as a note when missing |
 | P009 | **Body-only tracking policy:** the MediaPipe landmark lists in the game, the Android plugin and the PC bridge must be identical and contain no face (0–10) or finger (17–22) landmarks |
 | P010 | Android export: camera permission, package name, Gradle build for plugins, arm64, min SDK 24, target SDK 36 (Play requirement), non-resource files (`data/*.json`) missing from the APK, keystore passwords committed |
 | P011 | Editor plugins: `plugin.cfg`, `@tool`, `EditorPlugin`; Android AAR not built yet (warning); Gradle and export-plugin dependency versions out of sync |

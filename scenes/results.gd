@@ -66,7 +66,10 @@ func _exit_tree() -> void:
 func _on_recorder_state(state: String, detail: String) -> void:
 	match state:
 		"saved":
-			_show_video_text(tr("Video saved to %s") % detail.get_base_dir())
+			var text := tr("Video saved to %s") % detail.get_base_dir()
+			if not PoseService.recorder.with_sound:
+				text += "\n" + tr(ScreenRecorder.SILENT_NOTE)
+			_show_video_text(text)
 		"error":
 			_show_video_text(tr("No video: %s") % tr(detail))
 

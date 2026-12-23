@@ -1,8 +1,8 @@
 extends Control
 ## Dance Maker: build your own choreography for any song. Put poses from the library (or your
 ## own) on beats, set the tempo (or tap it), and choose the card speed. Whole dances can come from
-## the camera ("Record my dance"), a video ("From video") or a dance file ("Import dance"), and
-## leave the phone again as a dance file.
+## the camera ("Record my dance"), a video ("From video", see VideoImporter.ENABLED) or a dance
+## file ("Import dance"), and leave the phone again as a dance file.
 
 const SNAPS: Array[float] = [1.0, 0.5, 2.0, 4.0]
 const SNAP_NAMES: Array[String] = ["Every beat", "Half beats", "Every 2 beats", "Every 4 beats"]
@@ -30,6 +30,7 @@ enum Countdown { NONE, CAPTURE, RECORD }
 @onready var seek_slider: HSlider = %SeekSlider
 @onready var capture_button: Button = %CaptureButton
 @onready var record_button: Button = %RecordButton
+@onready var video_button: Button = %VideoButton
 @onready var auto_button: Button = %AutoButton
 @onready var status_label: Label = %StatusLabel
 @onready var busy: Control = %Busy
@@ -59,6 +60,7 @@ func _ready() -> void:
 	add_child(player)
 	_fit_screen()
 	get_viewport().size_changed.connect(_fit_screen)
+	video_button.visible = VideoImporter.ENABLED
 	PoseService.video.progress.connect(_on_video_progress)
 	PoseService.video.finished.connect(_on_video_finished)
 	PoseService.video.failed.connect(_on_video_failed)

@@ -60,6 +60,8 @@ func _on_song_selected(index: int) -> void:
 	var length := "%d:%02d" % [int(duration / 60.0), int(duration) % 60] if duration > 0.0 else ""
 	var artist := str(s.get("artist", ""))
 	info_label.text = _join([artist, tempo, length])
+	if bool(GameState.settings["record_video"]) and PoseService.recorder.is_supported() and not GameState.can_record_sound(s):
+		info_label.text += "\n" + tr(ScreenRecorder.SILENT_NOTE)
 	# Challenge codes rebuild generated charts, so own charts are offered everywhere else.
 	var own := GameState.has_custom_chart(str(s.get("id", ""))) and GameState.mode != GameState.Mode.CHALLENGE
 	my_chart_check.visible = own

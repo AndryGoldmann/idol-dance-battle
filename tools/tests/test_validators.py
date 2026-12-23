@@ -404,6 +404,10 @@ class ProjectChecks(FixtureCase):
         self.assertCode(report, "P008", severity="info", text="not downloaded")
         self.files["songs.json"] = song % ', "download": "http://a.b/a.mp3"'
         self.assertCode(self.project(), "P008", text="https")
+        self.files["songs.json"] = song % ', "record_sound": true'
+        self.assertCode(self.project(), "P008", text="needs a license")
+        self.files["songs.json"] = song % ', "license": "Mine", "record_sound": "false"'
+        self.assertCode(self.project(), "P008", text="true or false")
 
 
 class AndroidChecks(FixtureCase):

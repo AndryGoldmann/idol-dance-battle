@@ -2,16 +2,20 @@ class_name ScreenRecorder
 extends Node
 ## Built-in screen recorder (Android 10+). Records the game screen and the game's own sound
 ## into Movies/Idol Dance Battle. Android asks the player for permission every time.
+## Songs without cleared rights are recorded without sound (GameState.can_record_sound).
 ## Lives under the PoseService autoload so it keeps running across scene changes.
 
 signal state_changed(state: String, detail: String)
 
 const SINGLETON := "IdolPose"
 const SAVE_FOLDER := "Movies/Idol Dance Battle"
+const SILENT_NOTE := "No music in the video: only the game's own ★ songs are recorded with sound."
 
 var recording := false
+var with_sound := false  ## Whether the last video was started with the game's sound.
 var last_saved := ""
 var last_error := ""
+var _wanted := false  ## False once the game stopped it, even if Android's answer comes later.
 var _plugin: Object
 
 
@@ -26,16 +30,20 @@ func is_supported() -> bool:
 
 
 ## Asks Android for permission and starts recording. False if unsupported or already recording.
-func start(song_title: String) -> bool:
+## sound: record the game's sound too. Only for songs that GameState.can_record_sound() allows.
+func start(song_title: String, sound: bool) -> bool:
 	if not is_supported() or recording:
 		return false
 	last_saved = ""
 	last_error = ""
-	_plugin.call("startRecording", video_name(song_title, Time.get_datetime_dict_from_system()), true)
+	with_sound = sound
+	_wanted = true
+	_plugin.call("startRecording", video_name(song_title, Time.get_datetime_dict_from_system()), sound)
 	return true
 
 
 func stop() -> void:
+	_wanted = false
 	if _plugin != null and recording:
 		_plugin.call("stopRecording")
 
@@ -62,3 +70,5 @@ func _on_status(state: String, detail: String) -> void:
 		"error":
 			last_error = detail
 	state_changed.emit(state, detail)
+	if recording and not _wanted:
+		stop()  # The player left before Android started it: don't record the next song.
