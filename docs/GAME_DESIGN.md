@@ -13,7 +13,9 @@ of your phone's camera, and beat the CPU, your friends, or anyone who sends you 
    such as "Step back: we can't see your feet" guide the player.
 3. **Listen (imported songs only, 6–16 s)**: the game detects the tempo while the song plays,
    then builds the choreography.
-4. **Dance**: pose cards slide from right to left into the **NOW** circle. A translucent
+4. **Dance**: pose cards slide from right to left into the **NOW** circle. Cards never cover each
+   other: where moves come faster than the card speed setting leaves room for (Hard's bursts),
+   they slide faster for that moment and still reach NOW on the beat. A translucent
    "ghost" of the next pose is drawn over your own skeleton about 1.6 s ahead, and each limb is
    coloured green → yellow → red by how close it is. The worst limb gets a text tip ("Raise
    left arm", "Right leg wider") and an arrow.

@@ -70,11 +70,9 @@ func update(song_time: float, frame: PoseFrame) -> void:
 	var new_frame := frame != null and frame.timestamp != _last_frame_time
 	if frame != null:
 		_last_frame_time = frame.timestamp
-	current_move = -1
+	current_move = _guided_move(song_time)
 	for entry in _active:
 		var index: int = entry["index"]
-		if current_move < 0:
-			current_move = index
 		var m: Dictionary = chart.moves[index]
 		var pose := library.get_pose(str(m["pose"]))
 		var ev := PoseMatcher.evaluate(frame, pose, roll_offset, leniency)
@@ -98,6 +96,16 @@ func update(song_time: float, frame: PoseFrame) -> void:
 		else:
 			still_active.append(entry)
 	_active = still_active
+
+
+## The move the ghost and hints show. Windows overlap when moves are close together (Hard), so
+## once a move's beat (or hold) is over, the next one takes its place. Scoring isn't affected.
+func _guided_move(song_time: float) -> int:
+	for entry in _active:
+		var index: int = entry["index"]
+		if song_time <= window_end(index) - LATE_WINDOW + SWEET_SPOT:
+			return index
+	return int(_active[0]["index"]) if not _active.is_empty() else -1
 
 
 ## Judge every remaining move (e.g. the song ended early).
