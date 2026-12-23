@@ -15,6 +15,8 @@ view or a frozen skeleton.
   C007  pose model missing from the AAR
   C008  camera image: rows/bytes-per-pixel handling or size check missing            (warning)
   C010  --apk: plugin, model, native library or permission missing from the APK
+  C012  AdMob IDs: a debug AAR or debuggable APK must only have Google's test IDs, a release one only
+        the game's own (a developer who watches real ads can lose the AdMob account)
   C011  --apk: native library built for 4 KB memory pages (Google Play wants 16 KB)   (warning)
 
 Usage:
@@ -42,6 +44,8 @@ MEDIAPIPE_LIBS = ("libmediapipe_tasks_jni.so", "libmediapipe_tasks_vision_jni.so
 KT_FUN = re.compile(r"(@UsedByGodot\s+)?(override\s+|private\s+|internal\s+)*fun\s+(\w+)\s*\(([^)]*)\)")
 GD_CALL = re.compile(r'(\b_?\w*plugin)\.call\("(\w+)"')
 GD_CONNECT = re.compile(r'\b_?\w*plugin\.connect\("(\w+)",\s*(\w+)')
+ADMOB_ID = re.compile(rb"ca-app-pub-(\d{16})[~/]\d+")
+GOOGLE_TEST_PUBLISHER = b"3940256099942544"
 GODOT_METHODS = {"has_method", "has_signal", "connect", "is_connected"}
 
 
@@ -235,8 +239,19 @@ class CameraValidator:
                 self.r.error("C006", rel, 0, f"older than the Kotlin code (missing: {', '.join(old)}); run ./gradlew assemble")
             import zipfile
             with zipfile.ZipFile(aar) as z:
+                if self.p.exists("scripts/platform/ad_service.gd"):
+                    self._admob(rel, b"".join(classes.values()) + z.read("AndroidManifest.xml"), "debug" in aar.name)
                 if not any(n.startswith("assets/") and n.endswith(".task") for n in z.namelist()):
                     self.r.error("C007", rel, 0, "the pose model (.task) isn't inside: no body tracking on the phone")
+
+    def _admob(self, rel: str, contents: bytes, test_build: bool) -> None:
+        publishers = set(ADMOB_ID.findall(contents)) - {b"0" * 16}  # The ad library's own placeholder.
+        if not publishers:
+            self.r.error("C012", rel, 0, "no AdMob IDs: the Watch Ads button can't work")
+        elif test_build and publishers != {GOOGLE_TEST_PUBLISHER}:
+            self.r.error("C012", rel, 0, "a test build with real AdMob IDs: watching its ads can close the AdMob account")
+        elif not test_build and GOOGLE_TEST_PUBLISHER in publishers:
+            self.r.error("C012", rel, 0, "a release build with Google's test ad IDs: it would only show test ads")
 
     def _image(self) -> None:
         video = next((f for f in self.kotlin if f.endswith("VideoImporter.kt")), None)
@@ -274,6 +289,8 @@ class CameraValidator:
         if not any(s.startswith("org.godotengine.plugin.v2.") for s in strings):
             self.r.error("C010", name, 0, "the plugin isn't registered in the APK: enable it in the export settings")
         dex = apk.dex()
+        if self.p.exists("scripts/platform/ad_service.gd"):
+            self._admob(name, dex + "\n".join(strings).encode(), "debuggable" in strings)
         for f, t in self.kotlin.items():
             package = re.search(r"^package\s+([\w.]+)", t, re.M)
             for m in re.finditer(r"^(?:\w+\s+)*class\s+(\w+)", t, re.M):

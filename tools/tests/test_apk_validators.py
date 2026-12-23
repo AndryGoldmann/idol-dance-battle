@@ -156,6 +156,15 @@ class CameraTests(Base):
     def test_intact(self):
         self.check()
 
+    def test_ad_ids(self):
+        bin_dir = self.root / "addons/idol_pose/bin"
+        debug, release = bin_dir / "IdolPose-debug.aar", bin_dir / "IdolPose-release.aar"
+        saved = release.read_bytes()
+        shutil.copy(debug, release)  # Test IDs in a release build.
+        self.check("C012")
+        debug.write_bytes(saved)     # Real IDs in a debug build too.
+        self.check("C012")
+
     def test_method_contract(self):
         self.edit("scripts/platform/video_importer.gd", '"cancelVideoImport"', '"cancelVideo"')
         self.check("C001")

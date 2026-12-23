@@ -26,7 +26,7 @@ Think dance-mat games, but your whole body is the controller.
 | Dance from a video: bones + music out of an `.mp4` | PC tool (`tools/video_to_dance.py`) tested. The Android button (**From video**) is **switched off** for now and has not yet run on a real phone |
 | Six languages: English, Spanish, Portuguese, Traditional Chinese (Taiwan), Japanese, Korean | Done; every screen checked in every language. Translations still need a read by native speakers |
 | Delete imported songs (Song select → Delete song) | Done, unit-tested |
-| **Watch Ads** button and tip link in the main menu | Plays a rewarded **test** ad from Google AdMob for gold pose cards. The test ad plays on a real phone. No real ads or income yet |
+| **Watch Ads** button and tip link in the main menu | Plays a rewarded ad from Google AdMob for gold pose cards: a test ad in debug builds (works on a real phone), a real one in release builds. No release build published yet |
 | Pose card size and speed settings | Done, unit-tested |
 | Built-in screen recorder (Android 10+, saved to Movies/Idol Dance Battle; game sound only for songs with cleared rights) | Compiled into the plugin and the APK. **Not yet run on a real phone** |
 | Validators for the project, scenes, scripts, camera plugin, bones, screen layout and the finished APK + CI | Done, self-tested |
@@ -120,8 +120,10 @@ finished dances have **gold pose cards** (looks only, no extra points). Close it
 reward. Nothing is loaded or sent to the ad service before the player taps **Watch the ad** or **Ad
 privacy choices**. Where the law requires consent (such as the EEA and the UK), Google's form appears first.
 
-- The IDs in `android_plugin/gradle.properties` are Google's public **test IDs**: they show test ads and
-  earn nothing. See [docs/WHAT_YOU_NEED.md](docs/WHAT_YOU_NEED.md#ads-and-tips) before using real ones.
+- **Debug builds show test ads, release builds real ones.** Both sets of IDs are in
+  `android_plugin/gradle.properties`. Test only with debug builds: watching or tapping your own real ads can
+  close the AdMob account. `validate_camera.py` (C012) fails if a test build has real IDs. See
+  [docs/WHAT_YOU_NEED.md](docs/WHAT_YOU_NEED.md#ads-and-tips) before publishing a release build.
 - All requests ask for non-personalized ads with Google's teen protections, rated PG or lower, and the app
   gives up the advertising ID permission.
 - Ads can only appear from that button: `validate_scripts.py` (A011) fails if any other part of the game

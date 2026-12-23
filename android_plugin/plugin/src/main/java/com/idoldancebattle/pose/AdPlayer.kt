@@ -24,7 +24,8 @@ import com.google.android.ump.UserMessagingPlatform
  * Nothing here runs when the game starts: Google's consent and ad libraries are first contacted when
  * the player agrees to watch an ad (or opens the ad privacy choices). No ad is loaded in advance.
  *
- * The IDs come from gradle.properties. They are Google's public test IDs: test ads only, no income.
+ * The IDs come from gradle.properties: Google's public test IDs in debug builds (test ads only, no
+ * income), the game's own IDs in release builds (real ads).
  *
  * Call from the main thread. emit(state, detail) may be called from any thread:
  *   "rewarded"             the player earned the reward

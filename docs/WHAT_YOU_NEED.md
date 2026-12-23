@@ -95,23 +95,29 @@ AI tools, and the terms can change, so keep a dated copy of that page with your 
 
 ### Ads and tips
 
-The Watch Ads button plays a rewarded ad from Google AdMob and gives gold pose cards for 3 dances. It uses
-Google's **test IDs**, so it shows test ads and earns nothing. To show real ads:
+The Watch Ads button plays a rewarded ad from Google AdMob and gives gold pose cards for 3 dances. **Debug
+builds use Google's test IDs** (test ads, no income). **Release builds use the game's own AdMob IDs** (real
+ads). Never watch or tap ads in a release build yourself: that can close the account.
 
-1. **Create an [AdMob](https://admob.google.com) account**, add the app (Android, package
-   `com.idoldancebattle.game`) and create one **Rewarded** ad unit.
-2. **Publish the app in a store AdMob supports** and link it in AdMob. itch.io isn't one:
-   [an app that is only there gets limited ads](https://support.google.com/admob/answer/9989980?hl=en).
-   Google Play, Samsung Galaxy Store, Amazon Appstore, OPPO, VIVO and Xiaomi GetApps are.
-3. **Create the consent message** in AdMob → Privacy & messaging (European regulations). Without it,
-   players in the EEA, UK and Switzerland can't be asked for consent.
-4. **Publish the privacy policy** ([draft](PRIVACY_POLICY.md), [Spanish](PRIVACY_POLICY_ES.md)) and link it in
-   AdMob, the store and itch.io.
-5. **Decide about age.** The game doesn't ask how old the player is; every ad request is marked "teen" (not
+Before a release build is published:
+
+1. **AdMob account and rewarded ad unit**: done, the IDs are in `android_plugin/gradle.properties`. Check that the
+   app in AdMob is an Android app with the package `com.idoldancebattle.game`.
+2. **Consent message** in AdMob → Privacy & messaging (European regulations). Do this first: without a
+   message, Google's library can allow ads in the EEA, the UK and Switzerland without asking for consent.
+3. **Privacy policy** ([draft](PRIVACY_POLICY.md), [Spanish](PRIVACY_POLICY_ES.md)): fill in the brackets, have it
+   checked, publish it on a web page, and link it in AdMob, the store and itch.io. Samsung Galaxy Store
+   [also wants it shown inside the app](https://developer.samsung.com/galaxy-store/distribution-guide.html), so
+   the game needs a link to it once it has an address.
+4. **Decide about age.** The game doesn't ask how old the player is; every ad request is marked "teen" (not
    personalized) and rated PG or lower. Ask the lawyer if that is enough for the countries you publish in.
-6. **Put your two IDs** in `android_plugin/gradle.properties` (`admobAppId`, `admobRewardedUnit`), rebuild
-   the plugin and export a release build. Keep the test IDs for testing: tapping your own real ads can
-   close the account.
+5. **Release key.** Create it and keep a backup (see [BUILD_FOR_ANDROID.md](BUILD_FOR_ANDROID.md)).
+6. **Store listing** in a store AdMob supports, then link it in AdMob and wait for its review. itch.io isn't one:
+   [an app that is only there gets limited ads](https://support.google.com/admob/answer/9989980?hl=en).
+   Google Play, Samsung Galaxy Store, Amazon Appstore, OPPO, VIVO and Xiaomi GetApps are. The listing must
+   say that the app contains ads and what data it shares.
+7. **`app-ads.txt`** on your website, only if you publish on Google Play or the App Store: [apps listed
+   only in other stores don't need it for now](https://support.google.com/admob/answer/14538460?hl=en).
 
 Rules to keep in mind:
 

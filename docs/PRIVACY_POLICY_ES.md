@@ -32,8 +32,8 @@ de la app, versión de la biblioteca, tipo de tarea, y cantidad de imágenes y t
 **Anuncios (Google AdMob).** El juego muestra un anuncio solo después de que tocas **Ver anuncios** y luego **Ver
 el anuncio**. Antes de que lo hagas por primera vez, o abras **Privacidad de anuncios**, no se contacta al
 servicio de anuncios. Desde ese momento, la biblioteca de anuncios de Google
-[puede recopilar y compartir](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure),
-para publicidad, análisis y prevención de fraude:
+[puede recopilar datos y compartirlos](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure)
+con Google y las empresas de publicidad con las que trabaja, para publicidad, análisis y prevención de fraude:
 
 - tu dirección IP, que puede indicar tu ubicación aproximada,
 - cómo interactúas con la app y el anuncio (por ejemplo, inicios de la app, toques y videos vistos),
