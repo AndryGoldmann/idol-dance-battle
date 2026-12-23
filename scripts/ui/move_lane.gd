@@ -16,6 +16,9 @@ const MIN_SCALE := 0.7
 const MAX_SCALE := 1.5
 const MIN_SPEED := 0.5
 const MAX_SPEED := 2.0
+const CARD_COLOR := Color(0.1, 0.02, 0.2, 0.85)
+const GOLD_COLOR := Color(0.24, 0.14, 0.0, 0.94)        ## Card background with gold cards: dark, so the limbs stand out.
+const GOLD_TRIM_COLOR := Color(1.0, 0.8, 0.25, 1.0)     ## Line inside a gold card.
 const CARD_GAP := 12.0         ## Smallest space between two cards (pixels).
 
 @export var look_ahead := BASE_LOOK_AHEAD
@@ -24,6 +27,7 @@ const CARD_GAP := 12.0         ## Smallest space between two cards (pixels).
 var chart: Choreography
 var library: PoseLibrary
 var song_time := 0.0
+var gold := false  ## Gold cards. Borders keep their colours: those show the grade.
 var grades: Array[int] = []
 
 
@@ -132,7 +136,10 @@ func _draw() -> void:
 			border = Color(1, 0.4, 0.75)
 		var fade := clampf(1.0 + dt, 0.0, 1.0) if dt < 0.0 else 1.0
 		var rect := Rect2(Vector2(x, mid_y) - card_size * 0.5, card_size)
-		draw_rect(rect, Color(0.1, 0.02, 0.2, 0.85 * fade))
+		var back := GOLD_COLOR if gold else CARD_COLOR
+		draw_rect(rect, Color(back, back.a * fade))
+		if gold:
+			draw_rect(rect.grow(-9.0), Color(GOLD_TRIM_COLOR, GOLD_TRIM_COLOR.a * fade), false, 4.0)
 		draw_rect(rect, Color(border, fade), false, 5.0)
 		var pose := library.get_pose(str(m["pose"]))
 		SkeletonDrawer.draw_pose(self, pose, rect.get_center() + Vector2(0, -6), card_size.y * 0.19, 6.0, fade)

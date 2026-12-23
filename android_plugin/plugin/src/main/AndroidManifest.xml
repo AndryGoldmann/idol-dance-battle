@@ -17,6 +17,11 @@
             android:exported="false"
             android:foregroundServiceType="mediaProjection" />
 
+        <!-- AdMob app ID (gradle.properties). Google's consent library reads it from here. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+
         <!-- Godot Android plugin v2 registration. -->
         <meta-data
             android:name="org.godotengine.plugin.v2.${godotPluginName}"

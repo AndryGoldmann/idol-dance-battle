@@ -68,7 +68,7 @@ func _check_messages(scene: Node, where: String) -> void:
 	if box != null:
 		for key: String in texts:
 			if source.contains("\"" + key + "\"") and key.length() > 90 and not key.contains("ko-fi"):
-				box.ask(I18n.t(key).replace("%s", "A very long song title that goes on and on"), "Delete song", _run)
+				box.ask(I18n.t(key).replace("%s", "A very long song title that goes on and on"), "Delete song", _run, "Ad privacy choices", _run)
 				await process_frame
 				await process_frame
 				_check(box, scene, screen, where)

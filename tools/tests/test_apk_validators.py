@@ -118,6 +118,11 @@ class ScriptTests(Base):
         self.write("menu.gd", "extends Node\nfunc _on_watch_pressed():\n\tAdService.show_ad()\n")
         self.check("extends Node\n")
         self.check("extends Node\nfunc _on_x_pressed():\n\tAdService.show_ad()\n", "A011")
+        self.check("extends Node\nfunc _on_x_pressed():\n\t_plugin.call(\"showRewardedAd\")\n", "A011")
+        self.write("menu.gd", "extends Node\nvar _ads := AdService.new()\nfunc _on_ok_pressed():\n\t_ads.show_ad()\n")
+        self.check("extends Node\n")
+        self.write("menu.gd", "extends Node\nvar _ads := AdService.new()\nfunc _process(_d):\n\t_ads.show_ad()\n")
+        self.check("extends Node\n", "A011")
         self.write("menu.gd", "extends Node\nfunc _ready():\n\tAdService.show_ad()\n")
         self.check("extends Node\n", "A011")
 
@@ -168,7 +173,7 @@ class CameraTests(Base):
         self.check("C002")
 
     def test_signal_not_registered(self):
-        self.edit(KT + "IdolPosePlugin.kt", "recorderSignal, videoSignal)", "recorderSignal)")
+        self.edit(KT + "IdolPosePlugin.kt", "recorderSignal, videoSignal, adSignal)", "recorderSignal, adSignal)")
         self.check("C002")
 
     def test_landmarks(self):

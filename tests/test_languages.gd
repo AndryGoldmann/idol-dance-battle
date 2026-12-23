@@ -1,5 +1,5 @@
 extends TestCase
-## Languages, deleting songs, and the switched-off ads.
+## Languages and deleting songs.
 
 
 func test_every_language_translates() -> void:
@@ -75,7 +75,3 @@ func test_built_in_songs_cannot_be_deleted() -> void:
 		if s.get("builtin", false):
 			assert_true(not GameState.delete_song(str(s["id"])))
 	assert_eq(GameState.songs.size(), before)
-
-
-func test_ads_are_switched_off() -> void:
-	assert_true(not AdService.ENABLED and not AdService.show_ad(), "no ads until the game is approved")

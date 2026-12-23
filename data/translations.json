@@ -136,12 +136,89 @@
    "ja": "Idol Dance Battleは、スポンサーのいない独立系ゲームです。広告は、見ることを選んだときだけ再生されます。プロジェクトへのチップは 'https://ko-fi.com/andrygoldmann' で受け付けています。",
    "ko": "Idol Dance Battle은 후원사가 없는 독립 게임입니다. 광고는 보기를 선택했을 때만 재생됩니다. 프로젝트에 대한 팁은 'https://ko-fi.com/andrygoldmann'에서 받습니다."
   },
-  "Ads aren't available yet. Once the game is approved, they will only play from this button.": {
-   "es": "Los anuncios aún no están disponibles. Cuando el juego sea aprobado, solo se mostrarán desde este botón.",
-   "pt": "Os anúncios ainda não estão disponíveis. Quando o jogo for aprovado, eles só aparecerão por este botão.",
-   "zh_TW": "廣告尚未開放。遊戲通過審核後，只會從這個按鈕播放廣告。",
-   "ja": "広告はまだ利用できません。ゲームが承認された後も、このボタンからのみ再生されます。",
-   "ko": "아직 광고를 이용할 수 없습니다. 게임이 승인되면 이 버튼에서만 광고가 재생됩니다."
+  "Ads only play in the Android version of the game.": {
+   "es": "Los anuncios solo se ven en la versión para Android del juego.",
+   "pt": "Os anúncios só aparecem na versão do jogo para Android.",
+   "zh_TW": "廣告只會在遊戲的 Android 版本中播放。",
+   "ja": "広告が再生されるのは、Android版のゲームだけです。",
+   "ko": "광고는 게임의 Android 버전에서만 재생됩니다."
+  },
+  "Watch a video ad to get gold pose cards for %d dances? If you close the ad early, you don't get them. You can play everything without ads.": {
+   "es": "¿Ver un anuncio en video para tener tarjetas de pose doradas durante %d bailes? Si cierras el anuncio antes de tiempo, no las recibes. Puedes jugar a todo sin anuncios.",
+   "pt": "Ver um anúncio em vídeo para ter cartas de pose douradas em %d danças? Se você fechar o anúncio antes do fim, não as recebe. Dá para jogar tudo sem anúncios.",
+   "zh_TW": "要觀看影片廣告，讓接下來 %d 支舞使用金色姿勢卡嗎？如果提早關閉廣告，就不會獲得。不看廣告也能玩全部內容。",
+   "ja": "動画広告を見て、%d回分のダンスでゴールドのポーズカードを使いますか？途中で広告を閉じると、もらえません。広告を見なくても、すべて遊べます。",
+   "ko": "동영상 광고를 보고 %d번의 댄스 동안 골드 포즈 카드를 받을까요? 광고를 일찍 닫으면 받을 수 없습니다. 광고 없이도 모든 것을 플레이할 수 있습니다."
+  },
+  "Dances with gold cards left: %d": {
+   "es": "Bailes restantes con tarjetas doradas: %d",
+   "pt": "Danças restantes com cartas douradas: %d",
+   "zh_TW": "剩餘的金色卡舞蹈次數：%d",
+   "ja": "ゴールドカードで踊れる残り回数：%d",
+   "ko": "골드 카드로 출 수 있는 남은 댄스: %d"
+  },
+  "Watch the ad": {
+   "es": "Ver el anuncio",
+   "pt": "Ver o anúncio",
+   "zh_TW": "觀看廣告",
+   "ja": "広告を見る",
+   "ko": "광고 보기"
+  },
+  "Ad privacy choices": {
+   "es": "Privacidad de anuncios",
+   "pt": "Privacidade dos anúncios",
+   "zh_TW": "廣告隱私權選項",
+   "ja": "広告のプライバシー設定",
+   "ko": "광고 개인정보 설정"
+  },
+  "Loading the ad...": {
+   "es": "Cargando el anuncio...",
+   "pt": "Carregando o anúncio...",
+   "zh_TW": "正在載入廣告...",
+   "ja": "広告を読み込み中...",
+   "ko": "광고를 불러오는 중..."
+  },
+  "One moment...": {
+   "es": "Un momento...",
+   "pt": "Um momento...",
+   "zh_TW": "請稍候...",
+   "ja": "少々お待ちください...",
+   "ko": "잠시만 기다려 주세요..."
+  },
+  "You got gold pose cards! Dances with gold cards left: %d": {
+   "es": "¡Tienes tarjetas de pose doradas! Bailes restantes con ellas: %d",
+   "pt": "Você ganhou cartas de pose douradas! Danças restantes com elas: %d",
+   "zh_TW": "獲得金色姿勢卡！剩餘的金色卡舞蹈次數：%d",
+   "ja": "ゴールドのポーズカードをもらいました！残り回数：%d",
+   "ko": "골드 포즈 카드를 받았습니다! 남은 댄스: %d"
+  },
+  "The ad was closed early, so there are no gold cards this time.": {
+   "es": "El anuncio se cerró antes de tiempo, así que esta vez no hay tarjetas doradas.",
+   "pt": "O anúncio foi fechado antes do fim, então desta vez não há cartas douradas.",
+   "zh_TW": "廣告提早關閉，所以這次沒有金色卡。",
+   "ja": "広告が途中で閉じられたため、今回はゴールドカードはありません。",
+   "ko": "광고가 일찍 닫혀서 이번에는 골드 카드가 없습니다."
+  },
+  "There are no ad privacy choices to make where you are.": {
+   "es": "Donde estás no hay opciones de privacidad de anuncios que elegir.",
+   "pt": "Onde você está não há opções de privacidade de anúncios para escolher.",
+   "zh_TW": "你所在的地區沒有需要設定的廣告隱私權選項。",
+   "ja": "お住まいの地域では、広告のプライバシー設定は必要ありません。",
+   "ko": "현재 지역에서는 선택할 광고 개인정보 설정이 없습니다."
+  },
+  "The ad privacy choices couldn't be opened. Check your internet connection and try again.": {
+   "es": "No se pudieron abrir las opciones de privacidad de anuncios. Revisa tu conexión a internet e inténtalo de nuevo.",
+   "pt": "Não foi possível abrir as opções de privacidade dos anúncios. Verifique sua conexão com a internet e tente de novo.",
+   "zh_TW": "無法開啟廣告隱私權選項。請檢查網路連線後再試一次。",
+   "ja": "広告のプライバシー設定を開けませんでした。インターネット接続を確認して、もう一度お試しください。",
+   "ko": "광고 개인정보 설정을 열 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요."
+  },
+  "No ad is available right now. Check your internet connection or try again later.": {
+   "es": "Ahora no hay ningún anuncio disponible. Revisa tu conexión a internet o inténtalo más tarde.",
+   "pt": "Nenhum anúncio disponível agora. Verifique sua conexão com a internet ou tente mais tarde.",
+   "zh_TW": "目前沒有可播放的廣告。請檢查網路連線，或稍後再試。",
+   "ja": "現在、再生できる広告がありません。インターネット接続を確認するか、後でもう一度お試しください。",
+   "ko": "지금은 볼 수 있는 광고가 없습니다. 인터넷 연결을 확인하거나 나중에 다시 시도하세요."
   },
   "OK": {
    "es": "Aceptar",
