@@ -30,8 +30,8 @@ library's version, the type of task, and frame counts and processing times. No p
 
 **Ads (Google AdMob).** The game shows an ad only after you press **Watch Ads** and then **Watch the ad**.
 Before you first do that, or open **Ad privacy choices**, the ad service is not contacted. From then on, Google's ad library
-[can collect and share](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure)
-for advertising, analytics and fraud prevention:
+[can collect data and share it](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure)
+with Google and the advertising companies it works with, for advertising, analytics and fraud prevention:
 
 - your IP address, which can show your approximate location,
 - how you interact with the app and the ad (such as app starts, taps and video views),

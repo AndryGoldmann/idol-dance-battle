@@ -109,6 +109,7 @@ python3 tools/validate_languages.py
 | C005 | Permission, service or plugin registration missing from the manifest |
 | C006, C007 | AAR older than the Kotlin code; pose model missing |
 | C008 | Camera image handled without row padding or size checks (warning) |
+| C012 | Real AdMob IDs in a test build (AAR or `--apk`), or Google's test IDs in a release build |
 | C010, C011 | `--apk`: plugin, model, library or permission missing; 4 KB memory pages (warning) |
 | **`validate_bones.py`** | **Bone glitches** |
 | B001–B003 | Body tables, impossible poses, poses the scoring can't tell apart (warning) |

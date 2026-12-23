@@ -151,7 +151,8 @@ If you skip it, the game still works, but those three songs aren't in its list.
    camera permission, 64-bit, target API 36), so **don't change its settings**.
 3. Click **Export Project…** at the bottom.
 4. Choose where to save it and a file name, for example `idol-dance-battle.apk`.
-5. Keep **Export With Debug** ticked (that's the normal choice for testing), then click **Save**.
+5. Keep **Export With Debug** ticked, then click **Save**. Without it you get a release build with **real
+   ads**, and watching your own real ads can close your AdMob account.
 6. Wait. **The first export can take 10 minutes or more**, because Gradle downloads its tools.
    Later exports take 1–2 minutes.
 
@@ -219,6 +220,9 @@ When it's done, you have the APK file, about 100 MB.
 ---
 
 ## Later: a release build for Google Play
+
+> A release build shows **real ads**. Don't watch or tap them yourself. First finish the list in
+> [WHAT_YOU_NEED.md](WHAT_YOU_NEED.md#ads-and-tips).
 
 Test builds are signed with the automatic debug key. Google Play needs your own **release key**
 and an **AAB** file instead of an APK.

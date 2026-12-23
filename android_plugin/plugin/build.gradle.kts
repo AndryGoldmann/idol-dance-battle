@@ -9,8 +9,6 @@ val pluginName = "IdolPose"
 val pluginPackageName = "com.idoldancebattle.pose"
 val godotVersion = "4.8.0.stable"
 val poseModel = (findProperty("poseModel") as String?) ?: "full"
-val admobAppId = findProperty("admobAppId") as String
-val admobRewardedUnit = findProperty("admobRewardedUnit") as String
 
 android {
     namespace = pluginPackageName
@@ -24,12 +22,22 @@ android {
         minSdk = 24
         manifestPlaceholders["godotPluginName"] = pluginName
         manifestPlaceholders["godotPluginPackageName"] = pluginPackageName
-        manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "GODOT_PLUGIN_NAME", "\"$pluginName\"")
         buildConfigField("String", "POSE_MODEL_ASSET", "\"pose_landmarker_$poseModel.task\"")
-        buildConfigField("String", "ADMOB_APP_ID", "\"$admobAppId\"")
-        buildConfigField("String", "ADMOB_REWARDED_UNIT", "\"$admobRewardedUnit\"")
         consumerProguardFiles("consumer-rules.pro")
+    }
+
+    buildTypes {
+        // Test ads in debug builds, real ads only in release builds (IDs in gradle.properties).
+        // tools/validate_camera.py (C012) checks the finished AARs and APKs.
+        for ((type, prefix) in listOf("debug" to "admobTest", "release" to "admob")) {
+            getByName(type) {
+                val appId = property("${prefix}AppId") as String
+                manifestPlaceholders["admobAppId"] = appId
+                buildConfigField("String", "ADMOB_APP_ID", "\"$appId\"")
+                buildConfigField("String", "ADMOB_REWARDED_UNIT", "\"${property("${prefix}RewardedUnit")}\"")
+            }
+        }
     }
 
     compileOptions {

@@ -4,8 +4,8 @@ extends Node
 ##
 ## Android only: the ad comes from Google AdMob through the IdolPose plugin (AdPlayer.kt), which
 ## first asks for consent where the law requires it. Nothing is loaded or sent before the player
-## agrees to watch an ad. The plugin has Google's TEST IDs for now: test ads only, no income (see
-## docs/WHAT_YOU_NEED.md). Only scenes/main_menu.gd may use this class, and only from a button:
+## agrees to watch an ad. Debug builds show Google's test ads, release builds real
+## ones (see docs/WHAT_YOU_NEED.md). Only scenes/main_menu.gd may use this class, and only from a button:
 ## tools/validate_scripts.py (A011) fails otherwise.
 
 ## "rewarded": the reward was added. "closed": closed early, no reward. "unavailable": no ad.
