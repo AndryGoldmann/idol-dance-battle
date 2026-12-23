@@ -19,6 +19,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
+import android.os.Process
 import android.provider.MediaStore
 import android.util.Log
 import androidx.annotation.RequiresApi
@@ -26,7 +27,7 @@ import androidx.annotation.RequiresApi
 /**
  * Records the game screen (VirtualDisplay -> H.264) and the game's own sound
  * (AudioPlaybackCapture -> AAC) into an MP4 in Movies/Idol Dance Battle.
- * Android 10+ only. The microphone is never recorded: playback capture only hears app audio.
+ * Android 10+ only. The microphone is never recorded, and neither is the sound of other apps.
  */
 @RequiresApi(Build.VERSION_CODES.Q)
 class ScreenRecorder(
@@ -122,7 +123,9 @@ class ScreenRecorder(
     @SuppressLint("MissingPermission")  // The plugin checks RECORD_AUDIO before asking for this.
     private fun setUpAudio(): Boolean {
         return try {
+            // This game only: without the uid, music from other apps in the background is recorded too.
             val config = AudioPlaybackCaptureConfiguration.Builder(projection)
+                .addMatchingUid(Process.myUid())
                 .addMatchingUsage(AudioAttributes.USAGE_MEDIA)
                 .addMatchingUsage(AudioAttributes.USAGE_GAME)
                 .addMatchingUsage(AudioAttributes.USAGE_UNKNOWN)
