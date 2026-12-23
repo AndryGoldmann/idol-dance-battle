@@ -37,6 +37,8 @@ from godot_files import GodotProject, Report  # noqa: E402
 KT_DIR = "android_plugin/plugin/src/main/java/"
 MANIFEST = "android_plugin/plugin/src/main/AndroidManifest.xml"
 PERMISSIONS = ["CAMERA", "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_MEDIA_PROJECTION", "RECORD_AUDIO"]
+# MediaPipe's native library: in tasks-core since 0.10.33, in tasks-vision before.
+MEDIAPIPE_LIBS = ("libmediapipe_tasks_jni.so", "libmediapipe_tasks_vision_jni.so")
 KT_FUN = re.compile(r"(@UsedByGodot\s+)?(override\s+|private\s+|internal\s+)*fun\s+(\w+)\s*\(([^)]*)\)")
 GD_CALL = re.compile(r'(\b_?\w*plugin)\.call\("(\w+)"')
 GD_CONNECT = re.compile(r'\b_?\w*plugin\.connect\("(\w+)",\s*(\w+)')
@@ -250,14 +252,15 @@ class CameraValidator:
         abis = {n.split("/")[1] for n in libs}
         if "arm64-v8a" not in abis:
             self.r.error("C010", name, 0, "no arm64-v8a libraries: won't run on current phones")
-        for lib in ("libgodot_android.so", "libmediapipe_tasks_vision_jni.so"):
-            for abi in abis:
-                if f"lib/{abi}/{lib}" not in apk.names:
-                    self.r.error("C010", name, 0, f"{lib} missing for {abi}")
+        for abi in abis:
+            if f"lib/{abi}/libgodot_android.so" not in apk.names:
+                self.r.error("C010", name, 0, f"libgodot_android.so missing for {abi}")
+            if not any(f"lib/{abi}/{lib}" in apk.names for lib in MEDIAPIPE_LIBS):
+                self.r.error("C010", name, 0, f"MediaPipe's native library ({MEDIAPIPE_LIBS[0]}) missing for {abi}")
         for n in libs:
             if n.startswith("lib/arm64-v8a/") and 0 < elf_page_size(apk.read(n)) < 16384:
                 self.r.warning("C011", name, 0, f"{Path(n).name} uses 4 KB memory pages: fine for testing, but Google Play "
-                                                "asks for 16 KB (update MediaPipe when it's fixed)")
+                                                "rejects it (see the 16 KB note in docs/BUILD_FOR_ANDROID.md)")
         models = [n for n in apk.names if n.startswith("assets/") and n.endswith(".task")]
         if not models:
             self.r.error("C010", name, 0, "the pose model (.task) isn't in the APK: no body tracking")

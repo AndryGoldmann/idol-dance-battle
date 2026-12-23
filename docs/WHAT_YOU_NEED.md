@@ -19,7 +19,7 @@ missing, in the order it matters.
 | Player-made dances | ✅ Dance Maker: own choreography per song, camera-captured poses and dances, dances from videos, dance files to share, tap tempo, card speed | "From video" (switched off for now): decide on music rights, then try it on real phones; sharing dances online |
 | Online | Offline challenge codes | Accounts, leaderboards, server-side score checks |
 | iOS | – | A second camera plugin (Apple Vision or MediaPipe for iOS). The game code is shared |
-| Store release | Export preset ready (target SDK 36, camera permission, arm64) | Release keystore, store listing, privacy policy, Data safety form, age rating questionnaire |
+| Store release | Export preset ready (target SDK 36, camera permission, arm64, native code supports 16 KB pages) | Release keystore, store listing, privacy policy, Data safety form, age rating questionnaire |
 
 ## 2. The next four weeks (cheapest, most important)
 
@@ -130,13 +130,14 @@ Dance games attract teenagers and kids, and the camera is involved, so get this 
   and Data safety form that the microphone isn't used and nothing is uploaded. In the
   app and the store listing, remind players to get permission before recording or posting other
   people, and a parent's consent for children.
-- **But disclose MediaPipe's usage statistics.** MediaPipe Tasks (0.10.21) reports to Google the
+- **But disclose MediaPipe's usage statistics.** MediaPipe Tasks (0.10.35) reports to Google the
   app's package name and version, MediaPipe version, task type, and frame counts and latencies
-  (no images, no landmarks), through Google's `datatransport` library. It can't simply be
-  removed: MediaPipe always creates this logger, so deleting the library would crash tracking.
-  Either list it in the privacy policy and Data safety form ("app info and performance" collected
-  by a third-party SDK), or have the Android developer build MediaPipe from source without
-  remote logging and test that on devices.
+  (no images, no landmarks), through Google's `datatransport` library. That library also adds the
+  INTERNET and ACCESS_NETWORK_STATE permissions to the app. It can't simply be removed: MediaPipe
+  always creates this logger and has no setting to turn it off, so deleting the library would
+  crash tracking. Either list it in the privacy policy and Data safety form ("app info and
+  performance" collected by a third-party SDK), or have the Android developer build MediaPipe
+  from source without remote logging and test that on devices.
 - Ask for the camera permission only when the player starts dancing, with a one-line reason.
 - If you target children (under 13 in the US, under 13–16 in the EU depending on the country),
   the rules get much stricter (Google Play Families policy, COPPA, GDPR). Most dance games rate
