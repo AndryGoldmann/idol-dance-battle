@@ -19,7 +19,7 @@ missing, in the order it matters.
 | Player-made dances | ✅ Dance Maker: own choreography per song, camera-captured poses and dances, dances from videos, dance files to share, tap tempo, card speed | "From video" (switched off for now): decide on music rights, then try it on real phones; sharing dances online |
 | Online | Offline challenge codes | Accounts, leaderboards, server-side score checks |
 | iOS | – | A second camera plugin (Apple Vision or MediaPipe for iOS). The game code is shared |
-| Store release | Export preset ready (target SDK 36, camera permission, arm64, native code supports 16 KB pages) | Release keystore, store listing, privacy policy, Data safety form, age rating questionnaire |
+| Store release | Export preset ready (target SDK 36, camera permission, arm64, native code supports 16 KB pages) | Release keystore, store listing, privacy policy ([draft](PRIVACY_POLICY.md) to complete), Data safety form, age rating questionnaire |
 
 ## 2. The next four weeks (cheapest, most important)
 
@@ -95,16 +95,35 @@ AI tools, and the terms can change, so keep a dated copy of that page with your 
 
 ### Ads and tips
 
-The Watch Ads button is ready but no ad network is connected (`scripts/platform/ad_service.gd`). Before
-switching it on:
+The Watch Ads button plays a rewarded ad from Google AdMob and gives gold pose cards for 3 dances. It uses
+Google's **test IDs**, so it shows test ads and earns nothing. To show real ads:
+
+1. **Create an [AdMob](https://admob.google.com) account**, add the app (Android, package
+   `com.idoldancebattle.game`) and create one **Rewarded** ad unit.
+2. **Publish the app in a store AdMob supports** and link it in AdMob. itch.io isn't one:
+   [an app that is only there gets limited ads](https://support.google.com/admob/answer/9989980?hl=en).
+   Google Play, Samsung Galaxy Store, Amazon Appstore, OPPO, VIVO and Xiaomi GetApps are.
+3. **Create the consent message** in AdMob → Privacy & messaging (European regulations). Without it,
+   players in the EEA, UK and Switzerland can't be asked for consent.
+4. **Publish the privacy policy** ([draft](PRIVACY_POLICY.md), [Spanish](PRIVACY_POLICY_ES.md)) and link it in
+   AdMob, the store and itch.io.
+5. **Decide about age.** The game doesn't ask how old the player is; every ad request is marked "teen" (not
+   personalized) and rated PG or lower. Ask the lawyer if that is enough for the countries you publish in.
+6. **Put your two IDs** in `android_plugin/gradle.properties` (`admobAppId`, `admobRewardedUnit`), rebuild
+   the plugin and export a release build. Keep the test IDs for testing: tapping your own real ads can
+   close the account.
+
+Rules to keep in mind:
 
 - **Keep the note's wording neutral.** Google's ad policies don't let apps ask people to view or click
   ads, and name "support us" as an example of forbidden wording, even next to rewarded ads. The
   note in the main menu only says that ads play if the player chooses to. Keep "support", "help"
   and "please" away from anything about ads, in every language.
-- **Use rewarded ads.** They are the format for ads a player chooses to watch. The player must be told
-  what they get before the ad, must get it (something inside the game, such as a card colour,
-  never money) and must be able to skip the ad. So the button needs a reward before ads go live.
+- **Keep the reward.** Except for rewarded ads, [AdMob](https://support.google.com/admob/answer/48182) doesn't
+  let apps ask people to view ads, so this button can't offer an ad without one.
+- **Keep the offer honest.** The player must be told what they get before the ad, must get it (something
+  inside the game, never money) and must be able to skip the ad. If you change the reward, change
+  the offer's text in all six languages too.
 - Read [AdMob's policy](https://support.google.com/admob/answer/48182) and
   [the rules for rewarded ads](https://support.google.com/admob/answer/7313578) first: breaking them can
   close the account.
@@ -112,8 +131,8 @@ switching it on:
   [Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738) restricts
   leading players to other ways to pay. We found no clear statement about tips for the developer, so
   ask Play support, or leave the link out of the Play Store version.
-- Ads change the privacy policy, the Data safety form and consent (EEA/UK), and ads shown to children
-  have stricter rules.
+- Ads shown to children have stricter rules, and the store's Data safety form must list what the ad library
+  collects (see section 5).
 
 ## 5. Privacy, safety and minors
 
@@ -138,6 +157,12 @@ Dance games attract teenagers and kids, and the camera is involved, so get this 
   crash tracking. Either list it in the privacy policy and Data safety form ("app info and
   performance" collected by a third-party SDK), or have the Android developer build MediaPipe
   from source without remote logging and test that on devices.
+- **Disclose the ad library too.** Once a player chooses to watch an ad, Google's ad library can collect the
+  IP address (approximate location), app interactions, diagnostics and device identifiers, for advertising,
+  analytics and fraud prevention ([Google's
+  list](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure)). It never gets
+  camera pictures or body points from the game. The privacy policy draft covers this; the store's form must
+  say it as well, and that the app contains ads.
 - Ask for the camera permission only when the player starts dancing, with a one-line reason.
 - If you target children (under 13 in the US, under 13–16 in the EU depending on the country),
   the rules get much stricter (Google Play Families policy, COPPA, GDPR). Most dance games rate
@@ -179,4 +204,4 @@ Recommended path: casual → weekly online challenges with leaderboards → comm
 - Brand and label partnerships: sponsored songs or challenges (the label promotes a new release
   through the game)
 - Fitness subscription later (minutes danced, calories, streaks)
-- Avoid ads during dancing: they break the flow and the camera session
+- Rewarded ads the player chooses to watch (test version built in). Avoid ads during dancing: they break the flow and the camera session

@@ -35,6 +35,7 @@ var settings := {
 	"card_scale": 1.0,       ## Pose-card size (0.7 - 1.5).
 	"card_speed": 1.0,       ## Pose-card speed (0.5 - 2.0); higher = cards arrive faster, less look-ahead.
 	"record_video": false,   ## Android 10+: record the screen while dancing.
+	"gold_dances": 0,        ## Dances left with gold pose cards (the reward for watching an ad).
 }
 var songs: Array[Dictionary] = []
 
@@ -137,6 +138,23 @@ func save_settings() -> void:
 	for key: String in settings.keys():
 		cfg.set_value("settings", key, settings[key])
 	cfg.save(SETTINGS_PATH)
+
+
+# --- Gold pose cards (looks only: they don't change the score) ------------
+
+func gold_dances() -> int:
+	return maxi(int(settings["gold_dances"]), 0)
+
+
+func add_gold_dances(count: int) -> void:
+	settings["gold_dances"] = gold_dances() + count
+	save_settings()
+
+
+## Call when a dance is finished: one that was stopped early doesn't count.
+func use_gold_dance() -> void:
+	if gold_dances() > 0:
+		add_gold_dances(-1)
 
 
 # --- Songs ----------------------------------------------------------------

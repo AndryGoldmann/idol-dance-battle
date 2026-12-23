@@ -54,5 +54,13 @@ size_flags_horizontal = 3
 theme_type_variation = &"CompactButton"
 text = "OK"
 
+[node name="ExtraButton" type="Button" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_type_variation = &"CompactButton"
+
+[connection signal="pressed" from="Center/Panel/Box/ExtraButton" to="." method="_on_extra_pressed"]
 [connection signal="pressed" from="Center/Panel/Box/Buttons/CancelButton" to="." method="_on_cancel_pressed"]
 [connection signal="pressed" from="Center/Panel/Box/Buttons/OkButton" to="." method="_on_ok_pressed"]

@@ -40,7 +40,7 @@ LISTS = ("MODE_NAMES", "SNAP_NAMES", "SOURCE_NAMES", "CAMERA_VIEW_NAMES", "CAMER
          "LIMB_NAMES", "NUMBERED")
 # Lines whose quoted texts are shown to the player.
 SHOWN = re.compile(r'\.text = |_set_status\(|_show_judgment\(|_start_countdown\(|_show_video_text\(|\badd_item\("|'
-                   r'message_box\.(?:tell|ask)\(|_set_text\(')
+                   r'message_box\.(?:tell|ask|wait)\(|_set_text\(')
 RETURNED = re.compile(r'"(?:error|hint)":\s*' + STRING + r'|\["hint"\]\s*=\s*' + STRING)
 TR = re.compile(r"\b(?:tr|I18n\.t)\(\s*" + STRING)
 FORMATTED = re.compile(r"(?:\.text = |\"error\": |_set_status\(|lines\.append\(|placeholder_text = )" + STRING + r"\s*%")

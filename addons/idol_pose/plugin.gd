@@ -52,6 +52,7 @@ class IdolPoseExportPlugin extends EditorExportPlugin:
 		"androidx.camera:camera-lifecycle:1.4.2",
 		"androidx.lifecycle:lifecycle-runtime:2.8.7",
 		"com.google.mediapipe:tasks-vision:0.10.35",
+		"com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0",
 	]
 
 	func _get_name() -> String:
@@ -74,3 +75,8 @@ class IdolPoseExportPlugin extends EditorExportPlugin:
 
 	func _get_android_dependencies(_platform: EditorExportPlatform, _debug: bool) -> PackedStringArray:
 		return PackedStringArray(DEPENDENCIES)
+
+	## Google's ad library asks for the phone's advertising ID. The game only shows ads that aren't
+	## personalized, so it gives that permission up: Android then hides the ID from the whole app.
+	func _get_android_manifest_element_contents(_platform: EditorExportPlatform, _debug: bool) -> String:
+		return '<uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />\n'

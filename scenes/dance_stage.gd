@@ -152,6 +152,7 @@ func _setup_chart() -> void:
 	var speed := chart.card_speed if chart.card_speed > 0.0 else float(GameState.settings["card_speed"])
 	move_lane.offset_top = -move_lane.apply_style(float(GameState.settings["card_scale"]), speed)
 	move_lane.grades = judge.move_grades
+	move_lane.gold = GameState.gold_dances() > 0
 	if GameState.mode == GameState.Mode.VS_CPU:
 		rival = SimulatedDancer.new(library, chart, float(GameState.settings["cpu_skill"]), 77)
 		rival_judge = Judge.new(chart, library)
@@ -367,6 +368,8 @@ func _finish() -> void:
 	conductor.stop()
 	PoseService.clear_demo_chart()
 	GameState.record_result(results)
+	if move_lane.gold:
+		GameState.use_gold_dance()
 	GameState.save_replay(chart, _replay, results)
 	if GameState.smoke_test:
 		print("[smoke] %s scored %d (%s), moves=%d, max combo=%d" % [GameState.current_player_name(),

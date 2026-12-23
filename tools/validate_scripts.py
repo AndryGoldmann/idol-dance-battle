@@ -46,7 +46,8 @@ PC_PATH = re.compile(r'"(?:/home/|/Users/|/tmp/|/mnt/|[A-Za-z]:[\\/])')
 EDITOR_ONLY = re.compile(r"\b(EditorInterface|EditorPlugin|EditorScript|EditorFileDialog|EditorExportPlugin"
                          r"|EditorSettings|EditorUndoRedoManager|EditorFileSystem)\b")
 FILE_IO = re.compile(r"\b(?:FileAccess\.(?:open|get_file_as_\w+)|DirAccess\.\w+|ResourceSaver\.save)\s*\(")
-ADS = re.compile(r"\b(?:AdService|AdMob|MobileAds|InterstitialAd|RewardedAd|AdView)\b")
+ADS = re.compile(r"\b(?:AdService|AdMob|MobileAds|InterstitialAd|RewardedAd|AdView|showRewardedAd)\b")
+SHOWS_AD = re.compile(r"\bshow_ad\b|\bshowRewardedAd\b")
 FUNC = re.compile(r"^(?:static\s+)?func\s+(\w+)")
 
 
@@ -177,11 +178,12 @@ def check_ads(project: GodotProject, scripts: list[str], report: Report) -> None
     for rel in scripts:
         for name, lines in functions(code_lines(project.read(rel))):
             for n, line in lines:
-                if not ADS.search(line) or "class_name AdService" in line:
+                if "class_name AdService" in line:
                     continue
                 if rel not in allowed:
-                    report.error("A011", rel, n, "ads may only be shown by the Watch Ads button in the main menu")
-                elif not rel.endswith("ad_service.gd") and not re.match(r"_on_\w+_pressed$", name):
+                    if ADS.search(line) or SHOWS_AD.search(line):
+                        report.error("A011", rel, n, "ads may only be shown by the Watch Ads button in the main menu")
+                elif SHOWS_AD.search(line) and not rel.endswith("ad_service.gd") and not re.match(r"_on_\w+_pressed$", name):
                     report.error("A011", rel, n, f"ad call in {name or 'the script body'}(): only a button press may show an ad")
 
 

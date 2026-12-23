@@ -9,6 +9,8 @@ val pluginName = "IdolPose"
 val pluginPackageName = "com.idoldancebattle.pose"
 val godotVersion = "4.8.0.stable"
 val poseModel = (findProperty("poseModel") as String?) ?: "full"
+val admobAppId = findProperty("admobAppId") as String
+val admobRewardedUnit = findProperty("admobRewardedUnit") as String
 
 android {
     namespace = pluginPackageName
@@ -22,8 +24,11 @@ android {
         minSdk = 24
         manifestPlaceholders["godotPluginName"] = pluginName
         manifestPlaceholders["godotPluginPackageName"] = pluginPackageName
+        manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "GODOT_PLUGIN_NAME", "\"$pluginName\"")
         buildConfigField("String", "POSE_MODEL_ASSET", "\"pose_landmarker_$poseModel.task\"")
+        buildConfigField("String", "ADMOB_APP_ID", "\"$admobAppId\"")
+        buildConfigField("String", "ADMOB_REWARDED_UNIT", "\"$admobRewardedUnit\"")
         consumerProguardFiles("consumer-rules.pro")
     }
 
@@ -60,6 +65,9 @@ dependencies {
     // INTERNET and ACCESS_NETWORK_STATE permissions. Still the case in 0.10.35, with no switch to
     // turn it off. Disclose it in the privacy policy; see docs/WHAT_YOU_NEED.md.
     implementation("com.google.mediapipe:tasks-vision:0.10.35")
+    // Google's ad library (GMA Next-Gen), for the Watch Ads button only. It brings Google's consent
+    // library (user-messaging-platform) with it.
+    implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0")
 }
 
 // Download the MediaPipe pose model into the plugin's assets (once).

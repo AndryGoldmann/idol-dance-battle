@@ -26,7 +26,7 @@ Think dance-mat games, but your whole body is the controller.
 | Dance from a video: bones + music out of an `.mp4` | PC tool (`tools/video_to_dance.py`) tested. The Android button (**From video**) is **switched off** for now and has not yet run on a real phone |
 | Six languages: English, Spanish, Portuguese, Traditional Chinese (Taiwan), Japanese, Korean | Done; every screen checked in every language. Translations still need a read by native speakers |
 | Delete imported songs (Song select → Delete song) | Done, unit-tested |
-| **Watch Ads** button and tip link in the main menu | Button done. **Ads are switched off** until the game is approved: no ad library is included |
+| **Watch Ads** button and tip link in the main menu | Plays a rewarded **test** ad from Google AdMob for gold pose cards. The test ad plays on a real phone. No real ads or income yet |
 | Pose card size and speed settings | Done, unit-tested |
 | Built-in screen recorder (Android 10+, saved to Movies/Idol Dance Battle; game sound only for songs with cleared rights) | Compiled into the plugin and the APK. **Not yet run on a real phone** |
 | Validators for the project, scenes, scripts, camera plugin, bones, screen layout and the finished APK + CI | Done, self-tested |
@@ -36,6 +36,7 @@ Think dance-mat games, but your whole body is the controller.
 The docs folder answers the business questions:
 
 - [docs/WHAT_YOU_NEED.md](docs/WHAT_YOU_NEED.md): what's still needed to ship (team, costs, music licensing, privacy, e-sports)
+- [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md): draft privacy policy ([Spanish](docs/PRIVACY_POLICY_ES.md))
 - [docs/BUILD_FOR_ANDROID.md](docs/BUILD_FOR_ANDROID.md): step-by-step guide to building the game on a PC and installing it on an Android phone
 - [docs/BUILD_ON_ANDROID.md](docs/BUILD_ON_ANDROID.md): step-by-step guide to building the game on an Android phone or tablet with Godot's Android app (no computer)
 - [docs/INVESTOR_PITCH.md](docs/INVESTOR_PITCH.md): how to get stakeholders' attention and make the investment case
@@ -112,10 +113,20 @@ touched. The songs marked ★ come with the game and can't be deleted.
 ## Ads and tips
 
 The main menu has a **Watch Ads** button, a short note and a link to
-[ko-fi.com/andrygoldmann](https://ko-fi.com/andrygoldmann). Ads are not connected yet: the button says so.
-They can only ever appear from that button, and `validate_scripts.py` (A011) fails if any other part of
-the game tries to show one. See [docs/WHAT_YOU_NEED.md](docs/WHAT_YOU_NEED.md#ads-and-tips) for what to
-settle with Google before switching them on.
+[ko-fi.com/andrygoldmann](https://ko-fi.com/andrygoldmann).
+
+On Android, **Watch Ads** offers a rewarded video from Google AdMob: watch it to the end and your next 3
+finished dances have **gold pose cards** (looks only, no extra points). Close it early and there is no
+reward. Nothing is loaded or sent to the ad service before the player taps **Watch the ad** or **Ad
+privacy choices**. Where the law requires consent (such as the EEA and the UK), Google's form appears first.
+
+- The IDs in `android_plugin/gradle.properties` are Google's public **test IDs**: they show test ads and
+  earn nothing. See [docs/WHAT_YOU_NEED.md](docs/WHAT_YOU_NEED.md#ads-and-tips) before using real ones.
+- All requests ask for non-personalized ads with Google's teen protections, rated PG or lower, and the app
+  gives up the advertising ID permission.
+- Ads can only appear from that button: `validate_scripts.py` (A011) fails if any other part of the game
+  tries to show one.
+- In debug builds, **Ad privacy choices** acts as if the phone were in Europe, so you can see the consent form.
 
 ## Recording videos (Creator mode)
 
@@ -330,11 +341,18 @@ dropped when you leave. The built-in recorder only runs when you turn it on, ask
 permission every time, records the screen and the game's own sound (the RECORD_AUDIO permission
 is needed for that, but the microphone is never used), and saves to your gallery without
 uploading anything.
-However, **MediaPipe Tasks (the pose library)
+Two Google libraries in the app do send data to Google.
+
+**Ads:** if the player chooses to watch an ad or opens the ad privacy choices, Google's ad library can
+collect the IP address, taps and video views, crash and performance data, and device identifiers
+([Google's list](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure)). It
+isn't started before that.
+
+**Body tracking:** **MediaPipe Tasks (the pose library)
 sends anonymous usage statistics to Google**: the app's package name and version, MediaPipe
 version, task type, and frame counts and latencies. No images or landmarks are included. This
 comes with Google's `datatransport` library, which also adds the INTERNET and ACCESS_NETWORK_STATE
-permissions. Disclose it in your privacy policy and Play Data safety form, or plan to build
+permissions. Disclose both in your privacy policy (draft: [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md)) and Play Data safety form, or plan to build
 MediaPipe without it (see [docs/WHAT_YOU_NEED.md](docs/WHAT_YOU_NEED.md#5-privacy-safety-and-minors)).
 
 ## Licences to keep in mind

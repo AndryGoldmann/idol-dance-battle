@@ -9,6 +9,7 @@ const TIP_URL := "https://ko-fi.com/andrygoldmann"
 @onready var source_label: Label = %SourceLabel
 @onready var version_label: Label = %VersionLabel
 
+var _ads := AdService.new()
 var _dancer: SimulatedDancer
 var _t := 0.0
 
@@ -16,6 +17,8 @@ var _t := 0.0
 func _ready() -> void:
 	_dancer = SimulatedDancer.new(PoseLibrary.load_default(), null, 0.95, 5)
 	version_label.text = "v%s" % str(ProjectSettings.get_setting("application/config/version", "0"))
+	_ads.finished.connect(_on_ad_finished)
+	add_child(_ads)
 	PoseService.source_changed.connect(_on_source_changed)
 	_on_source_changed(PoseService.active_name())
 	support_note.text = tr("Idol Dance Battle is an independent game with no sponsors. Ads only play if you choose to watch one. Tips for the project are welcome at 'https://ko-fi.com/andrygoldmann'") \
@@ -33,8 +36,10 @@ func _process(delta: float) -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and not message_box.close():
-		get_tree().quit()
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_ads.cancel()
+		if not message_box.close():
+			get_tree().quit()
 
 
 func _on_source_changed(source_name: String) -> void:
@@ -65,10 +70,42 @@ func _on_dance_maker_pressed() -> void:
 	GameState.go(GameState.SCENE_DANCE_MAKER)
 
 
-## The only place in the game that may show an ad (tools/validate_scripts.py checks this).
+## The only button in the game that leads to an ad (tools/validate_scripts.py checks this). It says
+## what the player gets before anything is loaded, as Google's rules for rewarded ads require.
 func _on_watch_ads_pressed() -> void:
-	if not AdService.show_ad():
-		message_box.tell("Ads aren't available yet. Once the game is approved, they will only play from this button.")
+	if not _ads.is_supported():
+		message_box.tell("Ads only play in the Android version of the game.")
+		return
+	var offer := tr("Watch a video ad to get gold pose cards for %d dances? If you close the ad early, you don't get them. You can play everything without ads.") % AdService.REWARD_DANCES
+	if GameState.gold_dances() > 0:
+		offer += "\n\n" + tr("Dances with gold cards left: %d") % GameState.gold_dances()
+	message_box.ask(offer, "Watch the ad", _on_ad_offer_pressed, "Ad privacy choices", _on_ad_privacy_pressed)
+
+
+func _on_ad_offer_pressed() -> void:
+	message_box.wait("Loading the ad...", _ads.cancel)
+	_ads.show_ad()
+
+
+func _on_ad_privacy_pressed() -> void:
+	message_box.wait("One moment...", _ads.cancel)
+	_ads.show_privacy_choices()
+
+
+func _on_ad_finished(result: String) -> void:
+	match result:
+		"rewarded":
+			message_box.tell(tr("You got gold pose cards! Dances with gold cards left: %d") % GameState.gold_dances())
+		"closed":
+			message_box.tell("The ad was closed early, so there are no gold cards this time.")
+		"privacy_done":
+			message_box.close()
+		"privacy_not_needed":
+			message_box.tell("There are no ad privacy choices to make where you are.")
+		"privacy_unavailable":
+			message_box.tell("The ad privacy choices couldn't be opened. Check your internet connection and try again.")
+		_:
+			message_box.tell("No ad is available right now. Check your internet connection or try again later.")
 
 
 func _on_support_link_clicked(_meta: Variant) -> void:

@@ -59,7 +59,7 @@ class IdolPosePlugin(godot: Godot) : GodotPlugin(godot) {
 
     override fun getPluginName(): String = BuildConfig.GODOT_PLUGIN_NAME
 
-    override fun getPluginSignals(): Set<SignalInfo> = setOf(statusSignal, recorderSignal, videoSignal)
+    override fun getPluginSignals(): Set<SignalInfo> = setOf(statusSignal, recorderSignal, videoSignal, adSignal)
 
     // --- Dance videos ------------------------------------------------------------------
 
@@ -213,6 +213,38 @@ class IdolPosePlugin(godot: Godot) : GodotPlugin(godot) {
         runOnRenderThread { emitSignal(recorderSignal.name, state, detail) }
     }
 
+    // --- Rewarded ads ------------------------------------------------------------------
+
+    private val adSignal = SignalInfo("ad_status", String::class.java, String::class.java)
+    private var ads: AdPlayer? = null
+
+    /**
+     * Shows one rewarded ad, after the consent prompt where the law requires one. Call it only when
+     * the player has agreed to watch an ad. Results arrive as the "ad_status" signal (see AdPlayer).
+     */
+    @UsedByGodot
+    fun showRewardedAd() = withAds { it.show() }
+
+    /** Stops waiting for an ad that is still loading. */
+    @UsedByGodot
+    fun cancelAd() {
+        activity?.runOnUiThread { ads?.cancel() }
+    }
+
+    /** Opens the ad privacy choices (consent), where the law gives the player any. */
+    @UsedByGodot
+    fun showAdPrivacyChoices() = withAds { it.showPrivacyChoices() }
+
+    private fun withAds(action: (AdPlayer) -> Unit) {
+        val act = activity ?: return emitAd("unavailable", "no activity")
+        act.runOnUiThread { action(ads ?: AdPlayer(act, ::emitAd).also { ads = it }) }
+    }
+
+    private fun emitAd(state: String, detail: String) {
+        Log.i(TAG, "ad: $state $detail")
+        runOnRenderThread { emitSignal(adSignal.name, state, detail) }
+    }
+
     /**
      * Opens the camera and starts the pose model. Ask for CAMERA permission first.
      * previewWidth: width of the camera image the game wants to draw (0 = no image).
@@ -275,11 +307,13 @@ class IdolPosePlugin(godot: Godot) : GodotPlugin(godot) {
 
     override fun onMainPause() {
         inForeground = false
+        ads?.inForeground = false
         tracker?.pause()
     }
 
     override fun onMainResume() {
         inForeground = true
+        ads?.inForeground = true
         if (importer == null) tracker?.resume()
     }
 
@@ -287,6 +321,8 @@ class IdolPosePlugin(godot: Godot) : GodotPlugin(godot) {
         tracker?.stop()
         tracker = null
         cancelVideoImport()
+        ads?.cancel()
+        ads = null
         activity?.let { stopRecording() }
         RecorderService.listener = null
     }
