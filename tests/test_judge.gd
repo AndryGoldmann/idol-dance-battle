@@ -53,6 +53,19 @@ func test_every_move_judged_once() -> void:
 	assert_true(j.is_finished(), "finished")
 
 
+## Hard's bursts: the ghost moves on to the next pose right after a beat, not when its late window ends.
+func test_guide_follows_fast_moves() -> void:
+	var c := Choreography.new()
+	c.bpm = 120.0
+	for beat: float in [4.0, 5.0, 8.0]:  # 2.0 s, 2.5 s, 4.0 s
+		c.set_move(beat, "ready")
+	var j := Judge.new(c, lib)
+	var expected := {1.6: 0, 2.05: 0, 2.15: 1, 2.5: 1, 2.7: 1, 3.6: 2}
+	for t: float in expected:
+		j.update(t, null)
+		assert_eq(j.current_move, expected[t], "guide at %.2f s" % t)
+
+
 func test_timing_and_points() -> void:
 	assert_near(Judge.timing_factor(0.0), 1.0, 0.0001)
 	assert_near(Judge.timing_factor(-Judge.EARLY_WINDOW), 0.8, 0.0001)

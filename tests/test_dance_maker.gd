@@ -98,6 +98,56 @@ func test_card_size_and_speed() -> void:
 	assert_true(MoveLane.height_for(1.5) >= MoveLane.BASE_CARD_SIZE.y * 1.5, "big cards fit in the lane")
 
 
+## Every card speed, card size and difficulty: no card covers another, and each reaches NOW on its beat.
+func test_cards_never_overlap() -> void:
+	var lib := PoseLibrary.load_default()
+	var lane := MoveLane.new()
+	lane.library = lib
+	for difficulty in 3:
+		for bpm: float in [90.0, 128.0, 175.0]:
+			lane.chart = ChoreographyGenerator.generate(lib, bpm, 0.2, 60.0, difficulty, 5, 8)
+			for scale: float in [0.7, 1.0, 1.5]:
+				for speed: float in [0.5, 1.0, 2.0]:
+					lane.apply_style(scale, speed)
+					var closest := INF
+					var late := 0.0
+					for i in range(1, lane.chart.moves.size()):
+						var a := float(lane.chart.moves[i - 1]["time"])
+						var b := float(lane.chart.moves[i]["time"])
+						closest = minf(closest, lane.lane_distance(a, b, 530.0))
+						# 20 ms before its beat, a card is almost at NOW: widening must not delay it.
+						late = maxf(late, lane.lane_distance(b - 0.02, b, 530.0))
+						# Seen from halfway between two moves, both are still a full slot apart.
+						var mid := (a + b) * 0.5
+						closest = minf(closest, lane.lane_distance(mid, b, 530.0) - lane.lane_distance(mid, a, 530.0))
+					var label := "difficulty %d, %d BPM, size %.1f, speed %.1f" % [difficulty, int(bpm), scale, speed]
+					assert_true(closest >= lane.card_size.x + MoveLane.CARD_GAP - 0.1, "%s: %.0f px apart" % [label, closest])
+					assert_true(late > 0.0 and late < 12.0, "%s: %.1f px from NOW" % [label, late])
+	lane.free()
+
+
+func test_card_speed_kept_where_cards_fit() -> void:
+	var lane := MoveLane.new()
+	lane.chart = Choreography.new()
+	lane.chart.bpm = 60.0
+	for beat: float in [4.0, 8.0, 8.5]:
+		lane.chart.set_move(beat, "ready")
+	lane.apply_style(1.0, 1.0)
+	var px := 530.0 / MoveLane.BASE_LOOK_AHEAD
+	assert_near(lane.lane_distance(2.0, 4.0, 530.0), 2.0 * px, 0.01, "before the first move")
+	assert_near(lane.lane_distance(4.0, 8.0, 530.0), 4.0 * px, 0.01, "moves with room between them")
+	assert_near(lane.lane_distance(8.0, 8.5, 530.0), lane.card_size.x + MoveLane.CARD_GAP, 0.01, "close moves")
+	assert_near(lane.lane_distance(8.5, 9.5, 530.0), px, 0.01, "after the last move")
+	assert_near(lane.lane_distance(9.0, 2.0, 530.0), -lane.lane_distance(2.0, 9.0, 530.0), 0.01, "backwards")
+	lane.song_time = 8.2
+	assert_eq(lane.highlighted_move(), 1, "closest card is highlighted")
+	lane.song_time = 8.3
+	assert_eq(lane.highlighted_move(), 2, "then the next one")
+	lane.song_time = 6.0
+	assert_eq(lane.highlighted_move(), -1, "none between far-apart moves")
+	lane.free()
+
+
 func test_custom_chart_path_and_video_name() -> void:
 	var game_state: GDScript = load("res://autoload/game_state.gd")
 	assert_eq(game_state.call("chart_path", "file_1234abcd"), "user://charts/file_1234abcd.json")

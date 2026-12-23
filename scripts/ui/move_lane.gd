@@ -2,6 +2,10 @@ class_name MoveLane
 extends Control
 ## The "note highway": upcoming pose cards slide from right to left into the NOW circle,
 ## like arrows in an arrow-dance game, but each note is a full-body pose.
+##
+## Cards never cover each other. Where two moves are too close together for the chosen card size
+## and speed (slow cards, or Hard's double-time bursts), that stretch of the lane is widened to one
+## card per move and slides by faster, so every card still reaches NOW exactly on its beat.
 
 const GRADE_COLORS: Array[Color] = [Color(1.0, 0.84, 0.25), Color(0.35, 1.0, 0.55), Color(0.4, 0.8, 1.0), Color(1.0, 0.3, 0.35)]
 
@@ -12,6 +16,7 @@ const MIN_SCALE := 0.7
 const MAX_SCALE := 1.5
 const MIN_SPEED := 0.5
 const MAX_SPEED := 2.0
+const CARD_GAP := 12.0         ## Smallest space between two cards (pixels).
 
 @export var look_ahead := BASE_LOOK_AHEAD
 @export var card_size := BASE_CARD_SIZE
@@ -40,6 +45,48 @@ func apply_style(scale: float, speed: float) -> float:
 	return height_for(scale)
 
 
+## Pixels per second where the cards have room. `travel` is the distance from NOW to the right edge.
+func _speed_px(travel: float) -> float:
+	return travel / look_ahead
+
+
+## Lane distance (pixels) from song time `from` to song time `to`; negative if `to` is earlier.
+## Two moves are always at least one card plus CARD_GAP apart.
+func lane_distance(from: float, to: float, travel: float) -> float:
+	if to < from:
+		return -lane_distance(to, from, travel)
+	var px := _speed_px(travel)
+	var slot := card_size.x + CARD_GAP
+	var total := 0.0
+	var t := from
+	var i := chart.next_move_index(from)
+	while i < chart.moves.size() and t < to:
+		var next := float(chart.moves[i]["time"])
+		var stop := minf(next, to)
+		var speed := px
+		if i > 0:
+			speed = maxf(px, slot / maxf(next - float(chart.moves[i - 1]["time"]), 0.001))
+		total += (stop - t) * speed
+		t = stop
+		i += 1
+	return total + maxf(to - t, 0.0) * px
+
+
+## The move to highlight: the one closest to its beat, if that is less than 0.5 s away. Only one, so
+## fast bursts don't light up several cards.
+func highlighted_move() -> int:
+	var next := chart.next_move_index(song_time)
+	var best := -1
+	var best_dt := 0.5
+	for i: int in [next - 1, next]:
+		if i >= 0 and i < chart.moves.size():
+			var dt := absf(float(chart.moves[i]["time"]) - song_time)
+			if dt < best_dt:
+				best = i
+				best_dt = dt
+	return best
+
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.0, 0.1, 0.55))
 	var hit_x := size.x * 0.16
@@ -56,29 +103,32 @@ func _draw() -> void:
 	var b := first_beat
 	while true:
 		var bt := chart.time_of_beat(b)
-		if bt > song_time + look_ahead:
+		var ahead := lane_distance(song_time, bt, travel)
+		if ahead > travel:
 			break
-		var x := hit_x + (bt - song_time) / look_ahead * travel
+		var x := hit_x + ahead
 		var strong := int(b) % 4 == 0
 		draw_line(Vector2(x, size.y * (0.12 if strong else 0.3)), Vector2(x, size.y * (0.88 if strong else 0.7)),
 			Color(1, 1, 1, 0.25 if strong else 0.1), 3.0 if strong else 2.0)
 		b += 1.0
-	var start := chart.next_move_index(song_time - 1.0)
-	for i in range(chart.moves.size() - 1, start - 1, -1):
+	var highlighted := highlighted_move()
+	for i in range(chart.next_move_index(song_time - 1.0), chart.moves.size()):
 		var m: Dictionary = chart.moves[i]
-		var dt := float(m["time"]) - song_time
-		if dt > look_ahead or dt < -1.0:
-			continue
-		var x := hit_x + dt / look_ahead * travel
+		var move_time := float(m["time"])
+		var dt := move_time - song_time
+		var ahead := lane_distance(song_time, move_time, travel)
+		if ahead > travel:
+			break
+		var x := hit_x + ahead
 		var hold := chart.hold_seconds(m)
 		if hold > 0.0:
-			var x_end := hit_x + (dt + hold) / look_ahead * travel
+			var x_end := hit_x + lane_distance(song_time, move_time + hold, travel)
 			draw_rect(Rect2(Vector2(x, mid_y - 14), Vector2(maxf(x_end - x, 0.0), 28)), Color(1, 0.84, 0.25, 0.5))
 		var grade := grades[i] if i < grades.size() else -1
 		var border := Color(1, 1, 1, 0.9)
 		if grade >= 0:
 			border = GRADE_COLORS[grade]
-		elif absf(dt) < 0.5:
+		elif i == highlighted:
 			border = Color(1, 0.4, 0.75)
 		var fade := clampf(1.0 + dt, 0.0, 1.0) if dt < 0.0 else 1.0
 		var rect := Rect2(Vector2(x, mid_y) - card_size * 0.5, card_size)
