@@ -4,6 +4,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/components/background.tscn" id="2_background"]
 
+[ext_resource type="PackedScene" path="res://scenes/components/message_box.tscn" id="3_message_box"]
+
 [node name="SongSelect" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -55,6 +57,9 @@ modulate = Color(1, 0.8, 0.95, 1)
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 200)
+auto_translate_mode = 2
+text_overrun_behavior = 3
 theme_override_font_sizes/font_size = 32
 
 [node name="InfoLabel" type="Label" parent="Margin/VBox"]
@@ -82,16 +87,31 @@ size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 80)
 
 [node name="MyChartCheck" type="CheckButton" parent="Margin/VBox"]
+autowrap_mode = 3
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 custom_minimum_size = Vector2(0, 72)
 text = "Dance my Dance Maker chart"
 
-[node name="ImportButton" type="Button" parent="Margin/VBox"]
+[node name="SongRow" type="HBoxContainer" parent="Margin/VBox"]
 layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ImportButton" type="Button" parent="Margin/VBox/SongRow"]
+layout_mode = 2
+size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 84)
-text = "Import music file..."
+theme_type_variation = &"CompactButton"
+text = "Import song"
+
+[node name="DeleteButton" type="Button" parent="Margin/VBox/SongRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 84)
+theme_type_variation = &"CompactButton"
+text = "Delete song"
 
 [node name="StatusLabel" type="Label" parent="Margin/VBox"]
 unique_name_in_owner = true
@@ -113,6 +133,11 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 80)
 text = "Back"
 
+[node name="MessageBox" parent="." instance=ExtResource("3_message_box")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
 [node name="FileDialog" type="FileDialog" parent="."]
 unique_name_in_owner = true
 title = "Import a song"
@@ -124,7 +149,8 @@ filters = PackedStringArray("*.mp3, *.ogg, *.wav ; Music")
 use_native_dialog = false
 
 [connection signal="item_selected" from="Margin/VBox/SongList" to="." method="_on_song_selected"]
-[connection signal="pressed" from="Margin/VBox/ImportButton" to="." method="_on_import_pressed"]
+[connection signal="pressed" from="Margin/VBox/SongRow/ImportButton" to="." method="_on_import_pressed"]
+[connection signal="pressed" from="Margin/VBox/SongRow/DeleteButton" to="." method="_on_delete_pressed"]
 [connection signal="pressed" from="Margin/VBox/StartButton" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Margin/VBox/BackButton" to="." method="_on_back_pressed"]
 [connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]

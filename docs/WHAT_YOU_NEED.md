@@ -84,6 +84,23 @@ from a video (which the game would need to sync the dance), Spotify's developer 
 games and syncing music to visual media, and YouTube Music has no public API. A licensed in-app
 music service built for apps, or direct deals as above, are the legal routes.
 
+### Ads and tips
+
+The Watch Ads button is ready but no ad network is connected (`scripts/platform/ad_service.gd`). Before
+switching it on:
+
+- **Use rewarded ads and change the note's wording.** Google's ad policies don't let apps ask people
+  to view or click ads, and name "support us" as an example of forbidden wording. Rewarded ads (the
+  player chooses to watch and gets something in the game, such as a card colour) are the exception.
+  Read [AdMob's policy](https://support.google.com/admob/answer/48182) first: breaking it can
+  close the account.
+- **Ask Google about the Ko-fi link.** Google Play's
+  [Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738) restricts
+  leading players to other ways to pay. We found no clear statement about tips for the developer, so
+  ask Play support, or leave the link out of the Play Store version.
+- Ads change the privacy policy, the Data safety form and consent (EEA/UK), and ads shown to children
+  have stricter rules.
+
 ## 5. Privacy, safety and minors
 
 Dance games attract teenagers and kids, and the camera is involved, so get this right early:

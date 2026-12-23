@@ -23,8 +23,8 @@ func _ready() -> void:
 	challenge_section.visible = is_challenge
 	code_status.text = "Paste the code your friend shared. You need the same song file."
 	for i in MAX_PLAYERS:
-		_names.append("Player %d" % (i + 1))
-	_names[0] = str(GameState.settings["player_name"])
+		_names.append(tr("Player %d") % (i + 1))
+	_names[0] = I18n.numbered(str(GameState.settings["player_name"]))
 	_rebuild_names()
 
 
@@ -39,12 +39,12 @@ func _rebuild_names() -> void:
 	for i in _count:
 		var edit := LineEdit.new()
 		edit.text = _names[i]
-		edit.placeholder_text = "Player %d" % (i + 1)
+		edit.placeholder_text = tr("Player %d") % (i + 1)
 		edit.max_length = 16
 		edit.custom_minimum_size = Vector2(0, 72)
 		edit.text_changed.connect(_on_name_changed.bind(i))
 		player_names.add_child(edit)
-	count_label.text = "%d players" % _count
+	count_label.text = tr("%d players") % _count
 
 
 func _on_name_changed(new_text: String, index: int) -> void:
@@ -75,7 +75,7 @@ func _on_accept_pressed() -> void:
 	if not result["ok"]:
 		code_status.text = str(result["error"])
 		return
-	code_status.text = "Challenge accepted: %s" % result["title"]
+	code_status.text = tr("Challenge accepted: %s") % result["title"]
 	GameState.go(GameState.SCENE_STAGE)
 
 

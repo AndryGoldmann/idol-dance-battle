@@ -130,6 +130,7 @@ mouse_filter = 2
 theme_override_constants/separation = 16
 
 [node name="PlayerTag" type="Label" parent="HUD/TopBar"]
+auto_translate_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32

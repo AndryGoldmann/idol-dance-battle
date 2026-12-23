@@ -30,7 +30,7 @@ func _draw() -> void:
 	var unit := minf(size.x / 3.5, (size.y - 30.0) / 4.6)
 	SkeletonDrawer.draw_pose(self, pose, Vector2(size.x * 0.5, (size.y - 24.0) * 0.5), unit, 5.0)
 	var font := get_theme_default_font()
-	var text := str(pose.get("name", ""))
+	var text := I18n.numbered(str(pose.get("name", "")))
 	var font_size := NAME_SIZE
 	while font_size > 11 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > size.x - 14.0:
 		font_size -= 1

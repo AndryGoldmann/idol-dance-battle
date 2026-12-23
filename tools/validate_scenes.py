@@ -477,6 +477,13 @@ class SceneValidator:
         return node
 
     def find_unique(self, start: Node, name: str) -> Optional[Node]:
+        # The root of an instanced scene sees that scene's own unique names first.
+        stack = list(start.children.values()) if start.instance else []
+        while stack:
+            n = stack.pop()
+            if n.unique and n.name == name and n.scene == start.instance:
+                return n
+            stack.extend(n.children.values())
         root = start
         while root.parent is not None and root.scene == start.scene and root.parent.scene == start.scene:
             root = root.parent

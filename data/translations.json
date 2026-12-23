@@ -1,0 +1,2219 @@
+{
+ "_comment": "Texts of the game: English (the key) and its translations. %d, %s ... must stay in the same order. tools/validate_languages.py checks this file; run tools/build_fonts.py after adding Chinese, Japanese or Korean characters.",
+ "languages": [
+  {
+   "code": "en",
+   "name": "English"
+  },
+  {
+   "code": "es",
+   "name": "Español"
+  },
+  {
+   "code": "pt",
+   "name": "Português"
+  },
+  {
+   "code": "zh_TW",
+   "name": "繁體中文（台灣）",
+   "font": "res://assets/fonts/idb_zh_tw.ttf"
+  },
+  {
+   "code": "ja",
+   "name": "日本語",
+   "font": "res://assets/fonts/idb_ja.ttf"
+  },
+  {
+   "code": "ko",
+   "name": "한국어",
+   "font": "res://assets/fonts/idb_ko.ttf"
+  }
+ ],
+ "keep_english": [
+  "IDOL\nDANCE BATTLE",
+  "IDOL DANCE BATTLE",
+  "Idol Dance Battle",
+  "PERFECT",
+  "GREAT",
+  "GOOD",
+  "MISS",
+  "PERFECT %d    GREAT %d",
+  "GOOD %d    MISS %d",
+  "%d COMBO",
+  "IDB-XXXX-XXXX-...",
+  "II",
+  "Language / 語言 / 言語 / 언어"
+ ],
+ "strings": {
+  "Your whole body is the controller.\nDance to any song. Beat your rivals.": {
+   "es": "Todo tu cuerpo es el control.\nBaila cualquier canción. Vence a tus rivales.",
+   "pt": "Seu corpo inteiro é o controle.\nDance qualquer música. Vença seus rivais.",
+   "zh_TW": "你的全身就是控制器。\n任何歌曲都能跳，擊敗你的對手。",
+   "ja": "全身がコントローラー。\n好きな曲で踊って、ライバルに勝とう。",
+   "ko": "온몸이 컨트롤러!\n어떤 노래든 춤추고 라이벌을 이겨 보세요."
+  },
+  "Solo Dance": {
+   "es": "Baile en solitario",
+   "pt": "Dança solo",
+   "zh_TW": "單人舞蹈",
+   "ja": "ソロダンス",
+   "ko": "솔로 댄스"
+  },
+  "VS CPU Idol": {
+   "es": "VS Idol CPU",
+   "pt": "VS Idol CPU",
+   "zh_TW": "對戰電腦偶像",
+   "ja": "VS CPUアイドル",
+   "ko": "CPU 아이돌 대결"
+  },
+  "Local Battle (2-4 players)": {
+   "es": "Batalla local (2-4 jugadores)",
+   "pt": "Batalha local (2-4 jogadores)",
+   "zh_TW": "本機對戰（2-4 人）",
+   "ja": "ローカルバトル（2～4人）",
+   "ko": "로컬 배틀 (2-4명)"
+  },
+  "Local Battle": {
+   "es": "Batalla local",
+   "pt": "Batalha local",
+   "zh_TW": "本機對戰",
+   "ja": "ローカルバトル",
+   "ko": "로컬 배틀"
+  },
+  "Challenge Code": {
+   "es": "Código de reto",
+   "pt": "Código de desafio",
+   "zh_TW": "挑戰代碼",
+   "ja": "チャレンジコード",
+   "ko": "챌린지 코드"
+  },
+  "Challenge": {
+   "es": "Reto",
+   "pt": "Desafio",
+   "zh_TW": "挑戰",
+   "ja": "チャレンジ",
+   "ko": "챌린지"
+  },
+  "Dance Maker": {
+   "es": "Creador de bailes",
+   "pt": "Criador de danças",
+   "zh_TW": "編舞工坊",
+   "ja": "ダンスメーカー",
+   "ko": "댄스 메이커"
+  },
+  "Settings": {
+   "es": "Ajustes",
+   "pt": "Ajustes",
+   "zh_TW": "設定",
+   "ja": "設定",
+   "ko": "설정"
+  },
+  "Quit": {
+   "es": "Salir",
+   "pt": "Sair",
+   "zh_TW": "離開",
+   "ja": "終了",
+   "ko": "종료"
+  },
+  "Pose source: %s": {
+   "es": "Fuente de poses: %s",
+   "pt": "Fonte das poses: %s",
+   "zh_TW": "姿勢來源：%s",
+   "ja": "ポーズ入力：%s",
+   "ko": "포즈 입력: %s"
+  },
+  "Watch Ads": {
+   "es": "Ver anuncios",
+   "pt": "Ver anúncios",
+   "zh_TW": "觀看廣告",
+   "ja": "広告を見る",
+   "ko": "광고 보기"
+  },
+  "Idol Dance Battle is not sponsored. You can support Idol Dance Battle by watching ads touching the 'Watch ads' button. You can also support the project by tipping on 'https://ko-fi.com/andrygoldmann'": {
+   "es": "Idol Dance Battle no tiene patrocinadores. Puedes apoyar a Idol Dance Battle viendo anuncios al tocar el botón «Ver anuncios». También puedes apoyar el proyecto con una propina en 'https://ko-fi.com/andrygoldmann'",
+   "pt": "Idol Dance Battle não tem patrocinadores. Você pode apoiar o Idol Dance Battle vendo anúncios ao tocar no botão \"Ver anúncios\". Você também pode apoiar o projeto com uma gorjeta em 'https://ko-fi.com/andrygoldmann'",
+   "zh_TW": "Idol Dance Battle 沒有任何贊助。你可以點按「觀看廣告」按鈕看廣告來支持 Idol Dance Battle，也可以到 'https://ko-fi.com/andrygoldmann' 贊助本專案。",
+   "ja": "Idol Dance Battleにはスポンサーがいません。「広告を見る」ボタンから広告を見て、Idol Dance Battleを応援できます。'https://ko-fi.com/andrygoldmann' でチップを送って応援することもできます。",
+   "ko": "Idol Dance Battle은 후원사가 없습니다. '광고 보기' 버튼을 눌러 광고를 시청하면 Idol Dance Battle을 응원할 수 있습니다. 'https://ko-fi.com/andrygoldmann'에서 팁을 보내 프로젝트를 응원할 수도 있습니다."
+  },
+  "Ads aren't available yet. They will appear here, and only here, once the game is approved.\n\nThank you for wanting to support us!": {
+   "es": "Los anuncios aún no están disponibles. Aparecerán aquí, y solo aquí, cuando el juego sea aprobado.\n\n¡Gracias por querer apoyarnos!",
+   "pt": "Os anúncios ainda não estão disponíveis. Eles aparecerão aqui, e só aqui, quando o jogo for aprovado.\n\nObrigado por querer nos apoiar!",
+   "zh_TW": "廣告尚未開放。遊戲通過審核後，廣告只會在這裡出現。\n\n感謝你願意支持我們！",
+   "ja": "広告はまだ利用できません。ゲームが承認されたら、ここだけに表示されます。\n\n応援のお気持ち、ありがとうございます！",
+   "ko": "아직 광고를 이용할 수 없습니다. 게임이 승인되면 오직 이곳에서만 광고가 나옵니다.\n\n응원해 주셔서 감사합니다!"
+  },
+  "OK": {
+   "es": "Aceptar",
+   "pt": "OK",
+   "zh_TW": "確定",
+   "ja": "OK",
+   "ko": "확인"
+  },
+  "Cancel": {
+   "es": "Cancelar",
+   "pt": "Cancelar",
+   "zh_TW": "取消",
+   "ja": "キャンセル",
+   "ko": "취소"
+  },
+  "Choose a song": {
+   "es": "Elige una canción",
+   "pt": "Escolha uma música",
+   "zh_TW": "選擇歌曲",
+   "ja": "曲を選ぶ",
+   "ko": "노래 선택"
+  },
+  "%s - %d players": {
+   "es": "%s - %d jugadores",
+   "pt": "%s - %d jogadores",
+   "zh_TW": "%s - %d 人",
+   "ja": "%s - %d人",
+   "ko": "%s - %d명"
+  },
+  "Difficulty": {
+   "es": "Dificultad",
+   "pt": "Dificuldade",
+   "zh_TW": "難度",
+   "ja": "難易度",
+   "ko": "난이도"
+  },
+  "Easy": {
+   "es": "Fácil",
+   "pt": "Fácil",
+   "zh_TW": "簡單",
+   "ja": "かんたん",
+   "ko": "쉬움"
+  },
+  "Normal": {
+   "es": "Normal",
+   "pt": "Normal",
+   "zh_TW": "普通",
+   "ja": "ふつう",
+   "ko": "보통"
+  },
+  "Hard": {
+   "es": "Difícil",
+   "pt": "Difícil",
+   "zh_TW": "困難",
+   "ja": "むずかしい",
+   "ko": "어려움"
+  },
+  "Dance my Dance Maker chart": {
+   "es": "Bailar mi coreografía creada",
+   "pt": "Dançar minha coreografia criada",
+   "zh_TW": "跳我自己編的舞",
+   "ja": "自分で作ったダンスで踊る",
+   "ko": "내가 만든 안무로 춤추기"
+  },
+  "Import song": {
+   "es": "Importar canción",
+   "pt": "Importar música",
+   "zh_TW": "匯入歌曲",
+   "ja": "曲を追加",
+   "ko": "노래 가져오기"
+  },
+  "Delete song": {
+   "es": "Borrar canción",
+   "pt": "Apagar música",
+   "zh_TW": "刪除歌曲",
+   "ja": "曲を削除",
+   "ko": "노래 삭제"
+  },
+  "Import a song": {
+   "es": "Importar una canción",
+   "pt": "Importar uma música",
+   "zh_TW": "匯入歌曲",
+   "ja": "曲を追加",
+   "ko": "노래 가져오기"
+  },
+  "Music": {
+   "es": "Música",
+   "pt": "Música",
+   "zh_TW": "音樂",
+   "ja": "音楽",
+   "ko": "음악"
+  },
+  "Open": {
+   "es": "Abrir",
+   "pt": "Abrir",
+   "zh_TW": "開啟",
+   "ja": "開く",
+   "ko": "열기"
+  },
+  "DANCE!": {
+   "es": "¡A BAILAR!",
+   "pt": "DANÇAR!",
+   "zh_TW": "開始跳舞！",
+   "ja": "ダンス！",
+   "ko": "댄스 시작!"
+  },
+  "Back": {
+   "es": "Volver",
+   "pt": "Voltar",
+   "zh_TW": "返回",
+   "ja": "戻る",
+   "ko": "뒤로"
+  },
+  "No songs yet. Import a music file!": {
+   "es": "Aún no hay canciones. ¡Importa un archivo de música!",
+   "pt": "Ainda não há músicas. Importe um arquivo de música!",
+   "zh_TW": "還沒有歌曲，請匯入音樂檔案！",
+   "ja": "まだ曲がありません。音楽ファイルを追加しよう！",
+   "ko": "아직 노래가 없습니다. 음악 파일을 가져오세요!"
+  },
+  "%d BPM": {
+   "es": "%d BPM",
+   "pt": "%d BPM",
+   "zh_TW": "%d BPM",
+   "ja": "%d BPM",
+   "ko": "%d BPM"
+  },
+  "Tempo: auto-detect on first play": {
+   "es": "Tempo: se detecta la primera vez que bailas",
+   "pt": "Tempo: detectado na primeira vez que você dança",
+   "zh_TW": "速度：第一次跳時自動偵測",
+   "ja": "テンポ：最初のプレイで自動検出",
+   "ko": "템포: 첫 플레이 때 자동 감지"
+  },
+  "Importing...": {
+   "es": "Importando...",
+   "pt": "Importando...",
+   "zh_TW": "匯入中…",
+   "ja": "読み込み中…",
+   "ko": "가져오는 중..."
+  },
+  "Imported! The tempo is detected while you dance the first time.": {
+   "es": "¡Importada! El tempo se detecta mientras bailas por primera vez.",
+   "pt": "Importada! O tempo é detectado enquanto você dança pela primeira vez.",
+   "zh_TW": "匯入完成！第一次跳舞時會自動偵測速度。",
+   "ja": "追加しました！テンポは最初に踊るときに検出されます。",
+   "ko": "가져왔습니다! 템포는 처음 춤출 때 감지됩니다."
+  },
+  "Delete \"%s\"?\n\nThis removes the song and the dance you made for it from the game. Your original music file stays where it is.": {
+   "es": "¿Borrar «%s»?\n\nSe quitarán del juego la canción y el baile que creaste para ella. Tu archivo de música original no se toca.",
+   "pt": "Apagar \"%s\"?\n\nA música e a dança que você criou para ela serão removidas do jogo. Seu arquivo de música original não será alterado.",
+   "zh_TW": "要刪除「%s」嗎？\n\n這會從遊戲中移除這首歌和你為它編的舞。你原本的音樂檔案不會受影響。",
+   "ja": "「%s」を削除しますか？\n\nこの曲と、この曲用に作ったダンスがゲームから消えます。元の音楽ファイルはそのまま残ります。",
+   "ko": "\"%s\"을(를) 삭제할까요?\n\n이 노래와 노래에 맞춰 만든 안무가 게임에서 삭제됩니다. 원본 음악 파일은 그대로 유지됩니다."
+  },
+  "\"%s\" was deleted.": {
+   "es": "«%s» se borró.",
+   "pt": "\"%s\" foi apagada.",
+   "zh_TW": "已刪除「%s」。",
+   "ja": "「%s」を削除しました。",
+   "ko": "\"%s\"을(를) 삭제했습니다."
+  },
+  "Built-in songs can't be deleted.": {
+   "es": "Las canciones incluidas no se pueden borrar.",
+   "pt": "As músicas incluídas não podem ser apagadas.",
+   "zh_TW": "內建歌曲無法刪除。",
+   "ja": "最初から入っている曲は削除できません。",
+   "ko": "기본 노래는 삭제할 수 없습니다."
+  },
+  "Couldn't read that file (error %d).": {
+   "es": "No se pudo leer el archivo (error %d).",
+   "pt": "Não foi possível ler o arquivo (erro %d).",
+   "zh_TW": "無法讀取該檔案（錯誤 %d）。",
+   "ja": "ファイルを読み込めませんでした（エラー %d）。",
+   "ko": "파일을 읽을 수 없습니다(오류 %d)."
+  },
+  "That isn't an MP3, OGG or WAV file.": {
+   "es": "Ese archivo no es MP3, OGG ni WAV.",
+   "pt": "Esse arquivo não é MP3, OGG nem WAV.",
+   "zh_TW": "這不是 MP3、OGG 或 WAV 檔案。",
+   "ja": "MP3、OGG、WAVのファイルではありません。",
+   "ko": "MP3, OGG, WAV 파일이 아닙니다."
+  },
+  "Couldn't save the song (error %d).": {
+   "es": "No se pudo guardar la canción (error %d).",
+   "pt": "Não foi possível salvar a música (erro %d).",
+   "zh_TW": "無法儲存歌曲（錯誤 %d）。",
+   "ja": "曲を保存できませんでした（エラー %d）。",
+   "ko": "노래를 저장할 수 없습니다(오류 %d)."
+  },
+  "That file isn't a playable MP3/OGG/WAV.": {
+   "es": "Ese MP3/OGG/WAV no se puede reproducir.",
+   "pt": "Esse MP3/OGG/WAV não pode ser reproduzido.",
+   "zh_TW": "這個 MP3/OGG/WAV 檔案無法播放。",
+   "ja": "このMP3/OGG/WAVは再生できません。",
+   "ko": "재생할 수 없는 MP3/OGG/WAV 파일입니다."
+  },
+  "My song": {
+   "es": "Mi canción",
+   "pt": "Minha música",
+   "zh_TW": "我的歌曲",
+   "ja": "マイソング",
+   "ko": "내 노래"
+  },
+  "Local battle": {
+   "es": "Batalla local",
+   "pt": "Batalha local",
+   "zh_TW": "本機對戰",
+   "ja": "ローカルバトル",
+   "ko": "로컬 배틀"
+  },
+  "Accept a challenge": {
+   "es": "Aceptar un reto",
+   "pt": "Aceitar um desafio",
+   "zh_TW": "接受挑戰",
+   "ja": "チャレンジを受ける",
+   "ko": "챌린지 수락"
+  },
+  "Take turns dancing the same song.\nThe highest score wins!": {
+   "es": "Bailen la misma canción por turnos.\n¡Gana la puntuación más alta!",
+   "pt": "Dancem a mesma música em turnos.\nA maior pontuação vence!",
+   "zh_TW": "輪流跳同一首歌，\n最高分獲勝！",
+   "ja": "同じ曲を順番に踊ろう。\nスコアが一番高い人の勝ち！",
+   "ko": "같은 노래로 번갈아 춤추세요.\n가장 높은 점수가 승리합니다!"
+  },
+  "%d players": {
+   "es": "%d jugadores",
+   "pt": "%d jogadores",
+   "zh_TW": "%d 人",
+   "ja": "%d人",
+   "ko": "%d명"
+  },
+  "Player %d": {
+   "es": "Jugador %d",
+   "pt": "Jogador %d",
+   "zh_TW": "玩家 %d",
+   "ja": "プレイヤー%d",
+   "ko": "플레이어 %d"
+  },
+  "Choose song": {
+   "es": "Elegir canción",
+   "pt": "Escolher música",
+   "zh_TW": "選擇歌曲",
+   "ja": "曲を選ぶ",
+   "ko": "노래 선택"
+  },
+  "Paste": {
+   "es": "Pegar",
+   "pt": "Colar",
+   "zh_TW": "貼上",
+   "ja": "貼り付け",
+   "ko": "붙여넣기"
+  },
+  "Accept challenge": {
+   "es": "Aceptar reto",
+   "pt": "Aceitar desafio",
+   "zh_TW": "接受挑戰",
+   "ja": "挑戦する",
+   "ko": "챌린지 수락"
+  },
+  "Paste the code your friend shared. You need the same song file.": {
+   "es": "Pega el código que te pasó tu amigo. Necesitas el mismo archivo de canción.",
+   "pt": "Cole o código que seu amigo enviou. Você precisa do mesmo arquivo de música.",
+   "zh_TW": "貼上朋友分享的代碼。你需要相同的歌曲檔案。",
+   "ja": "友だちのコードを貼り付けてください。同じ曲のファイルが必要です。",
+   "ko": "친구가 공유한 코드를 붙여넣으세요. 같은 노래 파일이 필요합니다."
+  },
+  "Challenge accepted: %s": {
+   "es": "Reto aceptado: %s",
+   "pt": "Desafio aceito: %s",
+   "zh_TW": "已接受挑戰：%s",
+   "ja": "チャレンジを受けました：%s",
+   "ko": "챌린지 수락: %s"
+  },
+  "You need the same song file. Import it first, then paste the code again.": {
+   "es": "Necesitas el mismo archivo de canción. Impórtalo primero y vuelve a pegar el código.",
+   "pt": "Você precisa do mesmo arquivo de música. Importe-o primeiro e cole o código de novo.",
+   "zh_TW": "你需要相同的歌曲檔案。請先匯入，再貼上代碼。",
+   "ja": "同じ曲のファイルが必要です。先に曲を追加してから、もう一度コードを貼り付けてください。",
+   "ko": "같은 노래 파일이 필요합니다. 먼저 가져온 뒤 코드를 다시 붙여넣으세요."
+  },
+  "That code is the wrong length": {
+   "es": "El código no tiene la longitud correcta",
+   "pt": "O código tem o tamanho errado",
+   "zh_TW": "代碼長度不正確",
+   "ja": "コードの長さが違います",
+   "ko": "코드 길이가 맞지 않습니다"
+  },
+  "That code has a typo (checksum failed)": {
+   "es": "El código tiene un error de escritura",
+   "pt": "O código tem um erro de digitação",
+   "zh_TW": "代碼有輸入錯誤",
+   "ja": "コードに入力ミスがあります",
+   "ko": "코드에 오타가 있습니다"
+  },
+  "That code is from a different game version": {
+   "es": "El código es de otra versión del juego",
+   "pt": "O código é de outra versão do jogo",
+   "zh_TW": "這個代碼來自不同版本的遊戲",
+   "ja": "別のバージョンのゲームのコードです",
+   "ko": "다른 게임 버전의 코드입니다"
+  },
+  "Your name": {
+   "es": "Tu nombre",
+   "pt": "Seu nome",
+   "zh_TW": "你的名字",
+   "ja": "名前",
+   "ko": "이름"
+  },
+  "Automatic": {
+   "es": "Automático",
+   "pt": "Automático",
+   "zh_TW": "自動",
+   "ja": "自動",
+   "ko": "자동"
+  },
+  "Body tracking": {
+   "es": "Seguimiento corporal",
+   "pt": "Rastreamento corporal",
+   "zh_TW": "全身追蹤",
+   "ja": "ボディトラッキング",
+   "ko": "전신 추적"
+  },
+  "Auto": {
+   "es": "Automático",
+   "pt": "Automático",
+   "zh_TW": "自動",
+   "ja": "自動",
+   "ko": "자동"
+  },
+  "Phone camera": {
+   "es": "Cámara del teléfono",
+   "pt": "Câmera do celular",
+   "zh_TW": "手機相機",
+   "ja": "スマホのカメラ",
+   "ko": "휴대폰 카메라"
+  },
+  "Webcam bridge (PC)": {
+   "es": "Puente de webcam (PC)",
+   "pt": "Ponte de webcam (PC)",
+   "zh_TW": "網路攝影機（電腦）",
+   "ja": "ウェブカメラ（PC）",
+   "ko": "웹캠 연결 (PC)"
+  },
+  "Webcam bridge (UDP %d)": {
+   "es": "Puente de webcam (UDP %d)",
+   "pt": "Ponte de webcam (UDP %d)",
+   "zh_TW": "網路攝影機（UDP %d）",
+   "ja": "ウェブカメラ（UDP %d）",
+   "ko": "웹캠 연결 (UDP %d)"
+  },
+  "Demo dancer (no camera)": {
+   "es": "Bailarín de prueba (sin cámara)",
+   "pt": "Dançarino demo (sem câmera)",
+   "zh_TW": "示範舞者（無相機）",
+   "ja": "デモダンサー（カメラなし）",
+   "ko": "데모 댄서 (카메라 없음)"
+  },
+  "Camera view": {
+   "es": "Vista de cámara",
+   "pt": "Visão da câmera",
+   "zh_TW": "相機畫面",
+   "ja": "カメラ映像",
+   "ko": "카메라 화면"
+  },
+  "Off": {
+   "es": "Desactivada",
+   "pt": "Desligada",
+   "zh_TW": "關閉",
+   "ja": "オフ",
+   "ko": "끄기"
+  },
+  "Faint": {
+   "es": "Tenue",
+   "pt": "Suave",
+   "zh_TW": "淡化",
+   "ja": "うっすら",
+   "ko": "흐리게"
+  },
+  "Creator mode": {
+   "es": "Modo creador",
+   "pt": "Modo criador",
+   "zh_TW": "創作者模式",
+   "ja": "クリエイターモード",
+   "ko": "크리에이터 모드"
+  },
+  "No camera image: only your skeleton is drawn.": {
+   "es": "Sin imagen de cámara: solo se dibuja tu esqueleto.",
+   "pt": "Sem imagem da câmera: só o seu esqueleto é desenhado.",
+   "zh_TW": "不顯示相機畫面，只畫出你的骨架。",
+   "ja": "カメラ映像なし。骨格だけを表示します。",
+   "ko": "카메라 영상 없이 골격만 표시합니다."
+  },
+  "A small, faint camera image behind your skeleton.": {
+   "es": "Una imagen de cámara pequeña y tenue detrás de tu esqueleto.",
+   "pt": "Uma imagem pequena e suave da câmera atrás do seu esqueleto.",
+   "zh_TW": "在骨架後方顯示小而淡的相機畫面。",
+   "ja": "骨格の後ろに、小さく薄いカメラ映像を表示します。",
+   "ko": "골격 뒤에 작고 흐린 카메라 영상을 표시합니다."
+  },
+  "Full camera picture with a LIVE badge, so viewers can see it's really you dancing. Record with your phone's screen recorder. The game never saves or uploads the camera image.": {
+   "es": "Imagen completa de la cámara con una insignia EN VIVO, para que se vea que de verdad bailas tú. Graba con el grabador de pantalla del teléfono. El juego nunca guarda ni sube la imagen de la cámara.",
+   "pt": "Imagem completa da câmera com um selo AO VIVO, para mostrar que é você mesmo dançando. Grave com o gravador de tela do celular. O jogo nunca salva nem envia a imagem da câmera.",
+   "zh_TW": "完整相機畫面加上「直播」標誌，讓觀眾知道真的是你在跳。請用手機的螢幕錄影功能錄製。遊戲絕不會儲存或上傳相機畫面。",
+   "ja": "カメラ映像を全面に表示し、LIVEバッジで本人が踊っていることを伝えます。録画はスマホの画面録画で。ゲームがカメラ映像を保存・送信することはありません。",
+   "ko": "카메라 영상 전체와 라이브 배지를 표시해 직접 춤추고 있음을 보여 줍니다. 휴대폰의 화면 녹화로 녹화하세요. 게임은 카메라 영상을 저장하거나 업로드하지 않습니다."
+  },
+  "Use front (selfie) camera": {
+   "es": "Usar cámara frontal (selfi)",
+   "pt": "Usar câmera frontal (selfie)",
+   "zh_TW": "使用前置（自拍）相機",
+   "ja": "前面（自撮り）カメラを使う",
+   "ko": "전면(셀카) 카메라 사용"
+  },
+  "Show performance info (or 3-finger tap)": {
+   "es": "Mostrar rendimiento (o toca con 3 dedos)",
+   "pt": "Mostrar desempenho (ou toque com 3 dedos)",
+   "zh_TW": "顯示效能資訊（或三指點按）",
+   "ja": "動作情報を表示（3本指タップでも可）",
+   "ko": "성능 정보 표시 (또는 세 손가락 탭)"
+  },
+  "Audio sync: %+d ms": {
+   "es": "Sincronía de audio: %+d ms",
+   "pt": "Sincronia do áudio: %+d ms",
+   "zh_TW": "音訊同步：%+d 毫秒",
+   "ja": "音ズレ調整：%+d ms",
+   "ko": "오디오 싱크: %+d ms"
+  },
+  "CPU idol skill: %d%%": {
+   "es": "Nivel del idol CPU: %d%%",
+   "pt": "Nível do idol CPU: %d%%",
+   "zh_TW": "電腦偶像實力：%d%%",
+   "ja": "CPUアイドルの強さ：%d%%",
+   "ko": "CPU 아이돌 실력: %d%%"
+  },
+  "Pose card size: %d%%": {
+   "es": "Tamaño de las cartas: %d%%",
+   "pt": "Tamanho das cartas: %d%%",
+   "zh_TW": "姿勢卡大小：%d%%",
+   "ja": "ポーズカードの大きさ：%d%%",
+   "ko": "포즈 카드 크기: %d%%"
+  },
+  "Pose card speed: %.1fx": {
+   "es": "Velocidad de las cartas: %.1fx",
+   "pt": "Velocidade das cartas: %.1fx",
+   "zh_TW": "姿勢卡速度：%.1fx",
+   "ja": "ポーズカードの速さ：%.1fx",
+   "ko": "포즈 카드 속도: %.1fx"
+  },
+  "Record a video of my dance": {
+   "es": "Grabar un video de mi baile",
+   "pt": "Gravar um vídeo da minha dança",
+   "zh_TW": "錄下我的舞蹈影片",
+   "ja": "ダンスを録画する",
+   "ko": "내 춤을 동영상으로 녹화"
+  },
+  "Save & back": {
+   "es": "Guardar y volver",
+   "pt": "Salvar e voltar",
+   "zh_TW": "儲存並返回",
+   "ja": "保存して戻る",
+   "ko": "저장하고 뒤로"
+  },
+  "Demo mode: a virtual dancer plays for you": {
+   "es": "Modo demo: un bailarín virtual juega por ti",
+   "pt": "Modo demo: um dançarino virtual joga por você",
+   "zh_TW": "示範模式：由虛擬舞者代替你跳",
+   "ja": "デモモード：バーチャルダンサーが代わりに踊ります",
+   "ko": "데모 모드: 가상 댄서가 대신 플레이합니다"
+  },
+  "Please allow camera access": {
+   "es": "Permite el acceso a la cámara",
+   "pt": "Permita o acesso à câmera",
+   "zh_TW": "請允許使用相機",
+   "ja": "カメラの使用を許可してください",
+   "ko": "카메라 접근을 허용해 주세요"
+  },
+  "Camera permission denied. Enable it in Android Settings > Apps > Idol Dance Battle.": {
+   "es": "Permiso de cámara denegado. Actívalo en Ajustes de Android > Aplicaciones > Idol Dance Battle.",
+   "pt": "Permissão da câmera negada. Ative em Configurações do Android > Apps > Idol Dance Battle.",
+   "zh_TW": "相機權限遭拒。請到 Android 設定 > 應用程式 > Idol Dance Battle 開啟。",
+   "ja": "カメラの権限がありません。Androidの設定 > アプリ > Idol Dance Battleで許可してください。",
+   "ko": "카메라 권한이 거부되었습니다. Android 설정 > 앱 > Idol Dance Battle에서 허용해 주세요."
+  },
+  "Starting camera...": {
+   "es": "Iniciando la cámara...",
+   "pt": "Iniciando a câmera...",
+   "zh_TW": "正在啟動相機…",
+   "ja": "カメラを起動中…",
+   "ko": "카메라 시작 중..."
+  },
+  "Camera on: step back until your whole body is visible": {
+   "es": "Cámara activa: aléjate hasta que se vea todo tu cuerpo",
+   "pt": "Câmera ligada: afaste-se até o corpo inteiro aparecer",
+   "zh_TW": "相機已開啟：請往後退，直到看得到全身",
+   "ja": "カメラON：全身が映るまで下がってください",
+   "ko": "카메라 켜짐: 온몸이 보일 때까지 뒤로 물러나세요"
+  },
+  "Pose plugin not found. Build android_plugin and export with Gradle (see README).": {
+   "es": "No se encontró el plugin de poses. Compila android_plugin y exporta con Gradle (ver README).",
+   "pt": "Plugin de poses não encontrado. Compile o android_plugin e exporte com Gradle (veja o README).",
+   "zh_TW": "找不到姿勢外掛。請建置 android_plugin 並以 Gradle 匯出（見 README）。",
+   "ja": "ポーズ用プラグインがありません。android_pluginをビルドし、Gradleで書き出してください（README参照）。",
+   "ko": "포즈 플러그인을 찾을 수 없습니다. android_plugin을 빌드하고 Gradle로 내보내세요(README 참고)."
+  },
+  "Waiting for tools/pose_bridge.py on port %d...": {
+   "es": "Esperando a tools/pose_bridge.py en el puerto %d...",
+   "pt": "Aguardando tools/pose_bridge.py na porta %d...",
+   "zh_TW": "正在等待 tools/pose_bridge.py（連接埠 %d）…",
+   "ja": "tools/pose_bridge.pyを待っています（ポート %d）…",
+   "ko": "tools/pose_bridge.py 대기 중 (포트 %d)..."
+  },
+  "Can't listen on UDP port %d (error %d)": {
+   "es": "No se puede usar el puerto UDP %d (error %d)",
+   "pt": "Não foi possível usar a porta UDP %d (erro %d)",
+   "zh_TW": "無法使用 UDP 連接埠 %d（錯誤 %d）",
+   "ja": "UDPポート%dを使えません（エラー %d）",
+   "ko": "UDP 포트 %d을(를) 사용할 수 없습니다(오류 %d)"
+  },
+  "Receiving poses from the webcam bridge": {
+   "es": "Recibiendo poses del puente de webcam",
+   "pt": "Recebendo poses da ponte de webcam",
+   "zh_TW": "正在接收網路攝影機的姿勢",
+   "ja": "ウェブカメラからポーズを受信中",
+   "ko": "웹캠에서 포즈를 받는 중"
+  },
+  "RESULTS": {
+   "es": "RESULTADOS",
+   "pt": "RESULTADOS",
+   "zh_TW": "結果",
+   "ja": "結果",
+   "ko": "결과"
+  },
+  "Challenge a friend with this code:": {
+   "es": "Reta a un amigo con este código:",
+   "pt": "Desafie um amigo com este código:",
+   "zh_TW": "用這個代碼挑戰朋友：",
+   "ja": "このコードで友だちに挑戦：",
+   "ko": "이 코드로 친구에게 도전하세요:"
+  },
+  "Copy": {
+   "es": "Copiar",
+   "pt": "Copiar",
+   "zh_TW": "複製",
+   "ja": "コピー",
+   "ko": "복사"
+  },
+  "Dance again": {
+   "es": "Bailar otra vez",
+   "pt": "Dançar de novo",
+   "zh_TW": "再跳一次",
+   "ja": "もう一度踊る",
+   "ko": "다시 춤추기"
+  },
+  "Menu": {
+   "es": "Menú",
+   "pt": "Menu",
+   "zh_TW": "選單",
+   "ja": "メニュー",
+   "ko": "메뉴"
+  },
+  "%d pts  (%d%%)": {
+   "es": "%d pts  (%d%%)",
+   "pt": "%d pts  (%d%%)",
+   "zh_TW": "%d 分  (%d%%)",
+   "ja": "%d点  (%d%%)",
+   "ko": "%d점  (%d%%)"
+  },
+  "Next: %s": {
+   "es": "Siguiente: %s",
+   "pt": "Próximo: %s",
+   "zh_TW": "下一位：%s",
+   "ja": "次：%s",
+   "ko": "다음: %s"
+  },
+  "Rematch": {
+   "es": "Revancha",
+   "pt": "Revanche",
+   "zh_TW": "再戰一場",
+   "ja": "再戦",
+   "ko": "재대결"
+  },
+  "● Recording... saving in a moment": {
+   "es": "● Grabando... se guardará enseguida",
+   "pt": "● Gravando... será salvo em instantes",
+   "zh_TW": "● 錄影中…即將儲存",
+   "ja": "● 録画中…まもなく保存します",
+   "ko": "● 녹화 중... 곧 저장됩니다"
+  },
+  "No video: %s": {
+   "es": "Sin video: %s",
+   "pt": "Sem vídeo: %s",
+   "zh_TW": "沒有影片：%s",
+   "ja": "動画なし：%s",
+   "ko": "동영상 없음: %s"
+  },
+  "Video saved to %s": {
+   "es": "Video guardado en %s",
+   "pt": "Vídeo salvo em %s",
+   "zh_TW": "影片已儲存到 %s",
+   "ja": "動画を%sに保存しました",
+   "ko": "동영상 저장 위치: %s"
+  },
+  "Max combo: %d / %d": {
+   "es": "Combo máximo: %d / %d",
+   "pt": "Combo máximo: %d / %d",
+   "zh_TW": "最高連擊：%d / %d",
+   "ja": "最大コンボ：%d / %d",
+   "ko": "최대 콤보: %d / %d"
+  },
+  "Practice: %s (%d%%)": {
+   "es": "Practica: %s (%d%%)",
+   "pt": "Pratique: %s (%d%%)",
+   "zh_TW": "加強練習：%s (%d%%)",
+   "ja": "要練習：%s (%d%%)",
+   "ko": "연습 필요: %s (%d%%)"
+  },
+  "Every limb on point!": {
+   "es": "¡Todo el cuerpo perfecto!",
+   "pt": "O corpo inteiro perfeito!",
+   "zh_TW": "全身動作都很到位！",
+   "ja": "全身バッチリ！",
+   "ko": "온몸이 완벽해요!"
+  },
+  "(Demo dancer - no camera connected)": {
+   "es": "(Bailarín de prueba: sin cámara)",
+   "pt": "(Dançarino demo: sem câmera)",
+   "zh_TW": "（示範舞者，未連接相機）",
+   "ja": "（デモダンサー：カメラなし）",
+   "ko": "(데모 댄서 - 카메라 없음)"
+  },
+  "Danced live on camera!": {
+   "es": "¡Bailado en vivo ante la cámara!",
+   "pt": "Dançado ao vivo na câmera!",
+   "zh_TW": "在鏡頭前真實演出！",
+   "ja": "カメラの前でライブダンス！",
+   "ko": "카메라 앞에서 라이브로 춤췄어요!"
+  },
+  "YOU WIN!": {
+   "es": "¡GANASTE!",
+   "pt": "VOCÊ VENCEU!",
+   "zh_TW": "你贏了！",
+   "ja": "あなたの勝ち！",
+   "ko": "승리!"
+  },
+  "DRAW!": {
+   "es": "¡EMPATE!",
+   "pt": "EMPATE!",
+   "zh_TW": "平手！",
+   "ja": "引き分け！",
+   "ko": "무승부!"
+  },
+  "CPU Idol wins - try again!": {
+   "es": "Gana el idol CPU. ¡Inténtalo otra vez!",
+   "pt": "O idol CPU venceu. Tente de novo!",
+   "zh_TW": "電腦偶像獲勝，再試一次！",
+   "ja": "CPUアイドルの勝ち。もう一度挑戦！",
+   "ko": "CPU 아이돌 승리 - 다시 도전하세요!"
+  },
+  "You %d  vs  CPU Idol %d": {
+   "es": "Tú %d  vs  Idol CPU %d",
+   "pt": "Você %d  vs  Idol CPU %d",
+   "zh_TW": "你 %d  vs  電腦偶像 %d",
+   "ja": "あなた %d  vs  CPU %d",
+   "ko": "나 %d  vs  CPU 아이돌 %d"
+  },
+  "Challenge beaten by %d points!": {
+   "es": "¡Reto superado por %d puntos!",
+   "pt": "Desafio vencido por %d pontos!",
+   "zh_TW": "挑戰成功，領先 %d 分！",
+   "ja": "%d点差でチャレンジ成功！",
+   "ko": "%d점 차로 챌린지 성공!"
+  },
+  "%d points short. Try again!": {
+   "es": "Te faltaron %d puntos. ¡Inténtalo otra vez!",
+   "pt": "Faltaram %d pontos. Tente de novo!",
+   "zh_TW": "還差 %d 分，再試一次！",
+   "ja": "あと%d点。もう一度挑戦！",
+   "ko": "%d점 부족해요. 다시 도전하세요!"
+  },
+  "%s WINS THE BATTLE!": {
+   "es": "¡%s GANA LA BATALLA!",
+   "pt": "%s VENCEU A BATALHA!",
+   "zh_TW": "%s 贏得對戰！",
+   "ja": "%sの勝利！",
+   "ko": "%s 배틀 승리!"
+  },
+  "CPU Idol: %d": {
+   "es": "Idol CPU: %d",
+   "pt": "Idol CPU: %d",
+   "zh_TW": "電腦偶像：%d",
+   "ja": "CPUアイドル：%d",
+   "ko": "CPU 아이돌: %d"
+  },
+  "Score to beat: %d": {
+   "es": "Puntos a superar: %d",
+   "pt": "Pontos a superar: %d",
+   "zh_TW": "目標分數：%d",
+   "ja": "目標スコア：%d",
+   "ko": "목표 점수: %d"
+  },
+  "Paused": {
+   "es": "En pausa",
+   "pt": "Pausado",
+   "zh_TW": "已暫停",
+   "ja": "一時停止",
+   "ko": "일시정지"
+  },
+  "Resume": {
+   "es": "Continuar",
+   "pt": "Continuar",
+   "zh_TW": "繼續",
+   "ja": "再開",
+   "ko": "계속하기"
+  },
+  "Restart": {
+   "es": "Reiniciar",
+   "pt": "Reiniciar",
+   "zh_TW": "重新開始",
+   "ja": "やり直す",
+   "ko": "다시 시작"
+  },
+  "Quit to menu": {
+   "es": "Salir al menú",
+   "pt": "Sair para o menu",
+   "zh_TW": "回到主選單",
+   "ja": "メニューに戻る",
+   "ko": "메뉴로 나가기"
+  },
+  "LIVE CAMERA": {
+   "es": "CÁMARA EN VIVO",
+   "pt": "CÂMERA AO VIVO",
+   "zh_TW": "相機直播",
+   "ja": "ライブカメラ",
+   "ko": "라이브 카메라"
+  },
+  "DEMO DANCER": {
+   "es": "BAILARÍN DEMO",
+   "pt": "DANÇARINO DEMO",
+   "zh_TW": "示範舞者",
+   "ja": "デモダンサー",
+   "ko": "데모 댄서"
+  },
+  "TEST CAMERA": {
+   "es": "CÁMARA DE PRUEBA",
+   "pt": "CÂMERA DE TESTE",
+   "zh_TW": "測試相機",
+   "ja": "テストカメラ",
+   "ko": "테스트 카메라"
+  },
+  "NO CAMERA": {
+   "es": "SIN CÁMARA",
+   "pt": "SEM CÂMERA",
+   "zh_TW": "無相機",
+   "ja": "カメラなし",
+   "ko": "카메라 없음"
+  },
+  "Couldn't load this song.": {
+   "es": "No se pudo cargar la canción.",
+   "pt": "Não foi possível carregar a música.",
+   "zh_TW": "無法載入這首歌。",
+   "ja": "この曲を読み込めませんでした。",
+   "ko": "노래를 불러올 수 없습니다."
+  },
+  "Great! Hold still... %d%%": {
+   "es": "¡Genial! Quédate quieto... %d%%",
+   "pt": "Ótimo! Fique parado... %d%%",
+   "zh_TW": "很好！請保持不動… %d%%",
+   "ja": "いいね！そのまま動かないで… %d%%",
+   "ko": "좋아요! 그대로 멈추세요... %d%%"
+  },
+  "Lean your phone against something, step back 2-3 m\nso your whole body fits on screen": {
+   "es": "Apoya el teléfono en algo y aléjate 2-3 m\npara que todo tu cuerpo quepa en pantalla",
+   "pt": "Apoie o celular em algo e afaste-se 2-3 m\npara o corpo inteiro caber na tela",
+   "zh_TW": "把手機靠好，往後退 2-3 公尺，\n讓全身都在畫面裡",
+   "ja": "スマホを立てかけて2～3m下がり、\n全身が映るようにしてください",
+   "ko": "휴대폰을 기대어 세우고 2-3m 물러나\n온몸이 화면에 들어오게 하세요"
+  },
+  "(Tap to start anyway)": {
+   "es": "(Toca para empezar igualmente)",
+   "pt": "(Toque para começar mesmo assim)",
+   "zh_TW": "（點一下直接開始）",
+   "ja": "（タップでそのまま開始）",
+   "ko": "(탭하면 바로 시작)"
+  },
+  "Feel the beat!\nListening to the song's tempo...": {
+   "es": "¡Siente el ritmo!\nDetectando el tempo de la canción...",
+   "pt": "Sinta o ritmo!\nDetectando o tempo da música...",
+   "zh_TW": "感受節奏！\n正在偵測歌曲速度…",
+   "ja": "ビートを感じて！\n曲のテンポを検出中…",
+   "ko": "비트를 느껴 보세요!\n노래의 템포를 듣고 있어요..."
+  },
+  "Free style": {
+   "es": "Estilo libre",
+   "pt": "Estilo livre",
+   "zh_TW": "自由發揮",
+   "ja": "フリースタイル",
+   "ko": "프리스타일"
+  },
+  "Get ready!": {
+   "es": "¡Prepárate!",
+   "pt": "Prepare-se!",
+   "zh_TW": "準備好！",
+   "ja": "準備して！",
+   "ko": "준비하세요!"
+  },
+  "Nice!": {
+   "es": "¡Bien!",
+   "pt": "Boa!",
+   "zh_TW": "不錯！",
+   "ja": "いいね！",
+   "ko": "좋아요!"
+  },
+  "The song ended before we found the beat.\nTry another song.": {
+   "es": "La canción terminó antes de encontrar el ritmo.\nPrueba con otra.",
+   "pt": "A música terminou antes de acharmos a batida.\nTente outra.",
+   "zh_TW": "歌曲在找到節拍前就結束了。\n請換一首歌。",
+   "ja": "ビートを見つける前に曲が終わりました。\n別の曲を試してください。",
+   "ko": "비트를 찾기 전에 노래가 끝났습니다.\n다른 노래를 시도해 보세요."
+  },
+  "NOW": {
+   "es": "YA",
+   "pt": "JÁ",
+   "zh_TW": "現在",
+   "ja": "いま",
+   "ko": "지금"
+  },
+  "Step into the camera view": {
+   "es": "Colócate frente a la cámara",
+   "pt": "Entre na visão da câmera",
+   "zh_TW": "請站到相機前",
+   "ja": "カメラに映る位置に立って",
+   "ko": "카메라 앞에 서 주세요"
+  },
+  "Step back: we can't see your feet": {
+   "es": "Aléjate: no se ven tus pies",
+   "pt": "Afaste-se: não vemos seus pés",
+   "zh_TW": "請往後退：看不到你的腳",
+   "ja": "下がって：足が映っていません",
+   "ko": "뒤로 가세요: 발이 안 보여요"
+  },
+  "Step back: we can't see your shoulders": {
+   "es": "Aléjate: no se ven tus hombros",
+   "pt": "Afaste-se: não vemos seus ombros",
+   "zh_TW": "請往後退：看不到你的肩膀",
+   "ja": "下がって：肩が映っていません",
+   "ko": "뒤로 가세요: 어깨가 안 보여요"
+  },
+  "Stand in the middle of the frame": {
+   "es": "Ponte en el centro de la imagen",
+   "pt": "Fique no meio da imagem",
+   "zh_TW": "請站在畫面中央",
+   "ja": "画面の中央に立って",
+   "ko": "화면 가운데에 서 주세요"
+  },
+  "Stand up straight": {
+   "es": "Ponte recto",
+   "pt": "Fique reto",
+   "zh_TW": "站直",
+   "ja": "まっすぐ立って",
+   "ko": "똑바로 서세요"
+  },
+  "Lean left": {
+   "es": "Inclínate a la izquierda",
+   "pt": "Incline para a esquerda",
+   "zh_TW": "向左傾",
+   "ja": "左に傾けて",
+   "ko": "왼쪽으로 기울이기"
+  },
+  "Lean right": {
+   "es": "Inclínate a la derecha",
+   "pt": "Incline para a direita",
+   "zh_TW": "向右傾",
+   "ja": "右に傾けて",
+   "ko": "오른쪽으로 기울이기"
+  },
+  "Body": {
+   "es": "Cuerpo",
+   "pt": "Corpo",
+   "zh_TW": "身體",
+   "ja": "体",
+   "ko": "몸"
+  },
+  "Left arm": {
+   "es": "Brazo izquierdo",
+   "pt": "Braço esquerdo",
+   "zh_TW": "左手臂",
+   "ja": "左腕",
+   "ko": "왼팔"
+  },
+  "Right arm": {
+   "es": "Brazo derecho",
+   "pt": "Braço direito",
+   "zh_TW": "右手臂",
+   "ja": "右腕",
+   "ko": "오른팔"
+  },
+  "Left leg": {
+   "es": "Pierna izquierda",
+   "pt": "Perna esquerda",
+   "zh_TW": "左腿",
+   "ja": "左脚",
+   "ko": "왼다리"
+  },
+  "Right leg": {
+   "es": "Pierna derecha",
+   "pt": "Perna direita",
+   "zh_TW": "右腿",
+   "ja": "右脚",
+   "ko": "오른다리"
+  },
+  "Can't see your body": {
+   "es": "No se ve tu cuerpo",
+   "pt": "Não vemos seu corpo",
+   "zh_TW": "看不到你的身體",
+   "ja": "体が映っていません",
+   "ko": "몸이 안 보여요"
+  },
+  "Can't see your left arm": {
+   "es": "No se ve tu brazo izquierdo",
+   "pt": "Não vemos seu braço esquerdo",
+   "zh_TW": "看不到你的左手臂",
+   "ja": "左腕が映っていません",
+   "ko": "왼팔이 안 보여요"
+  },
+  "Can't see your right arm": {
+   "es": "No se ve tu brazo derecho",
+   "pt": "Não vemos seu braço direito",
+   "zh_TW": "看不到你的右手臂",
+   "ja": "右腕が映っていません",
+   "ko": "오른팔이 안 보여요"
+  },
+  "Can't see your left leg": {
+   "es": "No se ve tu pierna izquierda",
+   "pt": "Não vemos sua perna esquerda",
+   "zh_TW": "看不到你的左腿",
+   "ja": "左脚が映っていません",
+   "ko": "왼다리가 안 보여요"
+  },
+  "Can't see your right leg": {
+   "es": "No se ve tu pierna derecha",
+   "pt": "Não vemos sua perna direita",
+   "zh_TW": "看不到你的右腿",
+   "ja": "右脚が映っていません",
+   "ko": "오른다리가 안 보여요"
+  },
+  "Raise left arm": {
+   "es": "Sube el brazo izquierdo",
+   "pt": "Levante o braço esquerdo",
+   "zh_TW": "左手臂抬高",
+   "ja": "左腕を上げて",
+   "ko": "왼팔 올리기"
+  },
+  "Raise right arm": {
+   "es": "Sube el brazo derecho",
+   "pt": "Levante o braço direito",
+   "zh_TW": "右手臂抬高",
+   "ja": "右腕を上げて",
+   "ko": "오른팔 올리기"
+  },
+  "Lift left leg": {
+   "es": "Sube la pierna izquierda",
+   "pt": "Levante a perna esquerda",
+   "zh_TW": "左腿抬高",
+   "ja": "左脚を上げて",
+   "ko": "왼다리 올리기"
+  },
+  "Lift right leg": {
+   "es": "Sube la pierna derecha",
+   "pt": "Levante a perna direita",
+   "zh_TW": "右腿抬高",
+   "ja": "右脚を上げて",
+   "ko": "오른다리 올리기"
+  },
+  "Lower left arm": {
+   "es": "Baja el brazo izquierdo",
+   "pt": "Abaixe o braço esquerdo",
+   "zh_TW": "左手臂放低",
+   "ja": "左腕を下げて",
+   "ko": "왼팔 내리기"
+  },
+  "Lower right arm": {
+   "es": "Baja el brazo derecho",
+   "pt": "Abaixe o braço direito",
+   "zh_TW": "右手臂放低",
+   "ja": "右腕を下げて",
+   "ko": "오른팔 내리기"
+  },
+  "Lower left leg": {
+   "es": "Baja la pierna izquierda",
+   "pt": "Abaixe a perna esquerda",
+   "zh_TW": "左腿放低",
+   "ja": "左脚を下げて",
+   "ko": "왼다리 내리기"
+  },
+  "Lower right leg": {
+   "es": "Baja la pierna derecha",
+   "pt": "Abaixe a perna direita",
+   "zh_TW": "右腿放低",
+   "ja": "右脚を下げて",
+   "ko": "오른다리 내리기"
+  },
+  "Left arm wider": {
+   "es": "Abre el brazo izquierdo",
+   "pt": "Abra o braço esquerdo",
+   "zh_TW": "左手臂張開",
+   "ja": "左腕を広げて",
+   "ko": "왼팔 벌리기"
+  },
+  "Right arm wider": {
+   "es": "Abre el brazo derecho",
+   "pt": "Abra o braço direito",
+   "zh_TW": "右手臂張開",
+   "ja": "右腕を広げて",
+   "ko": "오른팔 벌리기"
+  },
+  "Left leg wider": {
+   "es": "Abre la pierna izquierda",
+   "pt": "Abra a perna esquerda",
+   "zh_TW": "左腿張開",
+   "ja": "左脚を広げて",
+   "ko": "왼다리 벌리기"
+  },
+  "Right leg wider": {
+   "es": "Abre la pierna derecha",
+   "pt": "Abra a perna direita",
+   "zh_TW": "右腿張開",
+   "ja": "右脚を広げて",
+   "ko": "오른다리 벌리기"
+  },
+  "Left arm closer": {
+   "es": "Acerca el brazo izquierdo",
+   "pt": "Aproxime o braço esquerdo",
+   "zh_TW": "左手臂靠近",
+   "ja": "左腕を寄せて",
+   "ko": "왼팔 모으기"
+  },
+  "Right arm closer": {
+   "es": "Acerca el brazo derecho",
+   "pt": "Aproxime o braço direito",
+   "zh_TW": "右手臂靠近",
+   "ja": "右腕を寄せて",
+   "ko": "오른팔 모으기"
+  },
+  "Left leg closer": {
+   "es": "Acerca la pierna izquierda",
+   "pt": "Aproxime a perna esquerda",
+   "zh_TW": "左腿靠近",
+   "ja": "左脚を寄せて",
+   "ko": "왼다리 모으기"
+  },
+  "Right leg closer": {
+   "es": "Acerca la pierna derecha",
+   "pt": "Aproxime a perna direita",
+   "zh_TW": "右腿靠近",
+   "ja": "右脚を寄せて",
+   "ko": "오른다리 모으기"
+  },
+  "Import dance": {
+   "es": "Importar baile",
+   "pt": "Importar dança",
+   "zh_TW": "匯入舞蹈",
+   "ja": "読み込む",
+   "ko": "안무 가져오기"
+  },
+  "Export dance": {
+   "es": "Exportar baile",
+   "pt": "Exportar dança",
+   "zh_TW": "匯出舞蹈",
+   "ja": "書き出す",
+   "ko": "안무 내보내기"
+  },
+  "From video": {
+   "es": "Desde video",
+   "pt": "De um vídeo",
+   "zh_TW": "從影片匯入",
+   "ja": "動画から",
+   "ko": "동영상에서"
+  },
+  "Tempo (BPM)": {
+   "es": "Tempo (BPM)",
+   "pt": "Tempo (BPM)",
+   "zh_TW": "速度 (BPM)",
+   "ja": "テンポ (BPM)",
+   "ko": "템포 (BPM)"
+  },
+  "First beat at": {
+   "es": "Primer pulso en",
+   "pt": "Primeira batida em",
+   "zh_TW": "第一拍時間",
+   "ja": "最初の拍",
+   "ko": "첫 박자 위치"
+  },
+  "Tap\nbeat": {
+   "es": "Marcar\npulso",
+   "pt": "Marcar\nbatida",
+   "zh_TW": "敲\n節拍",
+   "ja": "拍を\nタップ",
+   "ko": "박자\n탭"
+  },
+  "Card speed %.1fx": {
+   "es": "Velocidad %.1fx",
+   "pt": "Velocidade %.1fx",
+   "zh_TW": "卡片速度 %.1fx",
+   "ja": "カード速度 %.1fx",
+   "ko": "카드 속도 %.1fx"
+  },
+  "Prev": {
+   "es": "Anterior",
+   "pt": "Anterior",
+   "zh_TW": "上一拍",
+   "ja": "前へ",
+   "ko": "이전"
+  },
+  "Play": {
+   "es": "Play",
+   "pt": "Play",
+   "zh_TW": "播放",
+   "ja": "再生",
+   "ko": "재생"
+  },
+  "Pause": {
+   "es": "Pausa",
+   "pt": "Pausar",
+   "zh_TW": "暫停",
+   "ja": "停止",
+   "ko": "정지"
+  },
+  "Next": {
+   "es": "Siguiente",
+   "pt": "Próxima",
+   "zh_TW": "下一拍",
+   "ja": "次へ",
+   "ko": "다음"
+  },
+  "%d:%04.1f  beat %s": {
+   "es": "%d:%04.1f  pulso %s",
+   "pt": "%d:%04.1f  batida %s",
+   "zh_TW": "%d:%04.1f  第 %s 拍",
+   "ja": "%d:%04.1f  %s拍目",
+   "ko": "%d:%04.1f  %s박"
+  },
+  "Every beat": {
+   "es": "Cada pulso",
+   "pt": "Cada batida",
+   "zh_TW": "每一拍",
+   "ja": "1拍ごと",
+   "ko": "매 박자"
+  },
+  "Half beats": {
+   "es": "Medio pulso",
+   "pt": "Meia batida",
+   "zh_TW": "每半拍",
+   "ja": "半拍ごと",
+   "ko": "반 박자"
+  },
+  "Every 2 beats": {
+   "es": "Cada 2 pulsos",
+   "pt": "Cada 2 batidas",
+   "zh_TW": "每 2 拍",
+   "ja": "2拍ごと",
+   "ko": "2박자마다"
+  },
+  "Every 4 beats": {
+   "es": "Cada 4 pulsos",
+   "pt": "Cada 4 batidas",
+   "zh_TW": "每 4 拍",
+   "ja": "4拍ごと",
+   "ko": "4박자마다"
+  },
+  "Capture one pose": {
+   "es": "Capturar una pose",
+   "pt": "Capturar uma pose",
+   "zh_TW": "拍下一個姿勢",
+   "ja": "ポーズを撮る",
+   "ko": "포즈 하나 캡처"
+  },
+  "Record my dance": {
+   "es": "Grabar mi baile",
+   "pt": "Gravar minha dança",
+   "zh_TW": "錄下我的舞蹈",
+   "ja": "ダンスを記録",
+   "ko": "내 춤 기록하기"
+  },
+  "Stop recording": {
+   "es": "Detener",
+   "pt": "Parar",
+   "zh_TW": "停止錄製",
+   "ja": "記録を停止",
+   "ko": "기록 중지"
+  },
+  "Auto cards": {
+   "es": "Cartas auto",
+   "pt": "Cartas auto",
+   "zh_TW": "自動卡片",
+   "ja": "自動カード",
+   "ko": "자동 카드"
+  },
+  "Flip L/R": {
+   "es": "Invertir I/D",
+   "pt": "Inverter E/D",
+   "zh_TW": "左右翻轉",
+   "ja": "左右反転",
+   "ko": "좌우 반전"
+  },
+  "Delete": {
+   "es": "Borrar",
+   "pt": "Apagar",
+   "zh_TW": "刪除",
+   "ja": "削除",
+   "ko": "삭제"
+  },
+  "Clear": {
+   "es": "Vaciar",
+   "pt": "Limpar",
+   "zh_TW": "清空",
+   "ja": "全消去",
+   "ko": "모두 지우기"
+  },
+  "Save": {
+   "es": "Guardar",
+   "pt": "Salvar",
+   "zh_TW": "儲存",
+   "ja": "保存",
+   "ko": "저장"
+  },
+  "Dance it!": {
+   "es": "¡Bailar!",
+   "pt": "Dançar!",
+   "zh_TW": "來跳吧！",
+   "ja": "踊る！",
+   "ko": "춤추기!"
+  },
+  "You": {
+   "es": "Tú",
+   "pt": "Você",
+   "zh_TW": "你",
+   "ja": "あなた",
+   "ko": "나"
+  },
+  "Recorded dance": {
+   "es": "Baile grabado",
+   "pt": "Dança gravada",
+   "zh_TW": "錄下的舞蹈",
+   "ja": "記録したダンス",
+   "ko": "기록한 춤"
+  },
+  "No songs yet. Import one in Solo Dance > Import first.": {
+   "es": "Aún no hay canciones. Importa una en Baile en solitario > Importar canción.",
+   "pt": "Ainda não há músicas. Importe uma em Dança solo > Importar música.",
+   "zh_TW": "還沒有歌曲。請先到「單人舞蹈 > 匯入歌曲」匯入。",
+   "ja": "まだ曲がありません。「ソロダンス > 曲を追加」で追加してください。",
+   "ko": "아직 노래가 없습니다. 솔로 댄스 > 노래 가져오기에서 먼저 가져오세요."
+  },
+  "Tap a pose to put it on the current beat. While the song plays, poses land on the beat you hear.": {
+   "es": "Toca una pose para ponerla en el pulso actual. Con la canción sonando, cae en el pulso que oyes.",
+   "pt": "Toque numa pose para colocá-la na batida atual. Com a música tocando, ela cai na batida que você ouve.",
+   "zh_TW": "點一個姿勢，就會放在目前的節拍上。播放歌曲時，會放在你聽到的那一拍。",
+   "ja": "ポーズをタップすると今の拍に置かれます。再生中は、聞こえている拍に置かれます。",
+   "ko": "포즈를 탭하면 현재 박자에 놓입니다. 노래 재생 중에는 들리는 박자에 놓입니다."
+  },
+  "That's before the first beat. Move forward or change \"First beat at\".": {
+   "es": "Eso está antes del primer pulso. Avanza o cambia «Primer pulso en».",
+   "pt": "Isso está antes da primeira batida. Avance ou mude \"Primeira batida em\".",
+   "zh_TW": "這在第一拍之前。請往後移，或更改「第一拍時間」。",
+   "ja": "最初の拍より前です。先に進めるか「最初の拍」を変えてください。",
+   "ko": "첫 박자보다 앞입니다. 앞으로 이동하거나 '첫 박자 위치'를 바꾸세요."
+  },
+  "%s on beat %s": {
+   "es": "%s en el pulso %s",
+   "pt": "%s na batida %s",
+   "zh_TW": "%s：第 %s 拍",
+   "ja": "%s：%s拍目",
+   "ko": "%s: %s박"
+  },
+  "Couldn't load this song's audio.": {
+   "es": "No se pudo cargar el audio de la canción.",
+   "pt": "Não foi possível carregar o áudio da música.",
+   "zh_TW": "無法載入這首歌的音訊。",
+   "ja": "この曲の音声を読み込めませんでした。",
+   "ko": "노래의 오디오를 불러올 수 없습니다."
+  },
+  "Press Play, then tap along with the beat.": {
+   "es": "Pulsa Play y marca el pulso con toques.",
+   "pt": "Aperte Play e marque a batida com toques.",
+   "zh_TW": "按下「播放」，然後跟著節拍點按。",
+   "ja": "「再生」を押して、拍に合わせてタップしてください。",
+   "ko": "'재생'을 누르고 박자에 맞춰 탭하세요."
+  },
+  "Keep tapping on the beat... (%d)": {
+   "es": "Sigue marcando el pulso... (%d)",
+   "pt": "Continue marcando a batida... (%d)",
+   "zh_TW": "繼續跟著節拍點按… (%d)",
+   "ja": "拍に合わせてタップを続けて… (%d)",
+   "ko": "박자에 맞춰 계속 탭하세요... (%d)"
+  },
+  "Tempo: %s BPM from %d taps": {
+   "es": "Tempo: %s BPM con %d toques",
+   "pt": "Tempo: %s BPM com %d toques",
+   "zh_TW": "速度：%s BPM（點按 %d 次）",
+   "ja": "テンポ：%s BPM（%d回タップ）",
+   "ko": "템포: %s BPM (%d번 탭)"
+  },
+  "Removed the pose on beat %s": {
+   "es": "Pose del pulso %s borrada",
+   "pt": "Pose da batida %s apagada",
+   "zh_TW": "已移除第 %s 拍的姿勢",
+   "ja": "%s拍目のポーズを消しました",
+   "ko": "%s박의 포즈를 지웠습니다"
+  },
+  "There's no pose on beat %s.": {
+   "es": "No hay ninguna pose en el pulso %s.",
+   "pt": "Não há pose na batida %s.",
+   "zh_TW": "第 %s 拍沒有姿勢。",
+   "ja": "%s拍目にポーズはありません。",
+   "ko": "%s박에는 포즈가 없습니다."
+  },
+  "All pose cards removed.": {
+   "es": "Todas las cartas borradas.",
+   "pt": "Todas as cartas apagadas.",
+   "zh_TW": "已移除所有姿勢卡。",
+   "ja": "すべてのポーズカードを消しました。",
+   "ko": "모든 포즈 카드를 지웠습니다."
+  },
+  "Left and right swapped.": {
+   "es": "Izquierda y derecha intercambiadas.",
+   "pt": "Esquerda e direita trocadas.",
+   "zh_TW": "已左右對調。",
+   "ja": "左右を入れ替えました。",
+   "ko": "좌우를 바꿨습니다."
+  },
+  "Saved! Pick this song in Solo Dance and turn on \"Dance my Dance Maker chart\".": {
+   "es": "¡Guardado! Elige esta canción en Baile en solitario y activa «Bailar mi coreografía creada».",
+   "pt": "Salvo! Escolha esta música em Dança solo e ative \"Dançar minha coreografia criada\".",
+   "zh_TW": "已儲存！在「單人舞蹈」選這首歌，並開啟「跳我自己編的舞」。",
+   "ja": "保存しました！ソロダンスでこの曲を選び「自分で作ったダンスで踊る」をオンに。",
+   "ko": "저장했습니다! 솔로 댄스에서 이 노래를 고르고 '내가 만든 안무로 춤추기'를 켜세요."
+  },
+  "Couldn't save the chart.": {
+   "es": "No se pudo guardar la coreografía.",
+   "pt": "Não foi possível salvar a coreografia.",
+   "zh_TW": "無法儲存編舞。",
+   "ja": "ダンスを保存できませんでした。",
+   "ko": "안무를 저장할 수 없습니다."
+  },
+  "Add some poses first.": {
+   "es": "Primero añade algunas poses.",
+   "pt": "Adicione algumas poses primeiro.",
+   "zh_TW": "請先加入一些姿勢。",
+   "ja": "先にポーズを追加してください。",
+   "ko": "먼저 포즈를 추가하세요."
+  },
+  "Step back and strike your pose!": {
+   "es": "¡Aléjate y haz tu pose!",
+   "pt": "Afaste-se e faça sua pose!",
+   "zh_TW": "往後退，擺出你的姿勢！",
+   "ja": "下がってポーズを決めて！",
+   "ko": "뒤로 물러나 포즈를 취하세요!"
+  },
+  "Step back until your whole body is in view. The song starts from the top.": {
+   "es": "Aléjate hasta que se vea todo tu cuerpo. La canción empieza desde el principio.",
+   "pt": "Afaste-se até o corpo inteiro aparecer. A música começa do início.",
+   "zh_TW": "往後退到看得到全身。歌曲會從頭開始播放。",
+   "ja": "全身が映るまで下がってください。曲は最初から流れます。",
+   "ko": "온몸이 보일 때까지 물러나세요. 노래는 처음부터 시작됩니다."
+  },
+  "Get ready... %d": {
+   "es": "Prepárate... %d",
+   "pt": "Prepare-se... %d",
+   "zh_TW": "準備… %d",
+   "ja": "準備して… %d",
+   "ko": "준비... %d"
+  },
+  "No body seen. Check the camera (Settings > Body tracking).": {
+   "es": "No se ve ningún cuerpo. Revisa la cámara (Ajustes > Seguimiento corporal).",
+   "pt": "Nenhum corpo visível. Verifique a câmera (Ajustes > Rastreamento corporal).",
+   "zh_TW": "看不到身體。請檢查相機（設定 > 全身追蹤）。",
+   "ja": "体が見えません。カメラを確認してください（設定 > ボディトラッキング）。",
+   "ko": "몸이 보이지 않습니다. 카메라를 확인하세요(설정 > 전신 추적)."
+  },
+  "My move %d": {
+   "es": "Mi paso %d",
+   "pt": "Meu passo %d",
+   "zh_TW": "我的動作 %d",
+   "ja": "マイポーズ%d",
+   "ko": "내 동작 %d"
+  },
+  "Move %d": {
+   "es": "Paso %d",
+   "pt": "Passo %d",
+   "zh_TW": "動作 %d",
+   "ja": "ポーズ%d",
+   "ko": "동작 %d"
+  },
+  "My move": {
+   "es": "Mi paso",
+   "pt": "Meu passo",
+   "zh_TW": "我的動作",
+   "ja": "マイポーズ",
+   "ko": "내 동작"
+  },
+  "Your own move": {
+   "es": "Tu propio paso",
+   "pt": "Seu próprio passo",
+   "zh_TW": "你自己的動作",
+   "ja": "自分のポーズ",
+   "ko": "나만의 동작"
+  },
+  "Couldn't see enough of your body. Show your whole body and try again.": {
+   "es": "No se vio suficiente de tu cuerpo. Muestra todo el cuerpo e inténtalo otra vez.",
+   "pt": "Não vimos o suficiente do seu corpo. Mostre o corpo inteiro e tente de novo.",
+   "zh_TW": "看到的身體不夠完整。請讓全身入鏡再試一次。",
+   "ja": "体が十分に映っていません。全身を映してもう一度試してください。",
+   "ko": "몸이 충분히 보이지 않았습니다. 온몸이 보이게 하고 다시 시도하세요."
+  },
+  "Too short, or your body wasn't seen. Nothing was changed.": {
+   "es": "Muy corto, o no se vio tu cuerpo. No se cambió nada.",
+   "pt": "Muito curto, ou seu corpo não foi visto. Nada mudou.",
+   "zh_TW": "時間太短或看不到身體。沒有任何變更。",
+   "ja": "短すぎるか、体が映っていませんでした。変更はありません。",
+   "ko": "너무 짧거나 몸이 보이지 않았습니다. 바뀐 내용이 없습니다."
+  },
+  "Recorded %d s": {
+   "es": "Grabados %d s",
+   "pt": "Gravados %d s",
+   "zh_TW": "已錄製 %d 秒",
+   "ja": "%d秒記録しました",
+   "ko": "%d초 기록"
+  },
+  "%s: %d pose cards. Press Play to check them, or change the tempo.": {
+   "es": "%s: %d cartas de pose. Pulsa Play para revisarlas o cambia el tempo.",
+   "pt": "%s: %d cartas de pose. Aperte Play para conferir ou mude o tempo.",
+   "zh_TW": "%s：%d 張姿勢卡。按「播放」檢查，或更改速度。",
+   "ja": "%s：ポーズカード%d枚。「再生」で確認するか、テンポを変えてください。",
+   "ko": "%s: 포즈 카드 %d장. '재생'으로 확인하거나 템포를 바꾸세요."
+  },
+  "%d pose cards from the recorded dance (%s).": {
+   "es": "%d cartas de pose del baile grabado (%s).",
+   "pt": "%d cartas de pose da dança gravada (%s).",
+   "zh_TW": "從錄下的舞蹈產生 %d 張姿勢卡（%s）。",
+   "ja": "記録したダンスからポーズカード%d枚（%s）。",
+   "ko": "기록한 춤에서 포즈 카드 %d장 (%s)."
+  },
+  "Dance files": {
+   "es": "Archivos de baile",
+   "pt": "Arquivos de dança",
+   "zh_TW": "舞蹈檔案",
+   "ja": "ダンスファイル",
+   "ko": "안무 파일"
+  },
+  "Videos": {
+   "es": "Videos",
+   "pt": "Vídeos",
+   "zh_TW": "影片",
+   "ja": "動画",
+   "ko": "동영상"
+  },
+  "Import a dance": {
+   "es": "Importar un baile",
+   "pt": "Importar uma dança",
+   "zh_TW": "匯入舞蹈",
+   "ja": "ダンスを読み込む",
+   "ko": "안무 가져오기"
+  },
+  "Export this dance": {
+   "es": "Exportar este baile",
+   "pt": "Exportar esta dança",
+   "zh_TW": "匯出這支舞",
+   "ja": "このダンスを書き出す",
+   "ko": "이 안무 내보내기"
+  },
+  "Choose a dance video": {
+   "es": "Elige un video de baile",
+   "pt": "Escolha um vídeo de dança",
+   "zh_TW": "選擇舞蹈影片",
+   "ja": "ダンス動画を選ぶ",
+   "ko": "댄스 동영상 선택"
+  },
+  "Couldn't open that file.": {
+   "es": "No se pudo abrir el archivo.",
+   "pt": "Não foi possível abrir o arquivo.",
+   "zh_TW": "無法開啟該檔案。",
+   "ja": "ファイルを開けませんでした。",
+   "ko": "파일을 열 수 없습니다."
+  },
+  "That file is too big.": {
+   "es": "El archivo es demasiado grande.",
+   "pt": "O arquivo é grande demais.",
+   "zh_TW": "檔案太大了。",
+   "ja": "ファイルが大きすぎます。",
+   "ko": "파일이 너무 큽니다."
+  },
+  "That isn't a dance file (*%s).": {
+   "es": "Ese no es un archivo de baile (*%s).",
+   "pt": "Esse não é um arquivo de dança (*%s).",
+   "zh_TW": "這不是舞蹈檔案 (*%s)。",
+   "ja": "ダンスファイル（*%s）ではありません。",
+   "ko": "안무 파일(*%s)이 아닙니다."
+  },
+  "This dance file needs a newer version of the game.": {
+   "es": "Este archivo de baile necesita una versión más nueva del juego.",
+   "pt": "Este arquivo de dança precisa de uma versão mais nova do jogo.",
+   "zh_TW": "這個舞蹈檔案需要較新版本的遊戲。",
+   "ja": "このダンスファイルには新しいバージョンのゲームが必要です。",
+   "ko": "이 안무 파일은 최신 버전의 게임이 필요합니다."
+  },
+  "There's no dance in that file.": {
+   "es": "No hay ningún baile en ese archivo.",
+   "pt": "Não há dança nesse arquivo.",
+   "zh_TW": "檔案裡沒有舞蹈。",
+   "ja": "ファイルにダンスが入っていません。",
+   "ko": "파일에 안무가 없습니다."
+  },
+  "Imported \"%s\" onto this song: %d pose cards.": {
+   "es": "«%s» importado en esta canción: %d cartas de pose.",
+   "pt": "\"%s\" importada nesta música: %d cartas de pose.",
+   "zh_TW": "已將「%s」匯入這首歌：%d 張姿勢卡。",
+   "ja": "「%s」をこの曲に読み込みました：ポーズカード%d枚。",
+   "ko": "\"%s\"을(를) 이 노래로 가져왔습니다: 포즈 카드 %d장."
+  },
+  "Imported \"%s\" onto this song: %d pose cards and the recorded dance.": {
+   "es": "«%s» importado en esta canción: %d cartas de pose y el baile grabado.",
+   "pt": "\"%s\" importada nesta música: %d cartas de pose e a dança gravada.",
+   "zh_TW": "已將「%s」匯入這首歌：%d 張姿勢卡和錄下的舞蹈。",
+   "ja": "「%s」をこの曲に読み込みました：ポーズカード%d枚と記録したダンス。",
+   "ko": "\"%s\"을(를) 이 노래로 가져왔습니다: 포즈 카드 %d장과 기록한 춤."
+  },
+  "Nothing to export yet: add poses, record a dance or import one.": {
+   "es": "Aún no hay nada que exportar: añade poses, graba un baile o importa uno.",
+   "pt": "Ainda não há nada para exportar: adicione poses, grave uma dança ou importe uma.",
+   "zh_TW": "還沒有可匯出的內容：請加入姿勢、錄製或匯入舞蹈。",
+   "ja": "書き出すものがありません。ポーズを追加するか、ダンスを記録・読み込みしてください。",
+   "ko": "내보낼 것이 없습니다. 포즈를 추가하거나 춤을 기록하거나 가져오세요."
+  },
+  "Couldn't save there (error %d).": {
+   "es": "No se pudo guardar ahí (error %d).",
+   "pt": "Não foi possível salvar aí (erro %d).",
+   "zh_TW": "無法儲存到該位置（錯誤 %d）。",
+   "ja": "そこには保存できませんでした（エラー %d）。",
+   "ko": "그 위치에 저장할 수 없습니다(오류 %d)."
+  },
+  "Dance exported. The music isn't in the file: friends need the same song, or any other.": {
+   "es": "Baile exportado. La música no va en el archivo: tus amigos necesitan la misma canción, u otra.",
+   "pt": "Dança exportada. A música não vai no arquivo: seus amigos precisam da mesma música, ou de outra.",
+   "zh_TW": "舞蹈已匯出。檔案不含音樂：朋友需要有同一首歌，或使用其他歌曲。",
+   "ja": "ダンスを書き出しました。音楽は含まれません。友だちは同じ曲か別の曲を用意してください。",
+   "ko": "안무를 내보냈습니다. 음악은 파일에 없으니 친구도 같은 노래나 다른 노래가 필요합니다."
+  },
+  "Couldn't write the file.": {
+   "es": "No se pudo escribir el archivo.",
+   "pt": "Não foi possível gravar o arquivo.",
+   "zh_TW": "無法寫入檔案。",
+   "ja": "ファイルを書き込めませんでした。",
+   "ko": "파일을 쓸 수 없습니다."
+  },
+  "Videos are read on the phone. On a PC, run tools/video_to_dance.py and import the two files it makes.": {
+   "es": "Los videos se leen en el teléfono. En un PC, ejecuta tools/video_to_dance.py e importa los dos archivos que crea.",
+   "pt": "Os vídeos são lidos no celular. No PC, execute tools/video_to_dance.py e importe os dois arquivos criados.",
+   "zh_TW": "影片需在手機上讀取。在電腦上請執行 tools/video_to_dance.py，再匯入產生的兩個檔案。",
+   "ja": "動画はスマホで読み込みます。PCではtools/video_to_dance.pyを実行し、できた2つのファイルを読み込んでください。",
+   "ko": "동영상은 휴대폰에서 읽습니다. PC에서는 tools/video_to_dance.py를 실행하고 만들어진 두 파일을 가져오세요."
+  },
+  "Reading \"%s\"...\nKeep the game open. This can take a few minutes.": {
+   "es": "Leyendo «%s»...\nDeja el juego abierto. Puede tardar unos minutos.",
+   "pt": "Lendo \"%s\"...\nDeixe o jogo aberto. Pode levar alguns minutos.",
+   "zh_TW": "正在讀取「%s」…\n請保持遊戲開啟，可能需要幾分鐘。",
+   "ja": "「%s」を読み込み中…\nゲームを開いたままにしてください。数分かかることがあります。",
+   "ko": "\"%s\" 읽는 중...\n게임을 켜 두세요. 몇 분 걸릴 수 있습니다."
+  },
+  "Cancelling...": {
+   "es": "Cancelando...",
+   "pt": "Cancelando...",
+   "zh_TW": "正在取消…",
+   "ja": "キャンセル中…",
+   "ko": "취소하는 중..."
+  },
+  "Video import cancelled.": {
+   "es": "Importación del video cancelada.",
+   "pt": "Importação do vídeo cancelada.",
+   "zh_TW": "已取消匯入影片。",
+   "ja": "動画の読み込みをキャンセルしました。",
+   "ko": "동영상 가져오기를 취소했습니다."
+  },
+  "The video has no sound, so its dance is on this song": {
+   "es": "El video no tiene sonido: su baile está en esta canción",
+   "pt": "O vídeo não tem som: a dança está nesta música",
+   "zh_TW": "影片沒有聲音，舞蹈已放到這首歌上",
+   "ja": "動画に音がないため、この曲にダンスを付けました",
+   "ko": "동영상에 소리가 없어 이 노래에 안무를 넣었습니다"
+  },
+  "Tempo unsure: tap the beat": {
+   "es": "Tempo dudoso: marca el pulso",
+   "pt": "Tempo incerto: marque a batida",
+   "zh_TW": "速度不確定：請敲節拍",
+   "ja": "テンポが不確か：拍をタップしてください",
+   "ko": "템포가 불확실함: 박자를 탭하세요"
+  },
+  "This phone can't read that video.": {
+   "es": "Este teléfono no puede leer ese video.",
+   "pt": "Este celular não consegue ler esse vídeo.",
+   "zh_TW": "這支手機無法讀取該影片。",
+   "ja": "このスマホではその動画を読み込めません。",
+   "ko": "이 휴대폰에서는 그 동영상을 읽을 수 없습니다."
+  },
+  "This phone can't read that video": {
+   "es": "Este teléfono no puede leer ese video",
+   "pt": "Este celular não consegue ler esse vídeo",
+   "zh_TW": "這支手機無法讀取該影片",
+   "ja": "このスマホではその動画を読み込めません",
+   "ko": "이 휴대폰에서는 그 동영상을 읽을 수 없습니다"
+  },
+  "That file has no picture": {
+   "es": "Ese archivo no tiene imagen",
+   "pt": "Esse arquivo não tem imagem",
+   "zh_TW": "該檔案沒有影像",
+   "ja": "そのファイルには映像がありません",
+   "ko": "그 파일에는 영상이 없습니다"
+  },
+  "The video import didn't finish.": {
+   "es": "La importación del video no terminó.",
+   "pt": "A importação do vídeo não terminou.",
+   "zh_TW": "影片匯入未完成。",
+   "ja": "動画の読み込みが完了しませんでした。",
+   "ko": "동영상 가져오기가 끝나지 않았습니다."
+  },
+  "The video importer is busy. Try again in a moment.": {
+   "es": "El importador de videos está ocupado. Inténtalo en un momento.",
+   "pt": "O importador de vídeos está ocupado. Tente de novo em instantes.",
+   "zh_TW": "影片匯入功能忙碌中，請稍後再試。",
+   "ja": "動画の読み込み中です。少し待ってからもう一度試してください。",
+   "ko": "동영상 가져오기가 사용 중입니다. 잠시 후 다시 시도하세요."
+  },
+  "No dancer found. Use a video with one person, seen from head to toe.": {
+   "es": "No se encontró a nadie bailando. Usa un video con una sola persona, vista de pies a cabeza.",
+   "pt": "Nenhum dançarino encontrado. Use um vídeo com uma só pessoa, da cabeça aos pés.",
+   "zh_TW": "找不到舞者。請使用只有一個人、從頭到腳都看得到的影片。",
+   "ja": "ダンサーが見つかりません。1人の全身が映っている動画を使ってください。",
+   "ko": "댄서를 찾지 못했습니다. 한 사람이 머리부터 발끝까지 보이는 동영상을 사용하세요."
+  },
+  "Ready": {
+   "es": "Listo",
+   "pt": "Pronto",
+   "zh_TW": "預備",
+   "ja": "レディ",
+   "ko": "준비"
+  },
+  "Stand tall, arms relaxed": {
+   "es": "De pie, brazos relajados",
+   "pt": "Em pé, braços relaxados",
+   "zh_TW": "站直，手臂放鬆",
+   "ja": "まっすぐ立って腕は楽に",
+   "ko": "똑바로 서서 팔에 힘 빼기"
+  },
+  "Star T": {
+   "es": "Estrella T",
+   "pt": "Estrela T",
+   "zh_TW": "T 字星",
+   "ja": "スターT",
+   "ko": "스타 T"
+  },
+  "Arms straight out to the sides": {
+   "es": "Brazos rectos a los lados",
+   "pt": "Braços retos para os lados",
+   "zh_TW": "雙臂向兩側伸直",
+   "ja": "両腕を真横に伸ばす",
+   "ko": "양팔을 옆으로 쭉 뻗기"
+  },
+  "Victory V": {
+   "es": "V de victoria",
+   "pt": "V de vitória",
+   "zh_TW": "勝利 V",
+   "ja": "ビクトリーV",
+   "ko": "빅토리 V"
+  },
+  "Both arms up in a V": {
+   "es": "Los dos brazos arriba en V",
+   "pt": "Os dois braços para cima em V",
+   "zh_TW": "雙臂向上比 V",
+   "ja": "両腕を上げてV字に",
+   "ko": "양팔을 V자로 올리기"
+  },
+  "Reach the Sky": {
+   "es": "Toca el cielo",
+   "pt": "Alcance o céu",
+   "zh_TW": "伸向天空",
+   "ja": "空へ伸ばす",
+   "ko": "하늘로 쭉"
+  },
+  "Both arms straight up": {
+   "es": "Los dos brazos rectos arriba",
+   "pt": "Os dois braços retos para cima",
+   "zh_TW": "雙臂垂直向上",
+   "ja": "両腕をまっすぐ上へ",
+   "ko": "양팔을 위로 쭉 뻗기"
+  },
+  "Idol Stance": {
+   "es": "Pose de idol",
+   "pt": "Pose de idol",
+   "zh_TW": "偶像站姿",
+   "ja": "アイドル立ち",
+   "ko": "아이돌 자세"
+  },
+  "Hands on your hips": {
+   "es": "Manos en la cintura",
+   "pt": "Mãos na cintura",
+   "zh_TW": "雙手叉腰",
+   "ja": "両手を腰に",
+   "ko": "양손을 허리에"
+  },
+  "Goal Post": {
+   "es": "Portería",
+   "pt": "Trave",
+   "zh_TW": "球門",
+   "ja": "ゴールポスト",
+   "ko": "골대"
+  },
+  "Elbows out, hands up": {
+   "es": "Codos afuera, manos arriba",
+   "pt": "Cotovelos abertos, mãos para cima",
+   "zh_TW": "手肘向外，手朝上",
+   "ja": "ひじを張って手は上",
+   "ko": "팔꿈치는 옆, 손은 위로"
+  },
+  "Diagonal Left": {
+   "es": "Diagonal izquierda",
+   "pt": "Diagonal esquerda",
+   "zh_TW": "左斜線",
+   "ja": "ななめ左",
+   "ko": "왼쪽 대각선"
+  },
+  "Diagonal Right": {
+   "es": "Diagonal derecha",
+   "pt": "Diagonal direita",
+   "zh_TW": "右斜線",
+   "ja": "ななめ右",
+   "ko": "오른쪽 대각선"
+  },
+  "Hello Left": {
+   "es": "Hola izquierda",
+   "pt": "Olá esquerda",
+   "zh_TW": "左手打招呼",
+   "ja": "左手でハロー",
+   "ko": "왼손 인사"
+  },
+  "Hello Right": {
+   "es": "Hola derecha",
+   "pt": "Olá direita",
+   "zh_TW": "右手打招呼",
+   "ja": "右手でハロー",
+   "ko": "오른손 인사"
+  },
+  "Point Up Left": {
+   "es": "Señala arriba izq.",
+   "pt": "Aponte acima esq.",
+   "zh_TW": "左上指",
+   "ja": "左上ポイント",
+   "ko": "왼쪽 위 포인트"
+  },
+  "Point Up Right": {
+   "es": "Señala arriba der.",
+   "pt": "Aponte acima dir.",
+   "zh_TW": "右上指",
+   "ja": "右上ポイント",
+   "ko": "오른쪽 위 포인트"
+  },
+  "Big Heart": {
+   "es": "Corazón grande",
+   "pt": "Coração grande",
+   "zh_TW": "大愛心",
+   "ja": "大きなハート",
+   "ko": "큰 하트"
+  },
+  "Make a heart over your head with both arms": {
+   "es": "Haz un corazón sobre la cabeza con los brazos",
+   "pt": "Faça um coração sobre a cabeça com os braços",
+   "zh_TW": "雙臂在頭上比愛心",
+   "ja": "両腕で頭の上にハートを作る",
+   "ko": "두 팔로 머리 위에 하트 만들기"
+  },
+  "Cactus Down": {
+   "es": "Cactus abajo",
+   "pt": "Cacto para baixo",
+   "zh_TW": "倒仙人掌",
+   "ja": "下向きサボテン",
+   "ko": "아래 선인장"
+  },
+  "Elbows out, hands down": {
+   "es": "Codos afuera, manos abajo",
+   "pt": "Cotovelos abertos, mãos para baixo",
+   "zh_TW": "手肘向外，手朝下",
+   "ja": "ひじを張って手は下",
+   "ko": "팔꿈치는 옆, 손은 아래로"
+  },
+  "Disco Left": {
+   "es": "Disco izquierda",
+   "pt": "Disco esquerda",
+   "zh_TW": "左迪斯可",
+   "ja": "ディスコ左",
+   "ko": "디스코 왼쪽"
+  },
+  "Disco Right": {
+   "es": "Disco derecha",
+   "pt": "Disco direita",
+   "zh_TW": "右迪斯可",
+   "ja": "ディスコ右",
+   "ko": "디스코 오른쪽"
+  },
+  "Side Bend Left": {
+   "es": "Flexión izquierda",
+   "pt": "Flexão esquerda",
+   "zh_TW": "左側彎",
+   "ja": "左サイドベンド",
+   "ko": "왼쪽 옆구리"
+  },
+  "Side Bend Right": {
+   "es": "Flexión derecha",
+   "pt": "Flexão direita",
+   "zh_TW": "右側彎",
+   "ja": "右サイドベンド",
+   "ko": "오른쪽 옆구리"
+  },
+  "Both Point Left": {
+   "es": "Ambos a la izquierda",
+   "pt": "Ambos à esquerda",
+   "zh_TW": "雙手指左",
+   "ja": "両手で左",
+   "ko": "두 손 왼쪽"
+  },
+  "Both Point Right": {
+   "es": "Ambos a la derecha",
+   "pt": "Ambos à direita",
+   "zh_TW": "雙手指右",
+   "ja": "両手で右",
+   "ko": "두 손 오른쪽"
+  },
+  "Superstar": {
+   "es": "Superestrella",
+   "pt": "Superestrela",
+   "zh_TW": "超級巨星",
+   "ja": "スーパースター",
+   "ko": "슈퍼스타"
+  },
+  "Arms up in a V, feet wide apart": {
+   "es": "Brazos en V, pies separados",
+   "pt": "Braços em V, pés afastados",
+   "zh_TW": "雙臂比 V，雙腳張開",
+   "ja": "両腕はV字、足は大きく開く",
+   "ko": "양팔은 V자, 발은 넓게"
+  },
+  "Power Squat": {
+   "es": "Sentadilla",
+   "pt": "Agachamento",
+   "zh_TW": "力量深蹲",
+   "ja": "パワースクワット",
+   "ko": "파워 스쿼트"
+  },
+  "Knees bent and wide, arms out": {
+   "es": "Rodillas dobladas y abiertas, brazos afuera",
+   "pt": "Joelhos dobrados e abertos, braços para fora",
+   "zh_TW": "屈膝張開，雙臂平舉",
+   "ja": "ひざを曲げて開き、腕は横へ",
+   "ko": "무릎 굽혀 벌리고 팔은 옆으로"
+  },
+  "Side Lunge Left": {
+   "es": "Zancada izquierda",
+   "pt": "Avanço esquerda",
+   "zh_TW": "左側弓步",
+   "ja": "左サイドランジ",
+   "ko": "왼쪽 런지"
+  },
+  "Side Lunge Right": {
+   "es": "Zancada derecha",
+   "pt": "Avanço direita",
+   "zh_TW": "右側弓步",
+   "ja": "右サイドランジ",
+   "ko": "오른쪽 런지"
+  },
+  "X Block": {
+   "es": "Bloqueo X",
+   "pt": "Bloqueio X",
+   "zh_TW": "X 防禦",
+   "ja": "Xブロック",
+   "ko": "X 블록"
+  },
+  "Cross your arms over your head": {
+   "es": "Cruza los brazos sobre la cabeza",
+   "pt": "Cruze os braços sobre a cabeça",
+   "zh_TW": "雙臂在頭上交叉",
+   "ja": "頭の上で腕を交差",
+   "ko": "머리 위로 팔 교차하기"
+  },
+  "Knee Lift Left": {
+   "es": "Rodilla izquierda",
+   "pt": "Joelho esquerdo",
+   "zh_TW": "左抬膝",
+   "ja": "左ひざ上げ",
+   "ko": "왼쪽 무릎 올리기"
+  },
+  "Knee Lift Right": {
+   "es": "Rodilla derecha",
+   "pt": "Joelho direito",
+   "zh_TW": "右抬膝",
+   "ja": "右ひざ上げ",
+   "ko": "오른쪽 무릎 올리기"
+  },
+  "Side Kick Left": {
+   "es": "Patada izquierda",
+   "pt": "Chute esquerdo",
+   "zh_TW": "左側踢",
+   "ja": "左サイドキック",
+   "ko": "왼쪽 사이드킥"
+  },
+  "Side Kick Right": {
+   "es": "Patada derecha",
+   "pt": "Chute direito",
+   "zh_TW": "右側踢",
+   "ja": "右サイドキック",
+   "ko": "오른쪽 사이드킥"
+  },
+  "Flamingo Left": {
+   "es": "Flamenco izquierdo",
+   "pt": "Flamingo esquerdo",
+   "zh_TW": "左紅鶴",
+   "ja": "フラミンゴ左",
+   "ko": "왼쪽 플라밍고"
+  },
+  "Flamingo Right": {
+   "es": "Flamenco derecho",
+   "pt": "Flamingo direito",
+   "zh_TW": "右紅鶴",
+   "ja": "フラミンゴ右",
+   "ko": "오른쪽 플라밍고"
+  },
+  "Left arm up, right arm down: one straight line": {
+   "es": "Brazo izquierdo arriba, derecho abajo: una línea recta",
+   "pt": "Braço esquerdo para cima, direito para baixo: uma linha reta",
+   "zh_TW": "左臂向上、右臂向下，成一直線",
+   "ja": "左腕は上、右腕は下で一直線",
+   "ko": "왼팔은 위, 오른팔은 아래로 일직선"
+  },
+  "Left elbow out, left hand up": {
+   "es": "Codo izquierdo afuera, mano izquierda arriba",
+   "pt": "Cotovelo esquerdo aberto, mão esquerda para cima",
+   "zh_TW": "左手肘向外，左手朝上",
+   "ja": "左ひじを張って左手を上",
+   "ko": "왼 팔꿈치는 옆, 왼손은 위로"
+  },
+  "Left arm up high, right hand on hip": {
+   "es": "Brazo izquierdo arriba, mano derecha en la cintura",
+   "pt": "Braço esquerdo no alto, mão direita na cintura",
+   "zh_TW": "左臂高舉，右手叉腰",
+   "ja": "左腕を高く、右手は腰に",
+   "ko": "왼팔은 높이, 오른손은 허리에"
+  },
+  "Left arm up, right arm points down across your body": {
+   "es": "Brazo izquierdo arriba, el derecho cruza hacia abajo",
+   "pt": "Braço esquerdo para cima, o direito cruza para baixo",
+   "zh_TW": "左臂向上，右臂斜指身體下方",
+   "ja": "左腕は上、右腕は体の前で斜め下へ",
+   "ko": "왼팔은 위, 오른팔은 몸을 가로질러 아래로"
+  },
+  "Lean left, right arm over your head": {
+   "es": "Inclínate a la izquierda, brazo derecho sobre la cabeza",
+   "pt": "Incline à esquerda, braço direito sobre a cabeça",
+   "zh_TW": "向左傾，右臂舉過頭",
+   "ja": "左に傾けて右腕を頭の上へ",
+   "ko": "왼쪽으로 기울이고 오른팔은 머리 위로"
+  },
+  "Both arms point to the left": {
+   "es": "Los dos brazos señalan a la izquierda",
+   "pt": "Os dois braços apontam para a esquerda",
+   "zh_TW": "雙臂指向左邊",
+   "ja": "両腕で左を指す",
+   "ko": "두 팔로 왼쪽 가리키기"
+  },
+  "Step wide to the left, arms out": {
+   "es": "Paso amplio a la izquierda, brazos afuera",
+   "pt": "Passo largo à esquerda, braços abertos",
+   "zh_TW": "向左跨大步，雙臂張開",
+   "ja": "左へ大きく踏み出し、腕は横へ",
+   "ko": "왼쪽으로 크게 딛고 팔은 옆으로"
+  },
+  "Lift your left knee out to the side, arms up": {
+   "es": "Sube la rodilla izquierda hacia un lado, brazos arriba",
+   "pt": "Levante o joelho esquerdo para o lado, braços para cima",
+   "zh_TW": "左膝向側邊抬起，雙臂向上",
+   "ja": "左ひざを横に上げて、腕は上へ",
+   "ko": "왼 무릎을 옆으로 올리고 팔은 위로"
+  },
+  "Kick your left leg out to the side": {
+   "es": "Patea con la pierna izquierda hacia un lado",
+   "pt": "Chute com a perna esquerda para o lado",
+   "zh_TW": "左腿向側邊踢出",
+   "ja": "左脚を横にキック",
+   "ko": "왼다리를 옆으로 차기"
+  },
+  "Stand on your right leg, left foot up behind your knee, arms in a V": {
+   "es": "De pie sobre la pierna derecha, pie izquierdo tras la rodilla, brazos en V",
+   "pt": "Fique na perna direita, pé esquerdo atrás do joelho, braços em V",
+   "zh_TW": "右腳站立，左腳抬到膝蓋後方，雙臂比 V",
+   "ja": "右脚で立ち、左足をひざの後ろへ、腕はV字",
+   "ko": "오른다리로 서서 왼발은 무릎 뒤로, 팔은 V자"
+  },
+  "Right arm up, left arm down: one straight line": {
+   "es": "Brazo derecho arriba, izquierdo abajo: una línea recta",
+   "pt": "Braço direito para cima, esquerdo para baixo: uma linha reta",
+   "zh_TW": "右臂向上、左臂向下，成一直線",
+   "ja": "右腕は上、左腕は下で一直線",
+   "ko": "오른팔은 위, 왼팔은 아래로 일직선"
+  },
+  "Right elbow out, right hand up": {
+   "es": "Codo derecho afuera, mano derecha arriba",
+   "pt": "Cotovelo direito aberto, mão direita para cima",
+   "zh_TW": "右手肘向外，右手朝上",
+   "ja": "右ひじを張って右手を上",
+   "ko": "오른 팔꿈치는 옆, 오른손은 위로"
+  },
+  "Right arm up high, left hand on hip": {
+   "es": "Brazo derecho arriba, mano izquierda en la cintura",
+   "pt": "Braço direito no alto, mão esquerda na cintura",
+   "zh_TW": "右臂高舉，左手叉腰",
+   "ja": "右腕を高く、左手は腰に",
+   "ko": "오른팔은 높이, 왼손은 허리에"
+  },
+  "Right arm up, left arm points down across your body": {
+   "es": "Brazo derecho arriba, el izquierdo cruza hacia abajo",
+   "pt": "Braço direito para cima, o esquerdo cruza para baixo",
+   "zh_TW": "右臂向上，左臂斜指身體下方",
+   "ja": "右腕は上、左腕は体の前で斜め下へ",
+   "ko": "오른팔은 위, 왼팔은 몸을 가로질러 아래로"
+  },
+  "Lean right, left arm over your head": {
+   "es": "Inclínate a la derecha, brazo izquierdo sobre la cabeza",
+   "pt": "Incline à direita, braço esquerdo sobre a cabeça",
+   "zh_TW": "向右傾，左臂舉過頭",
+   "ja": "右に傾けて左腕を頭の上へ",
+   "ko": "오른쪽으로 기울이고 왼팔은 머리 위로"
+  },
+  "Both arms point to the right": {
+   "es": "Los dos brazos señalan a la derecha",
+   "pt": "Os dois braços apontam para a direita",
+   "zh_TW": "雙臂指向右邊",
+   "ja": "両腕で右を指す",
+   "ko": "두 팔로 오른쪽 가리키기"
+  },
+  "Step wide to the right, arms out": {
+   "es": "Paso amplio a la derecha, brazos afuera",
+   "pt": "Passo largo à direita, braços abertos",
+   "zh_TW": "向右跨大步，雙臂張開",
+   "ja": "右へ大きく踏み出し、腕は横へ",
+   "ko": "오른쪽으로 크게 딛고 팔은 옆으로"
+  },
+  "Lift your right knee out to the side, arms up": {
+   "es": "Sube la rodilla derecha hacia un lado, brazos arriba",
+   "pt": "Levante o joelho direito para o lado, braços para cima",
+   "zh_TW": "右膝向側邊抬起，雙臂向上",
+   "ja": "右ひざを横に上げて、腕は上へ",
+   "ko": "오른 무릎을 옆으로 올리고 팔은 위로"
+  },
+  "Kick your right leg out to the side": {
+   "es": "Patea con la pierna derecha hacia un lado",
+   "pt": "Chute com a perna direita para o lado",
+   "zh_TW": "右腿向側邊踢出",
+   "ja": "右脚を横にキック",
+   "ko": "오른다리를 옆으로 차기"
+  },
+  "Stand on your left leg, right foot up behind your knee, arms in a V": {
+   "es": "De pie sobre la pierna izquierda, pie derecho tras la rodilla, brazos en V",
+   "pt": "Fique na perna esquerda, pé direito atrás do joelho, braços em V",
+   "zh_TW": "左腳站立，右腳抬到膝蓋後方，雙臂比 V",
+   "ja": "左脚で立ち、右足をひざの後ろへ、腕はV字",
+   "ko": "왼다리로 서서 오른발은 무릎 뒤로, 팔은 V자"
+  }
+ }
+}

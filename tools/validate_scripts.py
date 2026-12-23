@@ -12,6 +12,8 @@
   A007  Engine.get_singleton() without Engine.has_singleton()
   A008  editor-only class in a script that ships with the game
   A009  _process() or _physics_process() that reads or writes files every frame       (warning)
+  A011  ads used anywhere except the files in validation_rules.json "ads_only_in", or an ad call
+        outside a button handler
   A010  --apk: a game script, scene or data file is missing from the APK
 
 Usage:
@@ -44,6 +46,7 @@ PC_PATH = re.compile(r'"(?:/home/|/Users/|/tmp/|/mnt/|[A-Za-z]:[\\/])')
 EDITOR_ONLY = re.compile(r"\b(EditorInterface|EditorPlugin|EditorScript|EditorFileDialog|EditorExportPlugin"
                          r"|EditorSettings|EditorUndoRedoManager|EditorFileSystem)\b")
 FILE_IO = re.compile(r"\b(?:FileAccess\.(?:open|get_file_as_\w+)|DirAccess\.\w+|ResourceSaver\.save)\s*\(")
+ADS = re.compile(r"\b(?:AdService|AdMob|MobileAds|InterstitialAd|RewardedAd|AdView)\b")
 FUNC = re.compile(r"^(?:static\s+)?func\s+(\w+)")
 
 
@@ -166,6 +169,22 @@ def check_script(project: GodotProject, rel: str, export: ExportFilter, report: 
             report.error("A007", rel, n, "Engine.get_singleton() without has_singleton(): fails where the plugin is missing")
 
 
+def check_ads(project: GodotProject, scripts: list[str], report: Report) -> None:
+    """Ads may only appear when the player asks for them."""
+    allowed = project.rules.get("ads_only_in")
+    if allowed is None:
+        return
+    for rel in scripts:
+        for name, lines in functions(code_lines(project.read(rel))):
+            for n, line in lines:
+                if not ADS.search(line) or "class_name AdService" in line:
+                    continue
+                if rel not in allowed:
+                    report.error("A011", rel, n, "ads may only be shown by the Watch Ads button in the main menu")
+                elif not rel.endswith("ad_service.gd") and not re.match(r"_on_\w+_pressed$", name):
+                    report.error("A011", rel, n, f"ad call in {name or 'the script body'}(): only a button press may show an ad")
+
+
 def check_apk(project: GodotProject, apk: Apk, export: ExportFilter, report: Report) -> None:
     wanted = set(shipped_scripts(project, export))
     wanted |= {f for f in project.files_with_ext(".tscn", ".tres") if not f.startswith(("addons/", "android"))
@@ -193,6 +212,7 @@ def validate_scripts(project: GodotProject, report: Report, apk: Optional[Apk] =
     scripts = shipped_scripts(project, export)
     for rel in scripts:
         check_script(project, rel, export, report)
+    check_ads(project, scripts, report)
     report.info("A000", "", 0, f"{len(scripts)} scripts checked")
     if apk:
         check_apk(project, apk, export, report)

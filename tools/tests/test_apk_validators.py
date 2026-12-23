@@ -11,6 +11,7 @@ import os
 import re
 import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -25,6 +26,7 @@ import validate_bones  # noqa: E402
 from apk_tools import Apk, elf_page_size, manifest_strings  # noqa: E402
 from godot_files import GodotProject, Report  # noqa: E402
 from validate_camera import CameraValidator  # noqa: E402
+from validate_languages import validate_languages  # noqa: E402
 from validate_screens import check_screens  # noqa: E402
 from validate_scripts import validate_scripts  # noqa: E402
 
@@ -99,6 +101,14 @@ class ScriptTests(Base):
         self.check('func f():\n\tEngine.get_singleton("IdolPose")\n', "A007")
         self.check('func f():\n\tEditorInterface.get_base_control()\n', "A008")
         self.check('func _process(_d):\n\tFileAccess.open("user://log", FileAccess.READ)\n', "A009")
+
+    def test_ads_only_from_the_button(self):
+        self.write("tools/validation_rules.json", '{"ads_only_in": ["menu.gd"]}')
+        self.write("menu.gd", "extends Node\nfunc _on_watch_pressed():\n\tAdService.show_ad()\n")
+        self.check("extends Node\n")
+        self.check("extends Node\nfunc _on_x_pressed():\n\tAdService.show_ad()\n", "A011")
+        self.write("menu.gd", "extends Node\nfunc _ready():\n\tAdService.show_ad()\n")
+        self.check("extends Node\n", "A011")
 
     def test_apk_content(self):
         self.write("project.godot", "config_version=5\n")
@@ -216,6 +226,31 @@ class BoneTests(Base):
         self.assert_codes(run(), "B001", "B002")
 
 
+class LanguageTests(Base):
+    def check(self, *codes: str, script="", ja="%d てん https://a.b/c", **row) -> None:
+        self.write("project.godot", "config_version=5\n")
+        shutil.rmtree(self.root / "assets", ignore_errors=True)
+        self.copy("assets/fonts/idb_ja.ttf")
+        key = "%d points https://a.b/c"
+        self.write("data/translations.json", json.dumps({
+            "languages": [{"code": "en", "name": "English"}, {"code": "ja", "name": "日本語", "font": "res://assets/fonts/idb_ja.ttf"}],
+            "keep_english": ["PERFECT"], "strings": {key: {"ja": ja}}}))
+        self.write("a.gd", f'extends Label\nfunc f():\n\ttext = tr("{key}") % 3\n{script}')
+        report = Report()
+        validate_languages(GodotProject(self.root), report)
+        self.assert_codes(report, *codes)
+
+    def test_languages(self):
+        self.check()
+        self.check("T001", ja="")
+        self.check("T002", script='\tself.text = "Hello there"\n')
+        self.check(script='\tself.text = "PERFECT"\n')
+        self.check("T003", ja="%s てん https://a.b/c")
+        self.check("T004", ja="%d 龘 https://a.b/c")
+        self.check("T006", "T002", script='\tself.text = "Won %d" % 3\n')
+        self.check("T008", ja="%d てん https://a.b/d")
+
+
 class ApkTests(Base):
     def test_binary_formats(self):
         words = ["android.permission.CAMERA", "é"]
@@ -251,6 +286,7 @@ class RepositoryTests(unittest.TestCase):
         CameraValidator(project, report).run(None)
         validate_bones.check_body(project, report)
         validate_bones.check_poses(project, report)
+        validate_languages(project, report)
         self.assertEqual([i for i in report.issues if i.severity == "error"], [])
 
 
@@ -264,7 +300,9 @@ class EngineChecksScreens(Base):
         self.write("scenes/settings.tscn", '[gd_scene format=3]\n\n[node name="Root" type="Control"]\n\n'
                    '[node name="Wide" type="Button" parent="."]\noffset_right = 900.0\noffset_bottom = 80.0\n\n'
                    '[node name="Tiny" type="Button" parent="."]\noffset_top = 200.0\noffset_right = 30.0\noffset_bottom = 230.0\n')
-        self.copy("tools/layout_check.gd")
+        self.copy("tools/layout_check.gd", "scripts/core/i18n.gd", "scripts/ui/message_box.gd", "scenes/components/message_box.tscn")
+        self.write("data/translations.json", '{"languages": [{"code": "en", "name": "English"}], "strings": {}}')
+        subprocess.run([os.environ["GODOT"], "--headless", "--path", str(self.root), "--import"], capture_output=True, timeout=60)
         report = Report()
         check_screens(os.environ["GODOT"], self.root, report)
         self.assert_codes(report, "L001", "L002")

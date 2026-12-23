@@ -34,10 +34,10 @@ static func import_text(text: String, library: PoseLibrary) -> Dictionary:
 		return {"error": "That file is too big."}
 	var json := JSON.new()
 	if json.parse(text) != OK or typeof(json.data) != TYPE_DICTIONARY:
-		return {"error": "That isn't a dance file (*%s)." % EXTENSION}
+		return {"error": I18n.t("That isn't a dance file (*%s).") % EXTENSION}
 	var d: Dictionary = json.data
 	if str(d.get("format", "")) != FORMAT:
-		return {"error": "That isn't a dance file (*%s)." % EXTENSION}
+		return {"error": I18n.t("That isn't a dance file (*%s).") % EXTENSION}
 	if number(d.get("version"), 0.0, 0.0, 1000.0) > VERSION:
 		return {"error": "This dance file needs a newer version of the game."}
 	var track: BoneTrack = null

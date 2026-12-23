@@ -26,7 +26,7 @@ var _received := 0
 
 
 func provider_name() -> String:
-	return "Webcam bridge (UDP %d)" % port
+	return tr("Webcam bridge (UDP %d)") % port
 
 
 func start() -> void:
@@ -35,9 +35,9 @@ func start() -> void:
 	var err := _udp.bind(port, bind_address)
 	_bound = err == OK
 	if _bound:
-		_set_status("Waiting for tools/pose_bridge.py on port %d..." % port)
+		_set_status(tr("Waiting for tools/pose_bridge.py on port %d...") % port)
 	else:
-		_set_status("Can't listen on UDP port %d (error %d)" % [port, err])
+		_set_status(tr("Can't listen on UDP port %d (error %d)") % [port, err])
 	_update_preview_socket()
 
 

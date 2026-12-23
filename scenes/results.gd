@@ -28,7 +28,7 @@ func _ready() -> void:
 	if GameState.best_moment_image != null:
 		snapshot.texture = ImageTexture.create_from_image(GameState.best_moment_image)
 		snapshot.visible = true
-	score_label.text = "%s\n%d pts  (%d%%)" % [GameState.current_player_name(), int(r["score"]), roundi(float(r["ratio"]) * 100.0)]
+	score_label.text = GameState.current_player_name() + "\n" + tr("%d pts  (%d%%)") % [int(r["score"]), roundi(float(r["ratio"]) * 100.0)]
 	stats_label.text = _stats_text(r)
 	battle_label.text = _battle_text(r)
 	code_edit.text = GameState.make_challenge_code(int(r["score"]))
@@ -36,7 +36,7 @@ func _ready() -> void:
 	$Margin/VBox/CodeTitle.visible = not code_edit.text.is_empty()
 	$Margin/VBox/CodeRow.visible = not code_edit.text.is_empty()
 	if GameState.has_next_player():
-		next_button.text = "Next: %s" % GameState.players[GameState.current_player + 1]["name"]
+		next_button.text = tr("Next: %s") % GameState.players[GameState.current_player + 1]["name"]
 	elif GameState.mode == GameState.Mode.LOCAL_BATTLE:
 		next_button.text = "Rematch"
 	else:
@@ -56,7 +56,7 @@ func _setup_video() -> void:
 		await get_tree().create_timer(RECORD_TAIL_SECONDS).timeout
 		rec.stop()
 	elif not rec.last_error.is_empty():
-		_show_video_text("No video: %s" % rec.last_error)
+		_show_video_text(tr("No video: %s") % tr(rec.last_error))
 
 
 func _exit_tree() -> void:
@@ -66,9 +66,9 @@ func _exit_tree() -> void:
 func _on_recorder_state(state: String, detail: String) -> void:
 	match state:
 		"saved":
-			_show_video_text("Video saved to %s" % detail.get_base_dir())
+			_show_video_text(tr("Video saved to %s") % detail.get_base_dir())
 		"error":
-			_show_video_text("No video: %s" % detail)
+			_show_video_text(tr("No video: %s") % tr(detail))
 
 
 func _show_video_text(text: String) -> void:
@@ -86,18 +86,18 @@ func _stats_text(r: Dictionary) -> String:
 	var lines := PackedStringArray()
 	lines.append("PERFECT %d    GREAT %d" % [counts[0], counts[1]])
 	lines.append("GOOD %d    MISS %d" % [counts[2], counts[3]])
-	lines.append("Max combo: %d / %d" % [int(r["max_combo"]), int(r["moves"])])
+	lines.append(tr("Max combo: %d / %d") % [int(r["max_combo"]), int(r["moves"])])
 	var weakest := int(r["weakest_limb"])
 	if weakest >= 0:
 		var limbs: PackedFloat32Array = r["limb_averages"]
 		if limbs[weakest] < 0.9:
-			lines.append("Practice: %s (%d%%)" % [Body.LIMB_NAMES[weakest], roundi(limbs[weakest] * 100.0)])
+			lines.append(tr("Practice: %s (%d%%)") % [tr(Body.LIMB_NAMES[weakest]), roundi(limbs[weakest] * 100.0)])
 		else:
-			lines.append("Every limb on point!")
+			lines.append(tr("Every limb on point!"))
 	if r.get("demo", false):
-		lines.append("(Demo dancer - no camera connected)")
+		lines.append(tr("(Demo dancer - no camera connected)"))
 	elif r.get("live_camera", false):
-		lines.append("Danced live on camera!")
+		lines.append(tr("Danced live on camera!"))
 	return "\n".join(lines)
 
 
@@ -109,12 +109,12 @@ func _battle_text(r: Dictionary) -> String:
 				return ""
 			var mine := int(r["score"])
 			var theirs := int(rival["score"])
-			var verdict := "YOU WIN!" if mine > theirs else ("DRAW!" if mine == theirs else "CPU Idol wins - try again!")
-			return "You %d  vs  CPU Idol %d\n%s" % [mine, theirs, verdict]
+			var verdict := tr("YOU WIN!") if mine > theirs else (tr("DRAW!") if mine == theirs else tr("CPU Idol wins - try again!"))
+			return tr("You %d  vs  CPU Idol %d") % [mine, theirs] + "\n" + verdict
 		GameState.Mode.CHALLENGE:
 			var target := int(GameState.challenge.get("score", 0))
 			var diff := int(r["score"]) - target
-			return ("Challenge beaten by %d points!" % diff) if diff > 0 else ("%d points short. Try again!" % -diff)
+			return (tr("Challenge beaten by %d points!") % diff) if diff > 0 else (tr("%d points short. Try again!") % -diff)
 		GameState.Mode.LOCAL_BATTLE:
 			var lines := PackedStringArray()
 			var standings := GameState.standings()
@@ -122,7 +122,7 @@ func _battle_text(r: Dictionary) -> String:
 				var p: Dictionary = standings[i]
 				lines.append("%d. %s  %d" % [i + 1, p["name"], int(p["results"]["score"])])
 			if not GameState.has_next_player() and not standings.is_empty():
-				lines.insert(0, "%s WINS THE BATTLE!" % standings[0]["name"])
+				lines.insert(0, tr("%s WINS THE BATTLE!") % standings[0]["name"])
 			return "\n".join(lines)
 	return ""
 

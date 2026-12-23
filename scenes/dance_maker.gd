@@ -11,7 +11,7 @@ const EDITOR_CARD_SCALE := 0.75
 const MARGINS := Vector4(24, 28, 24, 24)
 const FRESH_POSE_MSEC := 500
 const MIN_RECORDED_FRAMES := 30
-const VIDEO_FILTER := "*.mp4, *.m4v, *.mov, *.webm, *.mkv ; Videos"
+const VIDEO_FILTER := "*.mp4, *.m4v, *.mov, *.webm, *.mkv ; "
 
 enum Countdown { NONE, CAPTURE, RECORD }
 
@@ -188,7 +188,7 @@ func _process(delta: float) -> void:
 	for c in pose_grid.get_children():
 		if c is PoseButton:
 			c.selected = str(c.pose.get("id", "")) == here_id
-	time_label.text = "%d:%04.1f  beat %s" % [int(maxf(cursor, 0.0) / 60.0), fmod(maxf(cursor, 0.0), 60.0), String.num(beat, 1)]
+	time_label.text = tr("%d:%04.1f  beat %s") % [int(maxf(cursor, 0.0) / 60.0), fmod(maxf(cursor, 0.0), 60.0), String.num(beat, 1)]
 
 
 func _camera_frame() -> PoseFrame:
@@ -213,7 +213,7 @@ func _update_pose_view() -> void:
 	var pose := library.get_pose(str(chart.moves[i]["pose"])) if i >= 0 else {}
 	var angles: PackedFloat32Array = pose["angles"] if not pose.is_empty() else Body.standing_angles()
 	pose_view.set_frame(PoseFrame.from_angles(angles, Vector2(0.5, 0.6), 0.15, 0.0))
-	pose_caption.text = str(pose.get("name", ""))
+	pose_caption.text = I18n.numbered(str(pose.get("name", "")))
 
 
 func current_beat() -> float:
@@ -256,7 +256,7 @@ func _place(pose_id: String) -> void:
 	chart.set_move(beat, pose_id)
 	_auto_filled = false
 	_changed()
-	status_label.text = "%s on beat %s" % [library.get_pose(pose_id).get("name", pose_id), String.num(beat, 1)]
+	status_label.text = tr("%s on beat %s") % [I18n.numbered(str(library.get_pose(pose_id).get("name", pose_id))), String.num(beat, 1)]
 
 
 func _on_play_button_pressed() -> void:
@@ -318,14 +318,14 @@ func _on_tap_button_down() -> void:
 		_taps.remove_at(0)
 	var tempo := Choreography.tempo_from_taps(_taps)
 	if tempo.is_empty():
-		status_label.text = "Keep tapping on the beat... (%d)" % _taps.size()
+		status_label.text = tr("Keep tapping on the beat... (%d)") % _taps.size()
 		return
 	chart.bpm = float(tempo["bpm"])
 	chart.offset = float(tempo["offset"])
 	bpm_stepper.set_value_no_signal(chart.bpm)
 	offset_stepper.set_value_no_signal(chart.offset)
 	_tempo_changed()
-	status_label.text = "Tempo: %s BPM from %d taps" % [str(tempo["bpm"]), _taps.size()]
+	status_label.text = tr("Tempo: %s BPM from %d taps") % [str(tempo["bpm"]), _taps.size()]
 
 
 func _on_speed_slider_value_changed(value: float) -> void:
@@ -336,7 +336,7 @@ func _on_speed_slider_value_changed(value: float) -> void:
 
 
 func _update_speed_label() -> void:
-	speed_label.text = "Card speed %.1fx" % (speed_slider.value / 100.0)
+	speed_label.text = tr("Card speed %.1fx") % (speed_slider.value / 100.0)
 
 
 func _on_delete_button_pressed() -> void:
@@ -344,9 +344,9 @@ func _on_delete_button_pressed() -> void:
 	if chart.remove_move(beat):
 		_auto_filled = false
 		_changed()
-		status_label.text = "Removed the pose on beat %s" % String.num(beat, 1)
+		status_label.text = tr("Removed the pose on beat %s") % String.num(beat, 1)
 	else:
-		status_label.text = "There's no pose on beat %s." % String.num(beat, 1)
+		status_label.text = tr("There's no pose on beat %s.") % String.num(beat, 1)
 
 
 func _on_clear_button_pressed() -> void:
@@ -446,7 +446,7 @@ func _start_countdown(kind: Countdown, text: String) -> void:
 
 func _run_countdown(delta: float) -> void:
 	_countdown_left -= delta
-	var text := "Get ready... %d" % ceili(maxf(_countdown_left, 0.0))
+	var text := tr("Get ready... %d") % ceili(maxf(_countdown_left, 0.0))
 	if _countdown == Countdown.CAPTURE:
 		capture_button.text = text
 	else:
@@ -508,7 +508,7 @@ func _finish_recording() -> void:
 		status_label.text = "Too short, or your body wasn't seen. Nothing was changed."
 		return
 	track.clean()
-	_use_track(track, "Recorded %d s" % roundi(track.end_time() - track.start_time()))
+	_use_track(track, tr("Recorded %d s") % roundi(track.end_time() - track.start_time()))
 
 
 # --- Whole dances: bones, files and videos --------------------------------------
@@ -523,7 +523,7 @@ func _use_track(track: BoneTrack, what: String) -> void:
 	_fill_from_bones(BoneTrack.comfortable_step(chart.bpm))
 	cursor = clampf(float(chart.moves[0]["time"]) if not chart.moves.is_empty() else 0.0, 0.0, length)
 	_changed()
-	status_label.text = "%s: %d pose cards. Press Play to check them, or change the tempo." % [what, chart.moves.size()]
+	status_label.text = tr("%s: %d pose cards. Press Play to check them, or change the tempo.") % [what, chart.moves.size()]
 
 
 func _fill_from_bones(step: float) -> void:
@@ -540,14 +540,14 @@ func _on_auto_button_pressed() -> void:
 		return
 	_fill_from_bones(snap)
 	_changed()
-	status_label.text = "%d pose cards from the recorded dance (%s)." % [chart.moves.size(), SNAP_NAMES[snap_option.selected].to_lower()]
+	status_label.text = tr("%d pose cards from the recorded dance (%s).") % [chart.moves.size(), tr(SNAP_NAMES[snap_option.selected])]
 
 
 func _on_import_button_pressed() -> void:
 	_stop()
 	# No filter on Android: file managers disagree about the type of .json files.
-	var filters := PackedStringArray() if OS.has_feature("mobile") else PackedStringArray(["*.json ; Dance files"])
-	_pick_file("Import a dance", FileDialog.FILE_MODE_OPEN_FILE, "", filters, _import_dance)
+	var filters := PackedStringArray() if OS.has_feature("mobile") else PackedStringArray(["*.json ; " + tr("Dance files")])
+	_pick_file(tr("Import a dance"), FileDialog.FILE_MODE_OPEN_FILE, "", filters, _import_dance)
 
 
 func _import_dance(path: String) -> void:
@@ -567,8 +567,8 @@ func _import_dance(path: String) -> void:
 	_show_chart()
 	_changed()
 	cursor = clampf(float(chart.moves[0]["time"]) if not chart.moves.is_empty() else 0.0, 0.0, length)
-	status_label.text = "Imported \"%s\" onto this song: %d pose cards%s." % [imported["title"], chart.moves.size(),
-		" and the recorded dance" if chart.track != null else ""]
+	status_label.text = (tr("Imported \"%s\" onto this song: %d pose cards and the recorded dance.") if chart.track != null \
+		else tr("Imported \"%s\" onto this song: %d pose cards.")) % [imported["title"], chart.moves.size()]
 
 
 func _on_export_button_pressed() -> void:
@@ -576,14 +576,14 @@ func _on_export_button_pressed() -> void:
 		status_label.text = "Nothing to export yet: add poses, record a dance or import one."
 		return
 	_stop()
-	_pick_file("Export this dance", FileDialog.FILE_MODE_SAVE_FILE, DanceFile.file_name(chart.title),
-		PackedStringArray(["*.json ; Dance files"]), _export_dance)
+	_pick_file(tr("Export this dance"), FileDialog.FILE_MODE_SAVE_FILE, DanceFile.file_name(chart.title),
+		PackedStringArray(["*.json ; " + tr("Dance files")]), _export_dance)
 
 
 func _export_dance(path: String) -> void:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
-		status_label.text = "Couldn't save there (error %d)." % FileAccess.get_open_error()
+		status_label.text = tr("Couldn't save there (error %d).") % FileAccess.get_open_error()
 		return
 	f.store_string(DanceFile.export_text(chart))
 	var ok := f.get_error() == OK
@@ -596,7 +596,7 @@ func _on_video_button_pressed() -> void:
 		status_label.text = "Videos are read on the phone. On a PC, run tools/video_to_dance.py and import the two files it makes."
 		return
 	_stop()
-	_pick_file("Choose a dance video", FileDialog.FILE_MODE_OPEN_FILE, "", PackedStringArray([VIDEO_FILTER]), _import_video)
+	_pick_file(tr("Choose a dance video"), FileDialog.FILE_MODE_OPEN_FILE, "", PackedStringArray([VIDEO_FILTER + tr("Videos")]), _import_video)
 
 
 func _import_video(path: String) -> void:
@@ -604,7 +604,7 @@ func _import_video(path: String) -> void:
 	_video_title = GameState.song_title(path, PoseService.video.display_name(path))
 	if PoseService.video.start(path):
 		busy_bar.value = 0.0
-		busy_label.text = "Reading \"%s\"...\nKeep the game open. This can take a few minutes." % _video_title
+		busy_label.text = tr("Reading \"%s\"...\nKeep the game open. This can take a few minutes.") % _video_title
 		busy.visible = true
 
 
@@ -629,7 +629,7 @@ func _on_video_finished(result: Dictionary) -> void:
 	var track: BoneTrack = result["track"]
 	var note := ""
 	if str(result["music"]).is_empty():
-		note = "The video has no sound, so its dance is on this song"
+		note = tr("The video has no sound, so its dance is on this song")
 	else:
 		var entry := GameState.import_song(str(result["music"]), _video_title)
 		if entry.has("error"):
@@ -642,9 +642,9 @@ func _on_video_finished(result: Dictionary) -> void:
 			entry["offset"] = snappedf(float(tempo["offset"]), 0.001)
 			entry["start_beat"] = 8
 			GameState.save_songs()
-			note = "%d BPM" % roundi(entry["bpm"])
+			note = tr("%d BPM") % roundi(entry["bpm"])
 		else:
-			note = "Tempo unsure: tap the beat"
+			note = tr("Tempo unsure: tap the beat")
 		_fill_song_list(str(entry["id"]))
 		if not tempo.is_empty():
 			chart.bpm = snappedf(float(tempo["bpm"]), 0.01)

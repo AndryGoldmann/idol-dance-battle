@@ -47,7 +47,7 @@ func _draw() -> void:
 	var font := get_theme_default_font()
 	draw_circle(Vector2(hit_x, mid_y), card_size.y * 0.58, Color(1, 1, 1, 0.08))
 	draw_arc(Vector2(hit_x, mid_y), card_size.y * 0.58, 0.0, TAU, 48, Color(1, 0.4, 0.75, 0.9), 6.0, true)
-	draw_string(font, Vector2(hit_x - 60, size.y - 10), "NOW", HORIZONTAL_ALIGNMENT_CENTER, 120, 22, Color(1, 1, 1, 0.8))
+	draw_string(font, Vector2(hit_x - 60, size.y - 10), tr("NOW"), HORIZONTAL_ALIGNMENT_CENTER, 120, 22, Color(1, 1, 1, 0.8))
 	if chart == null or library == null:
 		return
 	var travel := size.x - hit_x - card_size.x * 0.5

@@ -24,6 +24,9 @@ Think dance-mat games, but your whole body is the controller.
 | Dance Maker: your own choreography for any song (library poses or poses captured with the camera, tap tempo, card speed) | Done, unit-tested, checked on PC |
 | Dance files: import/export a dance's bones and cards (`.dance.json`), and put it on any song | Done, unit-tested |
 | Dance from a video: bones + music out of an `.mp4` | PC tool (`tools/video_to_dance.py`) tested. Android version compiled into the plugin and the APK, **not yet run on a real phone** |
+| Six languages: English, Spanish, Portuguese, Traditional Chinese (Taiwan), Japanese, Korean | Done; every screen checked in every language. Translations still need a read by native speakers |
+| Delete imported songs (Song select → Delete song) | Done, unit-tested |
+| **Watch Ads** button and tip link in the main menu | Button done. **Ads are switched off** until the game is approved: no ad library is included |
 | Pose card size and speed settings | Done, unit-tested |
 | Built-in screen recorder (Android 10+, video + game sound, saved to Movies/Idol Dance Battle) | Compiled into the plugin and the APK. **Not yet run on a real phone** |
 | Validators for the project, scenes, scripts, camera plugin, bones, screen layout and the finished APK + CI | Done, self-tested |
@@ -76,6 +79,28 @@ Leave **Settings → Body tracking** on *Auto*: the game switches from demo to y
 as the bridge sends data. `python3 tools/pose_bridge.py --fake` sends a synthetic dancer if you
 only want to test the connection. The bridge also sends the webcam picture for the camera view
 (UDP port 4243, this computer only); `--preview-size 0` turns that off.
+
+## Languages
+
+The game starts in the phone's language if it has it, otherwise in English. Change it in
+**Settings → Language**. All texts are in [data/translations.json](data/translations.json): the
+English text, then its translations. After editing it, run `python3 tools/validate_languages.py`; if it
+reports missing characters, run `python3 tools/build_fonts.py` (the small Chinese, Japanese and
+Korean fonts in `assets/fonts/` are cut from Google's Noto Sans, SIL Open Font License).
+
+## Deleting songs
+
+In **Solo Dance** (or any mode's song list), select a song you imported and tap **Delete song**. It
+removes the game's copy, the dance you made for it and the list entry. Your own music file isn't
+touched. The songs marked ★ come with the game and can't be deleted.
+
+## Ads and tips
+
+The main menu has a **Watch Ads** button, a short note and a link to
+[ko-fi.com/andrygoldmann](https://ko-fi.com/andrygoldmann). Ads are not connected yet: the button says so.
+They can only ever appear from that button, and `validate_scripts.py` (A011) fails if any other part of
+the game tries to show one. See [docs/WHAT_YOU_NEED.md](docs/WHAT_YOU_NEED.md#ads-and-tips) for what to
+settle with Google before switching them on.
 
 ## Recording videos (Creator mode)
 
@@ -215,8 +240,9 @@ python3 tools/validate_project.py                     # static checks, ~1 s, no 
 python3 tools/validate_project.py --godot /path/to/godot --tests --smoke   # + engine, unit tests, play-through
 python3 tools/validate_scripts.py                     # code that would break inside the APK
 python3 tools/validate_camera.py                      # game <-> camera plugin contract
+python3 tools/validate_languages.py                   # translations, placeholders, fonts
 python3 tools/validate_bones.py --godot /path/to/godot     # bone glitch tests
-python3 tools/validate_screens.py --godot /path/to/godot   # every screen at 1080x2340 and other sizes
+python3 tools/validate_screens.py --godot /path/to/godot   # every screen, size and language
 python3 -m unittest discover -s tools/tests           # the validators' own tests
 ```
 

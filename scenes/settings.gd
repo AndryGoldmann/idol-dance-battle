@@ -7,6 +7,7 @@ const CAMERA_NOTES: Array[String] = [
 	"Full camera picture with a LIVE badge, so viewers can see it's really you dancing. Record with your phone's screen recorder. The game never saves or uploads the camera image.",
 ]
 
+@onready var language_option: OptionButton = %LanguageOption
 @onready var name_edit: LineEdit = %NameEdit
 @onready var source_option: OptionButton = %SourceOption
 @onready var camera_view_option: OptionButton = %CameraViewOption
@@ -26,7 +27,8 @@ const CAMERA_NOTES: Array[String] = [
 
 
 func _ready() -> void:
-	name_edit.text = str(GameState.settings["player_name"])
+	name_edit.text = I18n.numbered(str(GameState.settings["player_name"]))
+	_fill_languages()
 	source_option.clear()
 	for i in PoseService.SOURCE_NAMES.size():
 		source_option.add_item(PoseService.SOURCE_NAMES[i], i)
@@ -55,15 +57,34 @@ func _notification(what: int) -> void:
 		_on_back_pressed()
 
 
+func _fill_languages() -> void:
+	language_option.clear()
+	language_option.add_item("Automatic")
+	for lang in I18n.languages():
+		language_option.add_item(str(lang["name"]))
+		if str(lang["code"]) == str(GameState.settings["language"]):
+			language_option.select(language_option.item_count - 1)
+
+
+func _on_language_option_item_selected(index: int) -> void:
+	GameState.settings["language"] = "" if index == 0 else str(I18n.languages()[index - 1]["code"])
+	I18n.apply(str(GameState.settings["language"]))
+	GameState.save_settings()
+	# Fixed texts change by themselves; these are put together in code.
+	_update_labels()
+	_on_pose_status(PoseService.status_text)
+	name_edit.text = I18n.numbered(str(GameState.settings["player_name"]))
+
+
 func _update_labels() -> void:
-	offset_label.text = "Audio sync: %+d ms" % int(offset_slider.value)
-	cpu_label.text = "CPU idol skill: %d%%" % int(cpu_slider.value)
-	card_size_label.text = "Pose card size: %d%%" % int(card_size_slider.value)
-	card_speed_label.text = "Pose card speed: %.1fx" % (card_speed_slider.value / 100.0)
+	offset_label.text = tr("Audio sync: %+d ms") % int(offset_slider.value)
+	cpu_label.text = tr("CPU idol skill: %d%%") % int(cpu_slider.value)
+	card_size_label.text = tr("Pose card size: %d%%") % int(card_size_slider.value)
+	card_speed_label.text = tr("Pose card speed: %.1fx") % (card_speed_slider.value / 100.0)
 
 
 func _on_pose_status(text: String) -> void:
-	status_label.text = "%s\n%s" % [PoseService.active_name(), text]
+	status_label.text = "%s\n%s" % [tr(PoseService.active_name()), tr(text)]
 
 
 func _on_name_edit_text_changed(new_text: String) -> void:

@@ -23,7 +23,16 @@ func _run() -> void:
 	var state := root.get_node("GameState")
 	root.get_node("PoseService").call("set_source", 3)  # The simulated dancer: no camera needed.
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
-	for screen in SCREENS:
+	# Every language on the first two screens, English on the rest.
+	var jobs: Array = []
+	for i in SCREENS.size():
+		for l: Dictionary in I18n.languages():
+			if i < 2 or l["code"] == "en":
+				jobs.append([SCREENS[i], l["code"]])
+	for job: Array in jobs:
+		var screen: Vector2i = job[0]
+		var language: String = job[1]
+		I18n.apply(language)
 		# The size the game lays out for: 720 wide, as tall as the phone's shape.
 		var view := Vector2i(720, roundi(720.0 * screen.y / screen.x))
 		root.content_scale_size = Vector2i.ZERO
@@ -38,11 +47,39 @@ func _run() -> void:
 			root.add_child(node)
 			for i in 4:
 				await process_frame
-			_check(node, node, Rect2(Vector2.ZERO, root.get_visible_rect().size), "%s %dx%d" % [scene, screen.x, screen.y])
+			var where := "%s %dx%d%s" % [scene, screen.x, screen.y, "" if language == "en" else "/" + language]
+			_check(node, node, Rect2(Vector2.ZERO, root.get_visible_rect().size), where)
+			await _check_messages(node, where)
 			node.queue_free()
 			await process_frame
 	print("LAYOUT_DONE controls=%d failures=%d" % [_controls, _failures])
 	quit(1 if _failures > 0 else 0)
+
+
+## Texts that only appear while playing: the message box, and Dance Maker's two-line status.
+func _check_messages(scene: Node, where: String) -> void:
+	var texts: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(I18n.PATH))["strings"]
+	var script := scene.get_script() as Script
+	if script == null:
+		return
+	var source := script.source_code.c_unescape()
+	var screen := Rect2(Vector2.ZERO, root.get_visible_rect().size)
+	var box := scene.get_node_or_null("%MessageBox") as MessageBox
+	if box != null:
+		for key: String in texts:
+			if source.contains("\"" + key + "\"") and key.length() > 90 and not key.contains("ko-fi"):
+				box.ask(I18n.t(key).replace("%s", "A very long song title that goes on and on"), "Delete song", _run)
+				await process_frame
+				await process_frame
+				_check(box, scene, screen, where)
+				box.close()
+	var status := scene.get_node_or_null("%StatusLabel") as Label
+	if status != null and status.max_lines_visible > 0:
+		for key: String in texts:
+			if source.contains("\"" + key + "\"") and not key.contains("\n"):
+				status.text = I18n.t(key)
+				if status.get_line_count() > status.max_lines_visible:
+					_fail(where, "text_cut", status, scene, "%d lines: %s" % [status.get_line_count(), status.text])
 
 
 func _fail(where: String, kind: String, c: Control, scene: Node, message: String) -> void:

@@ -6,6 +6,8 @@
 
 [ext_resource type="Script" path="res://scripts/ui/skeleton_view.gd" id="3_skeleton_v"]
 
+[ext_resource type="PackedScene" path="res://scenes/components/message_box.tscn" id="4_message_box"]
+
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -37,11 +39,11 @@ theme_override_constants/margin_bottom = 56
 
 [node name="VBox" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="Margin/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 84
+theme_override_font_sizes/font_size = 72
 text = "IDOL\nDANCE BATTLE"
 horizontal_alignment = 1
 theme_override_colors/font_color = Color(1, 0.86, 0.95, 1)
@@ -57,7 +59,7 @@ autowrap_mode = 3
 
 [node name="DancerView" type="Control" parent="Margin/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 180)
+custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
@@ -68,22 +70,22 @@ line_width = 12.0
 [node name="SoloButton" type="Button" parent="Margin/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 96)
+custom_minimum_size = Vector2(0, 84)
 text = "Solo Dance"
 
 [node name="CpuButton" type="Button" parent="Margin/VBox"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 96)
+custom_minimum_size = Vector2(0, 84)
 text = "VS CPU Idol"
 
 [node name="LocalBattleButton" type="Button" parent="Margin/VBox"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 96)
+custom_minimum_size = Vector2(0, 84)
 text = "Local Battle (2-4 players)"
 
 [node name="ChallengeButton" type="Button" parent="Margin/VBox"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 96)
+custom_minimum_size = Vector2(0, 84)
 text = "Challenge Code"
 
 [node name="SmallRow" type="HBoxContainer" parent="Margin/VBox"]
@@ -114,6 +116,22 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Quit"
 
+[node name="SupportNote" type="RichTextLabel" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_font_sizes/normal_font_size = 19
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="WatchAdsButton" type="Button" parent="Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 68)
+theme_type_variation = &"CompactButton"
+text = "Watch Ads"
+
 [node name="Footer" type="HBoxContainer" parent="Margin/VBox"]
 layout_mode = 2
 
@@ -134,6 +152,13 @@ text = "v0"
 horizontal_alignment = 2
 modulate = Color(1, 1, 1, 0.75)
 
+[node name="MessageBox" parent="." instance=ExtResource("4_message_box")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[connection signal="meta_clicked" from="Margin/VBox/SupportNote" to="." method="_on_support_link_clicked"]
+[connection signal="pressed" from="Margin/VBox/WatchAdsButton" to="." method="_on_watch_ads_pressed"]
 [connection signal="pressed" from="Margin/VBox/SoloButton" to="." method="_on_solo_pressed"]
 [connection signal="pressed" from="Margin/VBox/CpuButton" to="." method="_on_cpu_pressed"]
 [connection signal="pressed" from="Margin/VBox/LocalBattleButton" to="." method="_on_local_battle_pressed"]

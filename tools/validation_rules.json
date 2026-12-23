@@ -23,6 +23,7 @@
     "gradle": "android_plugin/plugin/build.gradle.kts",
     "gdscript": "addons/idol_pose/plugin.gd"
   },
+  "ads_only_in": ["scenes/main_menu.gd", "scripts/platform/ad_service.gd"],
   "ignore_paths": [
     "android_plugin/build",
     "android_plugin/plugin/build",

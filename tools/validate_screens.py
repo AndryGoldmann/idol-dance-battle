@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Open every screen at real phone sizes (1080x2340 first) and report what doesn't fit.
+"""Open every screen at real phone sizes (1080x2340 first), in every language, and report
+what doesn't fit.
 
   L001  a control reaches outside the screen
   L002  a button, slider or text field is too small for a finger                     (warning)
-  L003  a button is narrower than its text
+  L003  text that doesn't fit its button or label
   L004  controls cover each other
   L005  the check itself failed
 

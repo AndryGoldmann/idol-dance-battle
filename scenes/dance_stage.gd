@@ -80,7 +80,7 @@ func _ready() -> void:
 	rival_view.visible = vs_cpu
 	rival_label.visible = vs_cpu or GameState.mode == GameState.Mode.CHALLENGE
 	if GameState.mode == GameState.Mode.CHALLENGE:
-		rival_label.text = "Score to beat: %d" % int(GameState.challenge.get("score", 0))
+		rival_label.text = tr("Score to beat: %d") % int(GameState.challenge.get("score", 0))
 	_setup_camera_view()
 
 	var stream := GameState.load_stream(GameState.song)
@@ -190,14 +190,14 @@ func _update_calibration(frame: PoseFrame, delta: float) -> void:
 	if frame != null and frame.full_body_visible():
 		_calib_time += delta
 		_roll_samples.append(frame.bone_angle(Body.Bone.TORSO))
-		center_message.text = "Great! Hold still... %d%%" % int(100.0 * minf(_calib_time / CALIBRATION_HOLD, 1.0))
+		center_message.text = tr("Great! Hold still... %d%%") % int(100.0 * minf(_calib_time / CALIBRATION_HOLD, 1.0))
 		if _calib_time >= CALIBRATION_HOLD:
 			_finish_calibration()
 		return
 	_calib_time = maxf(0.0, _calib_time - delta)
-	var msg := frame.framing_hint() if frame != null else "Lean your phone against something, step back 2-3 m\nso your whole body fits on screen"
+	var msg := tr(frame.framing_hint() if frame != null else "Lean your phone against something, step back 2-3 m\nso your whole body fits on screen")
 	if _state_time > ALLOW_SKIP_AFTER:
-		msg += "\n\n(Tap to start anyway)"
+		msg += "\n\n" + tr("(Tap to start anyway)")
 	center_message.text = msg
 
 
@@ -246,7 +246,7 @@ func _update_playing(frame: PoseFrame, delta: float) -> void:
 		var rival_frame := rival.update(t, dt_song if dt_song > 0.0 else delta)
 		rival_judge.update(t, rival_frame)
 		rival_view.set_frame(rival_frame)
-		rival_label.text = "CPU Idol: %d" % rival_judge.score
+		rival_label.text = tr("CPU Idol: %d") % rival_judge.score
 	move_lane.song_time = t
 	move_lane.queue_redraw()
 	score_label.text = "%d" % judge.score
@@ -277,7 +277,7 @@ func _update_guidance(t: float) -> void:
 	var pose := library.get_pose(str(m["pose"]))
 	var until := float(m["time"]) - t
 	player_view.ghost_pose = pose if until < GHOST_LEAD else {}
-	pose_name_label.text = str(pose.get("name", "")) if until < GHOST_LEAD else ""
+	pose_name_label.text = I18n.numbered(str(pose.get("name", ""))) if until < GHOST_LEAD else ""
 	if idx == 0 and until > 0.0:
 		var beats_left := ceili(until / chart.beat_length())
 		center_message.text = "Get ready!" if beats_left > 4 else str(beats_left)

@@ -8,13 +8,15 @@ extends Control
 @onready var status_label: Label = %StatusLabel
 @onready var start_button: Button = %StartButton
 @onready var file_dialog: FileDialog = %FileDialog
+@onready var delete_button: Button = %DeleteButton
+@onready var message_box: MessageBox = %MessageBox
 @onready var my_chart_check: CheckButton = %MyChartCheck
 
 
 func _ready() -> void:
-	var subtitle := GameState.mode_title()
+	var subtitle := tr(GameState.mode_title())
 	if GameState.mode == GameState.Mode.LOCAL_BATTLE:
-		subtitle += " - %d players" % GameState.players.size()
+		subtitle = tr("%s - %d players") % [subtitle, GameState.players.size()]
 	mode_label.text = subtitle
 	difficulty_option.clear()
 	for i in ChoreographyGenerator.DIFFICULTY_NAMES.size():
@@ -27,7 +29,7 @@ func _ready() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and not message_box.close():
 		_on_back_pressed()
 
 
@@ -41,6 +43,7 @@ func _refresh_list(select_index: int) -> void:
 	if GameState.songs.is_empty():
 		info_label.text = "No songs yet. Import a music file!"
 		start_button.disabled = true
+		delete_button.disabled = true
 		return
 	start_button.disabled = false
 	select_index = clampi(select_index, 0, GameState.songs.size() - 1)
@@ -50,8 +53,9 @@ func _refresh_list(select_index: int) -> void:
 
 func _on_song_selected(index: int) -> void:
 	var s: Dictionary = GameState.songs[index]
+	delete_button.disabled = bool(s.get("builtin", false))
 	var bpm := float(s.get("bpm", 0.0))
-	var tempo := "%d BPM" % roundi(bpm) if bpm > 0.0 else "Tempo: auto-detect on first play"
+	var tempo := tr("%d BPM") % roundi(bpm) if bpm > 0.0 else tr("Tempo: auto-detect on first play")
 	var duration := float(s.get("duration", 0.0))
 	var length := "%d:%02d" % [int(duration / 60.0), int(duration) % 60] if duration > 0.0 else ""
 	var artist := str(s.get("artist", ""))
@@ -72,9 +76,9 @@ func _join(parts: Array) -> String:
 
 
 func _on_import_pressed() -> void:
-	var filters := PackedStringArray(["*.mp3, *.ogg, *.wav ; Music"])
+	var filters := PackedStringArray(["*.mp3, *.ogg, *.wav ; " + tr("Music")])
 	if DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE):
-		DisplayServer.file_dialog_show("Import a song", OS.get_system_dir(OS.SYSTEM_DIR_MUSIC), "", false,
+		DisplayServer.file_dialog_show(tr("Import a song"), OS.get_system_dir(OS.SYSTEM_DIR_MUSIC), "", false,
 			DisplayServer.FILE_DIALOG_MODE_OPEN_FILE, filters, _on_native_file_selected)
 	else:
 		file_dialog.filters = filters
@@ -99,6 +103,25 @@ func _import(path: String) -> void:
 		return
 	status_label.text = "Imported! The tempo is detected while you dance the first time."
 	_refresh_list(GameState.songs.find(result))
+
+
+func _on_delete_pressed() -> void:
+	var selected := song_list.get_selected_items()
+	if selected.is_empty():
+		return
+	var s: Dictionary = GameState.songs[selected[0]]
+	if s.get("builtin", false):
+		status_label.text = "Built-in songs can't be deleted."
+		return
+	var title := str(s.get("title", ""))
+	message_box.ask(tr("Delete \"%s\"?\n\nThis removes the song and the dance you made for it from the game. Your original music file stays where it is.") % title,
+		"Delete song", _delete.bind(str(s.get("id", "")), title, selected[0]))
+
+
+func _delete(song_id: String, title: String, index: int) -> void:
+	if GameState.delete_song(song_id):
+		status_label.text = tr("\"%s\" was deleted.") % title
+		_refresh_list(index)
 
 
 func _on_start_pressed() -> void:

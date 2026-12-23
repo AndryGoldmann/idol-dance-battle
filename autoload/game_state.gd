@@ -23,6 +23,7 @@ const AUDIO_EXTENSIONS: Array[String] = ["mp3", "ogg", "wav"]
 const SMOKE_TIMEOUT_SEC := 150.0
 
 var settings := {
+	"language": "",          ## Code from data/translations.json; "" = the phone's language.
 	"player_name": "Player 1",
 	"pose_source": 0,
 	"camera_view": 1,
@@ -66,6 +67,7 @@ func _ready() -> void:
 		settings["pose_source"] = 3  # Demo dancer; not saved.
 		settings["audio_offset_ms"] = 0
 		print("[smoke] started at speed x%.1f" % smoke_speed)
+	I18n.apply("en" if smoke_test else str(settings["language"]))
 	load_songs()
 	start_session(Mode.SOLO)
 
@@ -181,7 +183,7 @@ func find_song(song_id: String) -> Dictionary:
 func import_song(source_path: String, title := "") -> Dictionary:
 	var bytes := FileAccess.get_file_as_bytes(source_path)
 	if bytes.is_empty():
-		return {"error": "Couldn't read that file (error %d)." % FileAccess.get_open_error()}
+		return {"error": tr("Couldn't read that file (error %d).") % FileAccess.get_open_error()}
 	# Look at the content, not the name: Android's file picker often returns an address without
 	# ".mp3" (content://media/.../audio%3A1234).
 	var ext := audio_type(bytes)
@@ -194,7 +196,7 @@ func import_song(source_path: String, title := "") -> Dictionary:
 	var dest := "%s/%08x.%s" % [SONG_DIR, fp, ext]
 	var f := FileAccess.open(dest, FileAccess.WRITE)
 	if f == null:
-		return {"error": "Couldn't save the song (error %d)." % FileAccess.get_open_error()}
+		return {"error": tr("Couldn't save the song (error %d).") % FileAccess.get_open_error()}
 	f.store_buffer(bytes)
 	f.close()
 	var entry := {
@@ -245,7 +247,7 @@ static func song_title(path: String, display_name := "") -> String:
 		file = path.uri_decode() if path.begins_with("content://") else path
 		file = file.get_file().get_slice(":", file.get_file().get_slice_count(":") - 1)
 	var title := file.get_basename().replace("_", " ").strip_edges()
-	return title if not title.is_empty() and not title.is_valid_int() else "My song"
+	return title if not title.is_empty() and not title.is_valid_int() else I18n.t("My song")
 
 
 ## Tempo of a 16-bit WAV file without playing it: {"bpm", "offset", "confidence"}, or {}.
@@ -291,6 +293,23 @@ static func detect_wav_tempo(path: String, max_seconds := 24.0) -> Dictionary:
 	return {}
 
 
+## Removes an imported song: the game's copy of the music, its dance and its list entry. The file
+## the player imported it from isn't touched. Built-in songs stay. False if nothing was deleted.
+func delete_song(song_id: String) -> bool:
+	var entry := find_song(song_id)
+	var path := str(entry.get("path", ""))
+	if entry.is_empty() or entry.get("builtin", false) or not path.begins_with(SONG_DIR + "/"):
+		return false
+	songs.erase(entry)
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+	delete_custom_chart(song_id)
+	if str(song.get("id", "")) == song_id:
+		song = {}
+	save_songs()
+	return true
+
+
 func load_stream(entry: Dictionary) -> AudioStream:
 	var path: String = entry.get("path", "")
 	if path.is_empty():
@@ -331,7 +350,7 @@ func start_session(new_mode: Mode) -> void:
 	current_player = 0
 	last_results = {}
 	best_moment_image = null
-	players = [{"name": str(settings["player_name"]), "results": {}}]
+	players = [{"name": I18n.numbered(str(settings["player_name"])), "results": {}}]
 	difficulty = int(settings["difficulty"])
 
 
@@ -340,7 +359,7 @@ func setup_players(names: Array[String]) -> void:
 	for i in names.size():
 		var player_name := names[i].strip_edges()
 		if player_name.is_empty():
-			player_name = "Player %d" % (i + 1)
+			player_name = tr("Player %d") % (i + 1)
 		players.append({"name": player_name, "results": {}})
 	current_player = 0
 

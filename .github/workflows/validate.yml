@@ -25,6 +25,7 @@ jobs:
           python3 tools/validate_project.py . --no-engine
           python3 tools/validate_scripts.py .
           python3 tools/validate_camera.py .
+          python3 tools/validate_languages.py .
 
       - name: Download Godot ${{ env.GODOT_VERSION }}
         run: |
