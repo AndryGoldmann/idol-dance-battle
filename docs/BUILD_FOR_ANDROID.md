@@ -267,7 +267,7 @@ Rebuild the camera plugin only if you change its Kotlin code in `android_plugin/
 **16 KB memory pages.** Google Play only accepts apps whose native code (the
 `lib/arm64-v8a/*.so` files in the APK) supports 16 KB memory pages. With Godot 4.8 and
 MediaPipe 0.10.35 it all does. If you update MediaPipe or add a plugin with native code, check
-an exported APK again: open it in Android Studio with **Build → Analyze APK…**, which flags
-libraries that aren't 16 KB aligned, or run `readelf -lW` on each `.so` (every `LOAD` line must
-end in `0x4000` or more). `zipalign -c -P 16 -v 4` from build-tools 35+ only checks where the
-files sit inside the APK, so it can pass even when a library isn't aligned.
+an exported APK again with `python3 tools/validate_camera.py --apk your.apk`: warning C011 names
+every library that isn't 16 KB aligned. Android Studio's **Build → Analyze APK…** flags them
+too. `zipalign -c -P 16 -v 4` from build-tools 35+ only checks where the files sit inside the
+APK, so it can pass even when a library isn't aligned.

@@ -40,6 +40,17 @@ exclude_filter="tests/*, tools/*"
 '''
 
 
+def fake_elf(page_size: int) -> bytes:
+    """A 64-bit ELF header with one loadable part aligned to page_size."""
+    elf = bytearray(64 + 56)
+    elf[:5] = b"\x7fELF\x02"
+    struct.pack_into("<Q", elf, 32, 64)
+    struct.pack_into("<HH", elf, 54, 56, 1)
+    struct.pack_into("<I", elf, 64, 1)
+    struct.pack_into("<Q", elf, 64 + 48, page_size)
+    return bytes(elf)
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
@@ -179,6 +190,21 @@ class CameraTests(Base):
         self.edit(KT + "IdolPosePlugin.kt", "    @UsedByGodot\n    fun cancelVideoImport", "    @UsedByGodot\n    fun brandNew() {}\n\n    @UsedByGodot\n    fun cancelVideoImport")
         self.check("C006")
 
+    def test_native_libraries(self):
+        def lib_problems(*libs: tuple[str, int]) -> list[str]:
+            apk = self.root / "libs.apk"
+            with zipfile.ZipFile(apk, "w") as z:
+                for lib, page_size in libs:
+                    z.writestr(f"lib/arm64-v8a/{lib}", fake_elf(page_size))
+            report = Report()
+            CameraValidator(GodotProject(self.root), report).run(Apk(apk))
+            return sorted(i.code for i in report.issues if i.severity != "info" and ".so" in i.message)
+
+        godot = ("libgodot_android.so", 16384)
+        self.assertEqual(lib_problems(godot, ("libmediapipe_tasks_jni.so", 16384)), [])  # MediaPipe 0.10.33+
+        self.assertEqual(lib_problems(godot, ("libmediapipe_tasks_vision_jni.so", 4096)), ["C011"])  # 0.10.21
+        self.assertEqual(lib_problems(godot), ["C010"])
+
 
 class BoneTests(Base):
     def setUp(self):
@@ -258,13 +284,8 @@ class ApkTests(Base):
         offsets = struct.pack("<II", 0, len(words[0]) * 2 + 4)
         pool = struct.pack("<HHIIIIII", 1, 28, 28 + 8 + len(data), 2, 0, 0, 36, 0) + offsets + data
         self.assertEqual(manifest_strings(struct.pack("<HHI", 3, 8, 8 + len(pool)) + pool), set(words))
-        elf = bytearray(64 + 56)
-        elf[:5] = b"\x7fELF\x02"
-        struct.pack_into("<Q", elf, 32, 64)
-        struct.pack_into("<HH", elf, 54, 56, 1)
-        struct.pack_into("<I", elf, 64, 1)
-        struct.pack_into("<Q", elf, 64 + 48, 16384)
-        self.assertEqual(elf_page_size(bytes(elf)), 16384)
+        self.assertEqual(elf_page_size(fake_elf(16384)), 16384)
+        self.assertEqual(elf_page_size(fake_elf(4096)), 4096)
 
     def test_extract_stays_inside(self):
         apk = self.root / "a.apk"
