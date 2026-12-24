@@ -13,7 +13,7 @@ missing, in the order it matters.
 | Gameplay loop, 4 modes, scoring, choreography generator | ✅ Tested by unit tests and automated play-throughs | Tuning with real players (the thresholds are educated guesses) |
 | Body tracking on Android | ✅ Plugin compiled; a debug APK of the game exports with it (target SDK 36, arm64) | Test on 3–5 real phones, measure frame rate and latency |
 | Tempo detection for imported songs | ✅ Works on synthetic beats | Test with 50+ real pop/K-pop/J-pop songs and fix the misses |
-| Art and audio | Clean placeholder look, 1 original demo song | Real visual identity (logo, idol characters/avatars, stage effects), UI sound effects, more songs |
+| Art and audio | Clean placeholder look, 5 original demo songs | Real visual identity (logo, idol characters/avatars, stage effects), UI sound effects, more songs |
 | Music catalogue | Bring-your-own-music import | Licensed or commissioned songs (see section 4) |
 | Sharing | ✅ Creator mode: camera picture + LIVE CAMERA badge + game name; ✅ built-in screen recorder (Android 10+) | Test the recorder on 3–5 phones (sound capture, frame rate with the camera on) |
 | Player-made dances | ✅ Dance Maker: own choreography per song, camera-captured poses and dances, dances from videos, dance files to share, tap tempo, card speed | "From video" (switched off for now): decide on music rights, then try it on real phones; sharing dances online |

@@ -7,7 +7,7 @@ const SongDownloader := preload("res://addons/idol_pose/song_downloader.gd")
 func test_only_songs_with_a_file_are_listed() -> void:
 	GameState.load_songs()
 	var data: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/songs.json"))
-	assert_eq(data.size(), 4)
+	assert_eq(data.size(), 8)
 	for s: Dictionary in data:
 		var listed := not GameState.find_song(str(s["id"])).is_empty()
 		assert_eq(listed, ResourceLoader.exists(str(s["path"])), str(s["title"]))
