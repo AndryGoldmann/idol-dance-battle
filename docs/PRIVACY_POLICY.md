@@ -53,8 +53,7 @@ The Ko-fi link in the main menu opens your browser. Ko-fi has its own privacy po
 
 ## Children
 
-The game is not directed at children under **13**. Decide with the lawyer: age rating, and whether
-the game must ask for the player's age before offering an ad. Ask permission before you record or post
+The game is not directed at children under **13**. Ask permission before you record or post
 other people, and a parent's permission for children.
 
 ## Your rights
