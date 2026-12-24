@@ -5,7 +5,7 @@
 > 2012), ponla en una página web pública y enlázala desde la tienda, itch.io y AdMob.
 > English version: [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
 
-Última actualización: **[fecha]**. Responsable del juego: **[nombre o empresa, ciudad, país]**, **[correo de contacto]**.
+Última actualización: 23 de Diciembre de 2026. Responsable del juego: Andry Goldmann, andryhernandezflores@gmail.com.
 
 ## En resumen
 
@@ -56,15 +56,14 @@ El enlace de Ko-fi del menú principal abre tu navegador. Ko-fi tiene su propia 
 
 ## Menores de edad
 
-El juego no está dirigido a menores de **[13]** años. **[Decidir con el abogado: clasificación por edad, y si el
-juego debe preguntar la edad antes de ofrecer un anuncio.]** Pide permiso antes de grabar o publicar a otras
+El juego no está dirigido a menores de **13** años. Pide permiso antes de grabar o publicar a otras
 personas, y el permiso de los padres si son menores.
 
 ## Tus derechos
 
 No guardamos datos tuyos, así que no tenemos nada que consultar ni borrar. Para los datos que tiene Google,
 usa [las herramientas de privacidad de Google](https://policies.google.com/privacy). Preguntas o reclamos:
-**[correo de contacto]**. En Colombia también puedes acudir a la Superintendencia de Industria y Comercio.
+andryhernandezflores@gmail.com. En Colombia también puedes acudir a la Superintendencia de Industria y Comercio.
 
 ## Cambios
 

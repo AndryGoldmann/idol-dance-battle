@@ -5,7 +5,7 @@
 > public web page, and link that page from the store listing, itch.io and AdMob.
 > Versión en español: [PRIVACY_POLICY_ES.md](PRIVACY_POLICY_ES.md)
 
-Last updated: **[date]**. Responsible for the game: **[name or company, city, country]**, **[contact email]**.
+Last updated: **December 23, 2026**. Responsible for the game: Andry Goldmann, andryhernandezflores@gmail.com.
 
 ## In short
 
@@ -53,14 +53,13 @@ The Ko-fi link in the main menu opens your browser. Ko-fi has its own privacy po
 
 ## Children
 
-The game is not directed at children under **[13]**. **[Decide with the lawyer: age rating, and whether
-the game must ask for the player's age before offering an ad.]** Ask permission before you record or post
+The game is not directed at children under **13**. Ask permission before you record or post
 other people, and a parent's permission for children.
 
 ## Your rights
 
 We keep no data about you, so there is nothing for us to look up or delete. For data held by Google, use
-[Google's privacy tools](https://policies.google.com/privacy). Questions or complaints: **[contact email]**.
+Google's privacy tools (https://policies.google.com/privacy). Questions or complaints: andryhernandezflores@gmail.com.
 In Colombia you can also contact the Superintendencia de Industria y Comercio.
 
 ## Changes
