@@ -2,6 +2,7 @@ extends Control
 ## Title screen with a virtual idol dancing in the background.
 
 const TIP_URL := "https://ko-fi.com/andrygoldmann"
+const PRIVACY_URL := "https://github.com/AndryGoldmann/idol-dance-battle/blob/main/docs/PRIVACY_POLICY.md"
 
 @onready var message_box: MessageBox = %MessageBox
 @onready var support_note: RichTextLabel = %SupportNote
@@ -23,6 +24,7 @@ func _ready() -> void:
 	_on_source_changed(PoseService.active_name())
 	support_note.text = tr("Idol Dance Battle is an independent game with no sponsors. Ads only play if you choose to watch one. Tips for the project are welcome at 'https://ko-fi.com/andrygoldmann'") \
 		.replace(TIP_URL, "[url]%s[/url]" % TIP_URL)
+	support_note.append_text("\n[url=%s]%s[/url]" % [PRIVACY_URL, tr("Privacy policy")])
 	%SoloButton.grab_focus()
 	# Phones leave apps with the back gesture; a Quit button is only for desktop builds.
 	%QuitButton.visible = not OS.has_feature("mobile")
@@ -108,8 +110,8 @@ func _on_ad_finished(result: String) -> void:
 			message_box.tell("No ad is available right now. Check your internet connection or try again later.")
 
 
-func _on_support_link_clicked(_meta: Variant) -> void:
-	OS.shell_open(TIP_URL)
+func _on_support_link_clicked(meta: Variant) -> void:
+	OS.shell_open(str(meta))
 
 
 func _on_settings_pressed() -> void:
